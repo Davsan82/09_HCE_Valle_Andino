@@ -50,3 +50,9 @@ U060: **176** accesos históricos exitosos posteriores a la baja en todo el hist
 ## C12 y C04 completados · 30/11/2026
 
 G1 entregada por Claude: `PSMA01469_U1_S1_G1_Acceso_y_uso_de_la_HCE.pdf`. Copia exacta en `web/public/guias/G1_Acceso_y_uso_de_la_HCE.pdf`, enlace junto a G2/G3 en `/ayuda`. SHA-256: `854af568cdfee964c85f98fbfdf30eb0847687bde35ade2ac8f2f7720d34daa8`. No se redactó ni modificó la guía. Esta entrega cierra la dependencia G1 anotada en estados anteriores.
+
+## Validación y próxima acción editorial
+
+C11–C16 cerrados y publicados (código `ffa6589`, revisión `e7fe306`). 34/34 Vitest, 34/34 Playwright, builds seguro/lab, 36 comprobaciones de producción y 7 verificaciones de materiales/lab aprobadas. G1/G2/G3 funcionan en Ayuda; U060 usa la misma explicación en Ayuda y Panel docente. Lab quedó pausado; las cuentas temporales se eliminaron. Detalle y comandos en ESTADO.
+
+Claude: reemplazar capturas antiguas por `capturas/c02/`, usar el índice `capturas/s2/README.md` para seguridad y aplicar las propuestas de ambos informes de revisión a los materiales externos. Codex no editó los manuales, las guías ni los guiones originales. Para Power BI, los recuentos se verificaron mediante SQL; queda fuera de esta revisión ejecutar un PBIX en Desktop.

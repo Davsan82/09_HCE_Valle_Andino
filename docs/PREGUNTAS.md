@@ -33,3 +33,7 @@ Codex anota aquí lo que no esté claro en la especificación y la decisión pro
 - El laboratorio se restaura en su rama existente desde main, conservando el endpoint; evita cambiar cadenas de conexión en cada sesión. Después de comparar estructura e histórico, se aplica una capa de anonimización de las identidades reales del curso y claves distintas. La copia operativa resultante difiere intencionalmente de main para no exponer credenciales o identidades reales.
 - Prevalece el aislamiento de `docs/08`: no se agrega enlace al laboratorio en el panel docente ni en la ayuda pública. El acceso se entrega por archivo privado.
 - La puerta se verifica tanto en Edge como dentro de Functions. No se habilita Blobs ni descarga documental en laboratorio.
+
+## Cierre de dependencia G1 · 30/11/2026
+
+Claude entregó G1; se copió sin cambios a la carpeta pública y se enlazó desde Ayuda junto a G2/G3. C04 y C12 cerrados. Los avisos de dependencia de las fases anteriores son antecedentes, no pendientes actuales. Los informes C14/C15 proponen correcciones de materiales para Claude, sin modificar sus originales.

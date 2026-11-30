@@ -286,3 +286,23 @@ U060: **176** accesos históricos exitosos posteriores a la baja en todo el hist
 ## C12 y C04 completados · 30/11/2026
 
 G1 entregada por Claude: `PSMA01469_U1_S1_G1_Acceso_y_uso_de_la_HCE.pdf`. Copia exacta en `web/public/guias/G1_Acceso_y_uso_de_la_HCE.pdf`, enlace junto a G2/G3 en `/ayuda`. SHA-256: `854af568cdfee964c85f98fbfdf30eb0847687bde35ade2ac8f2f7720d34daa8`. No se redactó ni modificó la guía. Esta entrega cierra la dependencia G1 anotada en estados anteriores.
+
+## Cierre C11–C16 · 30/11/2026
+
+Pedidos ejecutados en orden C11 → C13 → C14 → C15 → C16 → C12; también queda cerrado C04. Informes de revisión: commit `e7fe306`. Capturas, G1 y redacción compartida de U060: commit `ffa6589`, subido a main y publicado en ambos sitios Netlify.
+
+| Comprobación de esta entrega | Resultado / evidencia |
+|---|---|
+| TypeScript | `npx tsc --noEmit`, aprobado |
+| Vitest | **34/34**; `npx vitest run --pool=threads --maxWorkers=1`, validación aislada |
+| Playwright | **34/34**, cero fallos/omisiones/reintentos; 29 funcionales + 5 anchuras, `artifacts/aceptacion-fase3-playwright.json` |
+| Builds seguro y laboratorio | Aprobados con destinos separados; build seguro sin secretos ni escenarios LAB |
+| C11/C13 | 14 + 22 PNG de 3200 × 1800, hashes verificados; CSV y SHA-256 coinciden también en el blob de Git (sin conversión de saltos de línea) |
+| C14 | 18 SELECT reales, lector en main; 4 controles 2022 exactos; evidencia versionada en `docs/revision-manuales-u2-resultados.json` |
+| Netlify general | **36 comprobaciones aprobadas**, `artifacts/verificacion-netlify.json` |
+| Netlify materiales | Ayuda y Panel docente a 320/390/1600 px sin desbordamiento; G1/G2/G3 descargables y bytes iguales a originales públicos; `artifacts/verificacion-materiales.json` |
+| Laboratorio y limpieza | Pausado, 401 aun con Basic válido; cero cuentas QA temporales de esta entrega en main |
+
+Despliegues comprobados del código `ffa6589`: seguro `6b0dea723cbc06f1ccc72cdb`, laboratorio `6b0dea72a1a1a92c455c2138`, ambos ready. Verificación reproducible de materiales: `npx tsx scripts/verificar-materiales.ts` (Chromium y variables privadas locales). Los secretos siguen fuera de Git.
+
+No quedan pedidos pendientes del aplicativo en CAMBIOS. La siguiente acción editorial corresponde a Claude: aplicar las correcciones propuestas en `REVISION_MANUALES_U2.md` y `REVISION_GUIAS_UX.md` a los originales externos. Esta tarea solo los revisó. No se ejecutó Power BI Desktop: sus recuentos se conciliaron con SQL equivalente. El laboratorio no se reinició para generar estas evidencias y permanece cerrado fuera de clase.

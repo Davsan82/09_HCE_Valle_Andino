@@ -1,6 +1,6 @@
 # Preparación de la comprobación del PBIX
 
-Estado al 30/11/2026: **preparado el contraste; construcción y ejecución del tablero en espera**. El docente indicó esperar para definir si lo construye Codex o Claude. No se creó un PBIX ni se instaló Desktop.
+Estado al 30/11/2026: **preparado el contraste; ejecución Desktop pendiente por falta del PBIX del caso y del motor disponible**. La segunda tanda pidió comprobar ambas rutas del manual v04; ver [C17_MANUAL_V04.md](C17_MANUAL_V04.md). No se creó un PBIX ni se instaló Desktop.
 
 ## Archivos preparados
 

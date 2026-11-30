@@ -48,3 +48,7 @@ Todos los resultados de esta tabla están **NO EJECUTADOS EN DESKTOP**. Los valo
 Las conciliaciones previas de SQL continúan documentadas en [REVISION_MANUALES_U2.md](REVISION_MANUALES_U2.md) y [revision-manuales-u2-resultados.json](revision-manuales-u2-resultados.json). No prueban por sí solas las medidas DAX, el modelo, la actualización ni las visualizaciones de un PBIX.
 
 El aplicativo HCE, sus bases y su despliegue no se modificaron en esta revisión. Los originales de los manuales permanecen intactos.
+
+## Segunda tanda C17 · 30/11/2026
+
+El nuevo pedido de comprobar el manual v04 se revisó en [powerbi/C17_MANUAL_V04.md](powerbi/C17_MANUAL_V04.md). La búsqueda renovada sigue sin localizar PBIX del caso ni Desktop disponible. Ruta Excel, variante PostgreSQL y regla completa revisadas como preparación; ejecución de ambas rutas, motor M/DAX y visualizaciones siguen sin realizarse.

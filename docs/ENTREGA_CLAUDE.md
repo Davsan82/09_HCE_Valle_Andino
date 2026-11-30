@@ -70,3 +70,47 @@ Evidencia, limitaciones y pruebas que faltan en [REVISION_PBIX_DESKTOP.md](REVIS
 El docente indicó esperar para decidir si Codex o Claude construye el tablero y preparar lo necesario. Se dejó el paquete [powerbi/README.md](powerbi/README.md), las consultas `db/auditoria/04_control_pbix.sql` y la plantilla [RESULTADOS_DESKTOP_PLANTILLA.md](powerbi/RESULTADOS_DESKTOP_PLANTILLA.md). Las consultas se ejecutaron contra main con auditor_lectura y BEGIN READ ONLY: **21 controles de datos aprobados**, más confirmación de identidad del lector y solo lectura. Evidencia en [CONTROL_SQL_RESULTADOS.json](powerbi/CONTROL_SQL_RESULTADOS.json).
 
 La comprobación del PBIX continúa **NO EJECUTADA**: no se creó tablero, no se instaló Desktop ni se modificaron los originales. Pendiente definir responsable, disponer del PBIX y Desktop, y ejecutar las pruebas P01–P18 de la plantilla. Esto corresponde al material Power BI, sin cambios funcionales al aplicativo.
+
+## C18 · Guías actualizadas · 30/11/2026
+
+G2/G3 reemplazadas por los PDF del 30/11/2026; G4/G5/G6 agregadas en la nueva sección «Sesión 2» de Ayuda. Copias exactas, sin edición de originales.
+
+| Original | Copia pública | SHA-256 |
+|---|---|---|
+| `PSMA01469_U1_S1_G2_Leer_un_recurso_FHIR.pdf` | `G2_Leer_un_recurso_FHIR.pdf` | `71305827316faade793e0505e9e7dac01f3fea771a05d331295cd8e0cbcf038d` |
+| `PSMA01469_U1_S1_G3_Taller_recorrido_y_matriz.pdf` | `G3_Taller_recorrido_y_matriz.pdf` | `592a52c9d181f48ca58088c9f929d873f187ddb28105b1e93d8d43c03e43c2cf` |
+| `PSMA01469_U1_S2_G4_Ingenieria_social.pdf` | `G4_Ingenieria_social.pdf` | `5f666025bac1941f171626187e2986ae04cb6f2a31ffc809b4c9161dde519c21` |
+| `PSMA01469_U1_S2_G5_Ficha_laboratorio.pdf` | `G5_Ficha_laboratorio.pdf` | `83eebfd833e9bbf0fe44d5285c67717ec93a75f318f7911578a145e03fd32301` |
+| `PSMA01469_U1_S2_G6_Instrumento_seguridad.pdf` | `G6_Instrumento_seguridad.pdf` | `3e2009bac952ebf0d70f7b0b70c0f7032ac6e84f1066ae8eea0aa36fea826653` |
+
+## C20 · Ruta real de Medicación · 30/11/2026
+
+Comprobado en Netlify seguro con perfiles temporales DOCENTE y ESTUDIANTE: `/atenciones/A0015667` no contiene pestaña ni sección Medicación. La ruta real es `/pacientes/P003433` → **Medicación**, donde se comprobó la fila de **A0015667** con ambos perfiles. No se crea `15_atencion_medicacion.png` ni una entrada de captura atribuida a una pantalla inexistente. Evidencia de perfiles en `docs/capturas/c02/verificacion-medicacion.json`; capturas técnicas locales en `artifacts/c20/`. Las cuentas temporales se eliminaron con sus sesiones. Para el guion de Demo 1, cambiar «En la atención, abrir Medicación» por «En la historia del paciente P003433, abrir Medicación y localizar A0015667».
+
+## C19 · Manual SQL v04 conforme · 30/11/2026
+
+Se ejecutaron los 18 SELECT originales contra main con auditor_lectura, BEGIN READ ONLY y sslmode=verify-full (TLS y certificado autorizados). Comparación con las tablas Resultado esperado: **18/18 conformes**, incluidos los filtros de los pasos 6–12, 14 y 15. Informe en [REVISION_MANUALES_U2_v04.md](REVISION_MANUALES_U2_v04.md); evidencia en `revision-manuales-u2-v04-resultados.json`. No se publican valores calculados de 2024 ni se modifican originales.
+
+## C21 · Acceso concurrente comprobado; suspensión pendiente · 30/11/2026
+
+Host recomendado: **ep-shiny-salad-bege1wjf-pooler.c-9.us-east-2.aws.neon.tech**, puerto 5432, neondb, auditor_lectura, TLS verify-full. Clave existente por mensaje privado individual del aula; nunca en Git, foros, código M o capturas. Timeout persistente de **60 s** ya configurado y verificado, sin cambios de datos ni permisos de escritura. Prueba de 40 conexiones simultáneas: **40/40 conformes**; evidencia `c21-concurrencia.json`. Detalles de capacidad y límites en [CLASES_U2_CONEXION.md](CLASES_U2_CONEXION.md).
+
+**Pendiente de C21:** no se garantiza ausencia de suspensión durante una clase futura. La revisión automática rechazó cambiar persistentemente la suspensión de main a indefinida (-1), por su impacto potencial en costos/disponibilidad y falta de autorización específica para ese cambio. No se aplicó. Se necesita autorización y definir la ventana de clase/restauración; el estado active observado no equivale a una garantía de disponibilidad.
+
+## C17 · Segunda tanda: alcance v04 revisado, Desktop pendiente · 30/11/2026
+
+Se renovó la búsqueda de PBIX/PBIP/PBIT en 08_Claude y el inventario de aplicaciones: no se localizó tablero del caso ni Power BI Desktop disponible. Se leyó el manual Power BI v04: fuentes Excel presentes; variante PostgreSQL sin anexar 2025; regla lógica de completa del paso 15 contrastada con SQL; alcance de conciliación histórico/completo revisado. **No se ejecutó Power Query, DAX ni un PBIX.** Informe [powerbi/C17_MANUAL_V04.md](powerbi/C17_MANUAL_V04.md). C17 sigue EN CURSO por falta del archivo y del motor, no se declara HECHO. No se modificaron los originales.
+
+## Segunda tanda · Resultado y validación · 30/11/2026
+
+| Pedido, en orden | Resultado | Commit |
+|---|---|---|
+| C18 | HECHO: G2/G3 actuales y Sesión 2 con G4/G5/G6; PDF exactos y hashes registrados | 5331123 |
+| C20 | HECHO: ambos perfiles comprobados; Medicación está en la historia del paciente, no en la ficha de atención; ruta corregida | 4f7a2cc |
+| C19 | HECHO: 18/18 SELECT originales v04 conformes; BEGIN READ ONLY y TLS verify-full; sin publicar respuestas reservadas | 129e4aa |
+| C21 | EN CURSO: 40/40 clientes con pooling y timeout 60 s conformes; suspensión requiere autorización específica tras rechazo automático | bb1814a |
+| C17 | EN CURSO: alcance del manual v04 revisado; falta PBIX del caso y Desktop para ejecutar las dos rutas | ea27b9c |
+
+Validación de esta tanda: TypeScript aprobado; build seguro sin secretos ni escenarios LAB; integridad de las cinco copias de C18 confirmada entre originales, carpeta pública y build; prueba de Ayuda/Panel docente a 320/390/1600 px, sin desbordamiento, con descarga de G1–G6 y verificación SHA-256, aprobada en validación. C20 se comprobó en el sitio seguro publicado con DOCENTE y ESTUDIANTE temporales; cuentas y sesiones eliminadas. No se repitió la regresión completa de fases anteriores porque no se cambió la API ni sus permisos. Lab permanece pausado.
+
+Para las clases: host pooled y entrega privada de contraseña descritos en CLASES_U2_CONEXION.md. No se aplicó el cambio de suspensión rechazado ni se modificaron datos históricos o permisos de escritura. Los resultados SQL y las verificaciones de disponibilidad no certifican la ejecución de Power BI Desktop.

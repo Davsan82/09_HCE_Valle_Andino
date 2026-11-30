@@ -61,14 +61,17 @@ export async function configureLabSite(config: Record<string, string>) {
     LAB_DATABASE_HOST: new URL(config.ownerUrl).hostname,
     LAB_ESCENARIOS: "L01,L02,L03,L04,L05,L06,L07",
   };
-  await netlify(
-    "accounts/6933be15c7d983a0a2ae89a5/env?site_id=" + config.siteId,
-    "POST",
-    Object.entries(values).map(([key, value]) => ({
-      key,
-      values: [{ value, context: "all" }],
-    })),
+  const envPath = "accounts/6933be15c7d983a0a2ae89a5/env";
+  const query = "?site_id=" + config.siteId;
+  const existing = new Set(
+    (await netlify(envPath + query)).map((entry: { key: string }) => entry.key),
   );
+  for (const [key, value] of Object.entries(values)) {
+    const variable = { key, values: [{ value, context: "all" }] };
+    if (existing.has(key))
+      await netlify(envPath + "/" + key + query, "PUT", variable);
+    else await netlify(envPath + query, "POST", [variable]);
+  }
   await netlify("sites/" + config.siteId, "PATCH", {
     repo: {
       provider: "github",

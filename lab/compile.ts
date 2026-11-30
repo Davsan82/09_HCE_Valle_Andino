@@ -151,10 +151,17 @@ export async function patchLaboratory(target: string) {
     ),
   );
   const main = path.join(target, "web/src/main.tsx");
-  await writeFile(
-    main,
-    "import './lab.css';\n" + (await readFile(main, "utf8")),
-  );
+  let frontend = await readFile(main, "utf8");
+  if (enabled("L01")) {
+    // LAB: L01 · la pantalla docente permite observar el mismo contraste que la API.
+    frontend = frontend
+      .replace("minLength={15}", "minLength={1}")
+      .replace(
+        "Elija una frase de 15 a 128 caracteres. No use una contraseña común.",
+        "Laboratorio: política de longitud mínima desactivada. Máximo 128 caracteres.",
+      );
+  }
+  await writeFile(main, "import './lab.css';\n" + frontend);
   await writeFile(
     path.join(target, "web/src/lab.css"),
     ".lab-banner{position:sticky;top:0;z-index:9999;background:#a00000;color:white;padding:14px;text-align:center;font-weight:700}",

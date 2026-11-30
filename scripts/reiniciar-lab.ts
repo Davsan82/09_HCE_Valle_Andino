@@ -17,14 +17,9 @@ if (
   );
 async function enabled(value: boolean) {
   await netlify(
-    "accounts/6933be15c7d983a0a2ae89a5/env?site_id=" + cfg.siteId,
-    "POST",
-    [
-      {
-        key: "LAB_ENABLED",
-        values: [{ value: String(value), context: "all" }],
-      },
-    ],
+    "accounts/6933be15c7d983a0a2ae89a5/env/LAB_ENABLED?site_id=" + cfg.siteId,
+    "PUT",
+    { key: "LAB_ENABLED", values: [{ value: String(value), context: "all" }] },
   );
 }
 async function deployAndVerify(open: boolean) {

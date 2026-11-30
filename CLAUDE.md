@@ -1,5 +1,7 @@
 # Contexto de trabajo para Claude
 
+Encargo editorial actual: [docs/ENCARGO_CLAUDE_MATERIALES.md](docs/ENCARGO_CLAUDE_MATERIALES.md). Reúne los informes que revisar, las correcciones que aplicar y las capturas vigentes para manuales, guías y presentaciones.
+
 Leer primero `AGENTS.md`, `docs/ESTADO.md` y `docs/CAMBIOS.md`. El estado actual de entrega visual está en `docs/ENTREGA_CLAUDE.md`; los criterios de identidad y adaptación están en `docs/12_Guia_visual.md`.
 
 Las cinco fases del aplicativo están implementadas. La actualización UX/UI está publicada en https://hce-valle-andino.netlify.app. Mantener los permisos y el aislamiento del laboratorio, que permanece pausado fuera de clase.

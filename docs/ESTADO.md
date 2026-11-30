@@ -306,3 +306,7 @@ Pedidos ejecutados en orden C11 → C13 → C14 → C15 → C16 → C12; tambié
 Despliegues comprobados del código `ffa6589`: seguro `6b0dea723cbc06f1ccc72cdb`, laboratorio `6b0dea72a1a1a92c455c2138`, ambos ready. Verificación reproducible de materiales: `npx tsx scripts/verificar-materiales.ts` (Chromium y variables privadas locales). Los secretos siguen fuera de Git.
 
 No quedan pedidos pendientes del aplicativo en CAMBIOS. La siguiente acción editorial corresponde a Claude: aplicar las correcciones propuestas en `REVISION_MANUALES_U2.md` y `REVISION_GUIAS_UX.md` a los originales externos. Esta tarea solo los revisó. No se ejecutó Power BI Desktop: sus recuentos se conciliaron con SQL equivalente. El laboratorio no se reinició para generar estas evidencias y permanece cerrado fuera de clase.
+
+## Encargo editorial guardado para Claude · 30/11/2026
+
+Se creó `docs/ENCARGO_CLAUDE_MATERIALES.md` con el mensaje solicitado: informes que revisar, correcciones de manuales y guías, sustitución de capturas y entrega esperada. Enlazado desde CLAUDE.md y ENTREGA_CLAUDE.md; pedido registrado en CAMBIOS.md. Se verificaron los enlaces locales del encargo. Es una entrega documental para GitHub; las correcciones de los originales corresponden a Claude. No cambia el aplicativo ni requiere repetir las pruebas funcionales.

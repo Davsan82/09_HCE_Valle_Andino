@@ -1,5 +1,7 @@
 # Entrega visual a Claude · 30/11/2026
 
+**Mensaje de trabajo para Claude:** [ENCARGO_CLAUDE_MATERIALES.md](ENCARGO_CLAUDE_MATERIALES.md). Contiene el encargo completo para corregir manuales, guías y capturas de los materiales.
+
 Aplicativo publicado: https://hce-valle-andino.netlify.app. Las cinco fases están implementadas y la renovación UX/UI incorpora identidad propia, ilustraciones originales, navegación móvil y adaptación de los módulos. Estado funcional y resultados completos en [ESTADO.md](ESTADO.md); pedidos en [CAMBIOS.md](CAMBIOS.md); identidad en [12_Guia_visual.md](12_Guia_visual.md).
 
 ## Capturas para los materiales

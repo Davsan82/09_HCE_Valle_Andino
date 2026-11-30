@@ -4,6 +4,8 @@ Registro de ajustes que llegan del docente o de la preparación de materiales de
 
 Estados: PENDIENTE · EN CURSO · HECHO (fase y commit) · RECHAZADO (motivo en `PREGUNTAS.md`).
 
+Pedido documental del 30/11/2026: **HECHO**. El mensaje para que Claude aplique las correcciones de C14/C15 y renueve las capturas de sus materiales quedó guardado en [ENCARGO_CLAUDE_MATERIALES.md](ENCARGO_CLAUDE_MATERIALES.md), enlazado desde CLAUDE.md y ENTREGA_CLAUDE.md. La creación del encargo no implica que Claude ya haya corregido los originales.
+
 | ID | Fecha | Pedido | Motivo | Fase | Estado |
 |---|---|---|---|---|---|
 | C01 | 29/11/2026 | Los recursos FHIR de la demo deben conservar exactamente estos identificadores y referencias: `Patient/P003433`, `Encounter/A0015667`, `Observation/R0007171`, `Communication/N-R0007171` (`about` → `Observation/R0007171`, `recipient` → `Practitioner/U027`). En `Observation.code` usar LOINC 2823-3 con `display` «Potasio en suero o plasma». Pueden añadirse campos (`system`, `meta`), pero no cambiar ids ni referencias. | La guía del estudiante G2 reproduce estos JSON. | 2 | HECHO (fase 2; commit 3695dba) |

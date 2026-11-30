@@ -5,6 +5,14 @@ import {
   useLocation,
   type To,
 } from "react-router-dom";
+function sessionFailure(status: number, path: string) {
+  if (
+    status === 401 &&
+    !path.endsWith("/auth/ingreso") &&
+    typeof window !== "undefined"
+  )
+    window.dispatchEvent(new Event("hce:session-ended"));
+}
 export function presentationPath(to: To, search: string): To {
   if (
     typeof to !== "string" ||
@@ -43,6 +51,7 @@ export async function download(path: string, body?: unknown) {
       : {}),
   });
   if (!r.ok) {
+    sessionFailure(r.status, path);
     const e = await r.json();
     throw new Error(e.error || "No se pudo descargar.");
   }
@@ -91,6 +100,7 @@ export async function api(path: string, body?: unknown) {
       : {}),
   });
   const data = await response.json();
+  if (!response.ok) sessionFailure(response.status, path);
   if (!response.ok)
     throw new Error(data.error || "No se pudo cargar la información.");
   return data;

@@ -17,7 +17,8 @@ Navegación lateral fija con los módulos permitidos para el rol. Encabezado con
 | `/bitacora` | Bitácora | Tabla de `v_bitacora_unificada` con filtros: periodo, actor, rol, acción, resultado, origen, atención. Resaltado: DENEGADO en ámbar; eventos sin IP o sesión en rojo; actor con cuenta cesada con etiqueta. | Exportar CSV (calidad, docente) |
 | `/usuarios` | Cuentas | Lista de cuentas con rol, estado (activa, cesada, bloqueada) y fecha de baja. | Bloquear o activar (docente) |
 | `/fhir` | Vista FHIR | Selector de recurso y JSON con resaltado de sintaxis; botón «copiar». Ver `07_FHIR.md`. | Ver JSON |
-| `/docente` | Panel docente | Cambio rápido de perfil (abre sesión con otro rol para la demo), reinicio de datos de cohorte, enlace al entorno de laboratorio. | Solo DOCENTE |
+| `/docente` | Panel docente | Cambio rápido de perfil (abre sesión con otro rol para la demo) y reinicio de datos de cohorte. El laboratorio se entrega por acceso privado, sin enlace público. | DOCENTE o SUPERADMINISTRADOR |
+| `/clave` | Cambio de contraseña | Clave actual y nueva frase; también accesible tras el primer ingreso. | Usuario original, fuera de demostración |
 
 ## Reglas de interfaz
 

@@ -58,7 +58,7 @@ describe('Fase 1 · repetibilidad y semilla',()=>{
  });
  it('crea 101 cuentas con bcrypt y conserva roles y bajas',async()=>{
   expect(Number(await scalar("SELECT count(*) FROM hce_app.cuenta WHERE dataset_id='DEMO_SEMILLA'"))).toBe(101);
-  expect(Number(await scalar("SELECT count(*) FROM hce_app.cuenta WHERE password_hash NOT LIKE '$2b$12$%'"))).toBe(0);
+  expect(Number(await scalar("SELECT count(*) FROM hce_app.cuenta WHERE password_hash NOT LIKE '$2b$12$%' AND password_hash NOT LIKE 'bcrypt-sha256-v1$$2b$12$%'"))).toBe(0);
   expect(Number(await scalar('SELECT count(*) FROM hce_app.cuenta c JOIN ipress_sim.usuarios u USING(usuario_id) WHERE c.rol_app<>u.rol OR c.fecha_baja IS DISTINCT FROM u.fecha_baja'))).toBe(0);
   expect(await scalar("SELECT activa FROM hce_app.cuenta WHERE usuario_id='U060'")).toBe(false);
  });

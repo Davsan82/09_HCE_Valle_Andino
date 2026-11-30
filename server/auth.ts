@@ -1,4 +1,5 @@
 import bcrypt from "bcryptjs";
+import { hashPassword, verifyPassword } from "./passwords.js";
 import type pg from "pg";
 import {
   audit,
@@ -33,7 +34,7 @@ export async function auth(c: pg.PoolClient, req: Request, path: string) {
         "SELECT *,fecha_baja<(now() AT TIME ZONE 'America/Lima')::date AS cesada FROM hce_app.cuenta WHERE upper(login)=$1 FOR UPDATE",
         [login],
       );
-      const matches = await bcrypt.compare(password, a?.password_hash || dummy);
+      const matches = await verifyPassword(password, a?.password_hash || dummy);
       const now = Date.now();
       const ceased = a && (!a.activa || a.cesada);
       const blocked =
@@ -174,34 +175,35 @@ export async function auth(c: pg.PoolClient, req: Request, path: string) {
     }
     const b = await body(req);
     const password = typeof b.nueva === "string" ? b.nueva : "";
-    const {
-      rows: [row],
-    } = await c.query(
-      "SELECT password_hash FROM hce_app.cuenta WHERE usuario_id=$1",
-      [a.usuario_id],
-    );
-    const valid =
-      typeof b.actual === "string" &&
-      b.actual.length <= 128 &&
-      (await bcrypt.compare(b.actual, row.password_hash));
-    if (!valid || !passwordAllowed(password) || b.actual === password) {
-      await audit(c, req, a, {
-        accion: "CAMBIO_CLAVE",
-        recurso_tipo: "CUENTA",
-        recurso_id: a.usuario_id,
-        resultado: "DENEGADO",
-        motivo: "Clave actual o política de contraseña no válida",
-      });
-      throw new HttpError(
-        400,
-        "Use la clave actual y una nueva frase de 15 a 128 caracteres que no sea común.",
-      );
-    }
-    const hash = await bcrypt.hash(password, 12);
-    const token = newToken();
-    const stored = sessionHash(token);
     await c.query("BEGIN");
     try {
+      const {
+        rows: [row],
+      } = await c.query(
+        "SELECT password_hash FROM hce_app.cuenta WHERE usuario_id=$1 FOR UPDATE",
+        [a.usuario_id],
+      );
+      const valid =
+        typeof b.actual === "string" &&
+        b.actual.length <= 128 &&
+        (await verifyPassword(b.actual, row.password_hash));
+      if (!valid || !passwordAllowed(password) || b.actual === password) {
+        await audit(c, req, a, {
+          accion: "CAMBIO_CLAVE",
+          recurso_tipo: "CUENTA",
+          recurso_id: a.usuario_id,
+          resultado: "DENEGADO",
+          motivo: "Clave actual o política de contraseña no válida",
+        });
+        await c.query("COMMIT");
+        throw new HttpError(
+          400,
+          "Use la clave actual y una nueva frase de 15 a 128 caracteres que no sea común.",
+        );
+      }
+      const hash = await hashPassword(password);
+      const token = newToken();
+      const stored = sessionHash(token);
       await c.query(
         "UPDATE hce_app.cuenta SET password_hash=$2,debe_cambiar_clave=false WHERE usuario_id=$1",
         [a.usuario_id, hash],
@@ -220,11 +222,11 @@ export async function auth(c: pg.PoolClient, req: Request, path: string) {
         recurso_id: a.usuario_id,
       });
       await c.query("COMMIT");
+      return { data: { ok: true }, cookie: sessionCookie(token) };
     } catch (e) {
       await c.query("ROLLBACK");
       throw e;
     }
-    return { data: { ok: true }, cookie: sessionCookie(token) };
   }
   throw new HttpError(404, "Ruta no encontrada.");
 }

@@ -232,6 +232,15 @@ describe("Fase 4 · controles pareados", () => {
   }
 });
 describe("Aislamiento", () => {
+  it("el usuario SQL del curso no puede ingresar a lab", async () => {
+    expect(
+      (
+        await db.query(
+          "SELECT rolcanlogin FROM pg_roles WHERE rolname='auditor_lectura'",
+        )
+      ).rows[0].rolcanlogin,
+    ).toBe(false);
+  });
   it("rechaza conexiones del laboratorio al destino seguro", async () => {
     setup(false);
     const wrong = new URL(process.env.MIGRATION_DATABASE_URL!);

@@ -1,4 +1,5 @@
 import { auditFilters } from "./audit-query.js";
+import { dateRange, pageNumber } from "./filters.js";
 import type pg from "pg";
 import {
   audit,
@@ -94,7 +95,7 @@ export async function clinical(
   if (path === "/api/pacientes" && req.method === "GET") {
     await authorize(c, req, a, "ADMINISTRATIVO", "BUSQUEDA");
     const search = (q.get("q") || "").trim();
-    const page = Math.max(1, Math.min(500, Number(q.get("pagina")) || 1));
+    const page = pageNumber(q.get("pagina"), 500);
     if (
       search.length < 3 ||
       search.length > 80 ||
@@ -211,6 +212,7 @@ export async function clinical(
   }
   if (path === "/api/laboratorio" && req.method === "GET") {
     await authorize(c, req, a, "RESULTADO", "LISTA");
+    dateRange(q);
     const values: unknown[] = [];
     const where = ["true"];
     if (q.get("criticos") === "1") where.push("r.es_critico");
@@ -229,7 +231,7 @@ export async function clinical(
         );
       }
     }
-    const page = Math.max(1, Math.min(1000, Number(q.get("pagina")) || 1));
+    const page = pageNumber(q.get("pagina"), 1000);
     values.push((page - 1) * 20);
     const { rows } = await c.query(
       resultSQL +
@@ -322,7 +324,7 @@ export async function clinical(
   if (path === "/api/bitacora" && req.method === "GET") {
     await authorize(c, req, a, "BITACORA", q.get("atencion") || "LISTA");
     const { values, where } = auditFilters(q, a);
-    const page = Math.max(1, Math.min(5000, Number(q.get("pagina")) || 1));
+    const page = pageNumber(q.get("pagina"), 5000);
     values.push((page - 1) * 50);
     const { rows } = await c.query(
       `SELECT b.*,coalesce(c.nombre_mostrado,b.actor) AS nombre_mostrado,c.fecha_baja,ctx.docente_id FROM hce_audit.v_bitacora_unificada b LEFT JOIN hce_app.cuenta c ON c.usuario_id=b.actor LEFT JOIN hce_audit.v_contexto_docente ctx ON ctx.evento_id::text=b.evento_id WHERE ${where} ORDER BY b.momento DESC,b.evento_id LIMIT 51 OFFSET $${values.length}`,

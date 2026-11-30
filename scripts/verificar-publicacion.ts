@@ -1,6 +1,7 @@
 import "dotenv/config";
 import pg from "pg";
 import bcrypt from "bcryptjs";
+import { verifyPassword } from "../server/passwords.js";
 import { randomBytes, createHash } from "node:crypto";
 import { unzipSync, strFromU8 } from "fflate";
 import { writeFile, readFile } from "node:fs/promises";
@@ -170,8 +171,10 @@ try {
   );
   check(
     accounts.length === source.alumnos.length + 1 &&
-      accounts.every((a) => a.activa),
-    "Superadministrador y nueve alumnos activos",
+      accounts.some(
+        (a) => a.usuario_id === "SUP01" && a.rol_app === "SUPERADMINISTRADOR",
+      ),
+    "Superadministrador y nueve alumnos conservados",
   );
   check(
     source.alumnos.every((s: Record<string, string>) =>
@@ -189,14 +192,17 @@ try {
   for (const account of accounts)
     initial =
       initial &&
-      account.debe_cambiar_clave &&
-      (await bcrypt.compare(
-        secretKeys[account.usuario_id],
-        account.password_hash,
-      ));
+      (account.debe_cambiar_clave
+        ? await verifyPassword(
+            secretKeys[account.usuario_id],
+            account.password_hash,
+          )
+        : /^(?:bcrypt-sha256-v1\$)?\$2[aby]\$12\$[./A-Za-z0-9]{53}$/.test(
+            account.password_hash,
+          ));
   check(
     initial,
-    "Claves iniciales reales conservadas sin iniciar sesiones de alumnos",
+    "Claves pendientes de cambio o actualizadas conservadas sin iniciar sesiones de alumnos",
   );
   for (const guide of [
     "G2_Leer_un_recurso_FHIR.pdf",

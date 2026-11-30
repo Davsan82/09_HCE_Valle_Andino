@@ -6,7 +6,7 @@ La fase 4 usa el sitio Netlify `hce-valleandino-lab`, configuración `lab/netlif
 
 La Edge Function exige autenticación básica en todas las rutas, agrega `noindex, nofollow, noarchive` y desactiva caché. La API vuelve a exigir la autenticación docente para proteger también la ruta directa de Functions. Sin configuración o con `LAB_ENABLED=false`, el acceso se cierra.
 
-Las credenciales de puerta y las siete cuentas de prueba se entregan exclusivamente en `../.hce-private/Laboratorio_acceso_docente.md`, fuera del repositorio. `lab-infra.json`, `lab-cuentas.json` y el caso de prueba local de búsqueda permanecen allí. Nunca copiar esos archivos al directorio publicado.
+Las credenciales de puerta y las siete cuentas de prueba se entregan exclusivamente en `../.hce-private/Laboratorio_acceso_docente.md`, fuera del repositorio. `lab-infra.json`, `lab-cuentas.json` y el caso de prueba local de búsqueda permanecen allí. Nunca copiar esos archivos al directorio publicado. El rol `auditor_lectura` queda sin LOGIN en lab: la conexión SQL entregada para el curso solo debe funcionar en main.
 
 Después de copiar main, se revocan todas las sesiones, se vacía la bitácora operativa copiada, se reemplazan todas las claves por claves exclusivas y se eliminan correos, códigos y nombres personales de las cuentas del curso; estas quedan inactivas. Se mantiene el histórico de datos de prueba. El acceso a documentos privados y Blobs está bloqueado en el laboratorio.
 
@@ -23,8 +23,8 @@ L02 ejecuta la búsqueda en una transacción PostgreSQL de solo lectura, protoco
 ## Reiniciar antes de clase
 
 1. Cerrar la puerta con `LAB_ENABLED=false`. Con Netlify, los cambios de entorno requieren un nuevo despliegue para hacerse efectivos; confirmar HTTP 401 incluso usando las credenciales correctas antes de restaurar.
-2. Ejecutar `npx tsx scripts/reiniciar-lab.ts --confirmar-lab`, con `NEON_API_KEY` solo en el entorno local. El script valida identificador, nombre, padre y que la rama no sea predeterminada/protegida antes de restaurar desde su padre. No borra ni recrea main y conserva el endpoint de lab.
-3. Alternativa con conector: autorizar expresamente el reinicio de `lab`, proyecto `mute-dew-45186297`, y luego ejecutar `npx tsx scripts/reiniciar-lab.ts --confirmar-lab --restaurado-por-conector`.
+2. Ejecutar `npx tsx scripts/reiniciar-lab.ts --confirmar-lab`, con `NEON_API_KEY` solo en el entorno local. El script valida identificador, nombre, padre y que la rama no sea predeterminada/protegida antes de restaurar desde su padre. Espera explícitamente el estado `ready` de Neon antes de comparar y anonimizar; si vence el plazo o cambia el destino, no reabre el sitio. No borra ni recrea main y conserva el endpoint de lab.
+3. Alternativa con conector: autorizar expresamente el reinicio de `lab`, proyecto `mute-dew-45186297`, confirmar mediante el conector que la rama ya está `ready` y luego ejecutar `npx tsx scripts/reiniciar-lab.ts --confirmar-lab --restaurado-por-conector`.
 4. Se comparan hashes y recuentos del histórico y estructura de columnas con main, antes de aplicar la capa de privacidad. La evidencia queda en `artifacts/reinicio-lab.json`. El estado resultante conserva esa copia histórica y añade intencionalmente el aislamiento de claves e identidades. No debe servirse la copia sin anonimizar.
 5. Se regeneran claves de cuentas de prueba, se reaplican permisos de solo lectura y contraseña exclusiva del rol. Revisar el Markdown privado actualizado; desplegar y verificar antes de abrir la clase.
 

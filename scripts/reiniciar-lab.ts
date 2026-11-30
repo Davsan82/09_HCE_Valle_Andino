@@ -4,6 +4,7 @@ import { writeFile, mkdir } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import pg from "pg";
 import { resolve } from "./db.js";
+import { waitForLabReady } from "./lab-reset-state.js";
 const cfg = await labConfig();
 const confirmed = process.argv.includes("--confirmar-lab");
 if (
@@ -81,6 +82,14 @@ if (!process.argv.includes("--restaurado-por-conector")) {
     body: JSON.stringify({ source_branch_id: cfg.parentId }),
   });
   if (!reset.ok) throw new Error("No se pudo restaurar lab; permanece pausado");
+  await waitForLabReady(async () => {
+    const response = await fetch(base + cfg.branchId, { headers });
+    if (!response.ok)
+      throw new Error(
+        "No se pudo confirmar el estado de Neon; lab permanece pausado",
+      );
+    return (await response.json()).branch;
+  });
 }
 // Se compara el histórico completo antes de aplicar la capa de privacidad del laboratorio.
 const main = new pg.Client({

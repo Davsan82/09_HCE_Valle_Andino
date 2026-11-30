@@ -21,6 +21,8 @@ export async function sanitizeLab() {
     await c.query("DELETE FROM hce_app.nota");
     await c.query("DELETE FROM hce_app.notificacion");
     await c.query("DELETE FROM hce_app.dispensacion");
+    // El auditor del curso solo accede a main; no heredar su acceso SQL en lab.
+    await c.query("ALTER ROLE auditor_lectura NOLOGIN");
     const { rows } = await c.query(
       "SELECT usuario_id,dataset_id FROM hce_app.cuenta",
     );

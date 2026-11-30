@@ -26,6 +26,10 @@ Basados en la matriz del expediente del caso (MAT-ROL-06) más dos roles del cur
 - Una cuenta con `fecha_baja` anterior a hoy no puede iniciar sesión; al darla de baja se revocan sus sesiones.
 - Sesión: expira tras 30 minutos de inactividad y 8 horas en total.
 
+La revisión integral conserva las claves iniciales existentes. Los cambios nuevos usan un formato versionado `bcrypt-sha256-v1`: SHA-256 de la frase completa con dominio propio y bcrypt con sal/coste 12, para no truncar frases de más de 72 bytes. El formato heredado sigue válido para las claves entregadas; se rechazan candidatos heredados de más de 72 bytes. No hay claves del curso ya cambiadas en ese formato antiguo al momento de esta revisión. No se reescriben hashes ni se restablecen claves de producción durante las pruebas.
+
+El usuario puede cambiar su contraseña desde el encabezado, salvo durante una demostración. Los cambios simultáneos se serializan al comprobar la clave actual. El cambio de perfil no elude bloqueos temporales. Al recuperar el foco o recibir un rechazo de sesión, la interfaz verifica la identidad y retira los datos protegidos si la sesión venció; cambiar de cuenta vuelve a cargar las pantallas con sus permisos.
+
 ## Cuentas de demostración
 
 | Cuenta | Rol | Uso |

@@ -51,10 +51,10 @@ export async function teacher(
       const {
         rows: [user],
       } = await c.query(
-        "SELECT usuario_id,rol_app,nombre_mostrado,activa,(fecha_baja<(now() AT TIME ZONE 'America/Lima')::date) AS cesada FROM hce_app.cuenta WHERE usuario_id=$1 FOR SHARE",
+        "SELECT usuario_id,rol_app,nombre_mostrado,activa,(bloqueada_hasta>now()) AS bloqueada,(fecha_baja<(now() AT TIME ZONE 'America/Lima')::date) AS cesada FROM hce_app.cuenta WHERE usuario_id=$1 FOR SHARE",
         [target],
       );
-      if (!user || !user.activa || user.cesada) {
+      if (!user || !user.activa || user.cesada || user.bloqueada) {
         await audit(
           c,
           req,

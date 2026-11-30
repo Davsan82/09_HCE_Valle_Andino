@@ -1,6 +1,8 @@
 import type { Account } from "./security.js";
 import { HttpError } from "./security.js";
+import { dateRange } from "./filters.js";
 export function auditFilters(q: URLSearchParams, a: Account) {
+  dateRange(q);
   const values: unknown[] = [];
   const clauses = ["true"];
   if (["ASISTENCIAL", "ESTUDIANTE"].includes(a.rol_app)) {
@@ -25,8 +27,6 @@ export function auditFilters(q: URLSearchParams, a: Account) {
   for (const param of ["desde", "hasta"]) {
     const v = q.get(param);
     if (v) {
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(v) || Number.isNaN(Date.parse(v)))
-        throw new HttpError(400, "Fecha no válida.");
       values.push(v);
       clauses.push(
         `(b.momento AT TIME ZONE 'America/Lima')::date ${param === "desde" ? ">=" : "<="} $${values.length}::date`,

@@ -140,7 +140,8 @@ function Login() {
   );
 }
 function ChangePassword() {
-  const { refresh } = useContext(Auth);
+  const { refresh, user } = useContext(Auth);
+  const navigate = useNavigate();
   const [actual, setActual] = useState(""),
     [nueva, setNueva] = useState(""),
     [error, setError] = useState(""),
@@ -158,6 +159,9 @@ function ChangePassword() {
           try {
             await api("/auth/clave", { actual, nueva });
             await refresh();
+            setActual("");
+            setNueva("");
+            navigate("/inicio");
           } catch (e) {
             setError((e as Error).message);
           } finally {
@@ -190,6 +194,18 @@ function ChangePassword() {
         {error && <ErrorBox message={error} />}
         <button disabled={busy}>Guardar contraseña</button>
       </form>
+      {user?.debe_cambiar_clave && (
+        <button
+          className="ghost"
+          disabled={busy}
+          onClick={async () => {
+            await api("/auth/salir", {});
+            await refresh();
+          }}
+        >
+          Cerrar sesión
+        </button>
+      )}
     </section>
   );
 }
@@ -349,6 +365,7 @@ function Layout() {
             <span className="role">
               {user.rol_app} · {user.usuario_id}
             </span>
+            {!user.docente_id && <Link to="/clave">Cambiar contraseña</Link>}
             <button
               className="ghost"
               onClick={async () => {
@@ -1437,6 +1454,18 @@ function App() {
   };
   useEffect(() => {
     void refresh();
+    const ended = () => {
+      setUser(null);
+      setReason("");
+      setTicket("");
+    };
+    const focused = () => void refresh();
+    window.addEventListener("hce:session-ended", ended);
+    window.addEventListener("focus", focused);
+    return () => {
+      window.removeEventListener("hce:session-ended", ended);
+      window.removeEventListener("focus", focused);
+    };
   }, []);
   if (loading)
     return (
@@ -1448,14 +1477,20 @@ function App() {
     <Auth.Provider
       value={{ user, refresh, reason, setReason, ticket, setTicket }}
     >
-      <Routes>
+      <Routes
+        key={
+          user
+            ? [user.usuario_id, user.rol_app, user.docente_id || ""].join(":")
+            : "anonimo"
+        }
+      >
         <Route path="/ingreso" element={<Login />} />
         <Route element={<Layout />}>
           <Route path="/inicio" element={<Home />} />
           <Route
             path="/clave"
             element={
-              user?.debe_cambiar_clave ? (
+              !user?.docente_id ? (
                 <ChangePassword />
               ) : (
                 <Navigate to="/inicio" replace />

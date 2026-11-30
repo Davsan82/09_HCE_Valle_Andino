@@ -2,6 +2,7 @@ import type pg from "pg";
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import { audit, authorize, HttpError, type Account } from "./security.js";
 import { documentsStore } from "./storage.js";
+import { pageNumber } from "./filters.js";
 export const pharmacySQL = `SELECT p.prescripcion_id,p.atencion_id,p.medicamento_id,p.dosis,p.via,p.frecuencia,p.prescrito_por,
  CASE WHEN d.dispensacion_id IS NOT NULL THEN 'DISPENSADA' ELSE p.estado END AS estado,
  coalesce(d.dispensado_por,p.dispensado_por) AS dispensado_por,coalesce(d.dispensado_en,p.dispensado_en) AS dispensado_en,
@@ -65,10 +66,7 @@ export async function operations(
         `(CASE WHEN d.dispensacion_id IS NOT NULL THEN 'DISPENSADA' ELSE p.estado END)=$${values.length}`,
       );
     }
-    const page = Math.max(
-      1,
-      Math.min(1000, Math.floor(Number(q.get("pagina")) || 1)),
-    );
+    const page = pageNumber(q.get("pagina"), 1000);
     values.push((page - 1) * 20);
     const { rows } = await c.query(
       pharmacySQL +
@@ -172,7 +170,7 @@ export async function operations(
     const state = q.get("estado") || "ACTIVA";
     if (!["ACTIVA", "ALTA", "TODAS"].includes(state))
       throw new HttpError(400, "Estado no válido.");
-    const page = Math.max(1, Math.floor(Number(q.get("pagina")) || 1));
+    const page = pageNumber(q.get("pagina"), 1000);
     const filtered = all.filter((h) => state === "TODAS" || h.estado === state);
     const shown = filtered.slice((page - 1) * 20, page * 20);
     const active = all.filter((h) => h.estado === "ACTIVA");

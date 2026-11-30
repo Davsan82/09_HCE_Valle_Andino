@@ -59,7 +59,7 @@ WHERE b.actor = 'U060'
   AND a.inicio < DATE '2025-01-01';
 ```
 
-El resultado es 78. La baja histórica de U060 se obtiene de `ipress_sim.usuarios`, aunque después se edite la cuenta del aplicativo. Los eventos de la HCE se evalúan con la baja de `hce_app.cuenta`. Se mantiene el criterio documentado de día posterior a la baja, no hora de edición de la cuenta. Los tres eventos de U027 en A0015667 conservan sus identificadores, IP y sesión.
+El resultado de esta consulta filtrada es 78 (atenciones de 2022–2024). Sin ese filtro de inicio, el histórico completo, incluido 2025, tiene 176 accesos exitosos posteriores a la baja de U060. La baja histórica de U060 se obtiene de `ipress_sim.usuarios`, aunque después se edite la cuenta del aplicativo. Los eventos de la HCE se evalúan con la baja de `hce_app.cuenta`. Se mantiene el criterio documentado de día posterior a la baja, no hora de edición de la cuenta. Los tres eventos de U027 en A0015667 conservan sus identificadores, IP y sesión.
 
 ## Integración con Power BI
 

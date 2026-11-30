@@ -25,7 +25,7 @@
 | Caso | Datos |
 |---|---|
 | Recorrido S1 | P003433 · A0015667 (ginecología, 03/03/2024, inicio 08:07, cierre 18:07, firmante U027) · R0007171 crítico, validado 13:07, aviso 13:39 a U027 · 3 accesos de U027 con IP y sesión |
-| Cuenta cesada | U060, SOPORTE, baja 30/06/2024; 78 accesos exitosos posteriores en atenciones de 2022–2024 (01/07 al 15/12/2024) |
+| Cuenta cesada | U060, SOPORTE, baja 30/06/2024; 176 accesos exitosos posteriores a la baja en todo el histórico, incluido 2025; 78 corresponden a atenciones de 2022–2024 (01/07 al 15/12/2024) |
 | Aviso tardío | R0006992, atención A0015230 (pediatría, teleconsulta, 01/01/2024), validado 23:58, aviso 03:02 del día siguiente a U004 (184 min) |
 | Taller S1 | Atenciones del extracto de la Unidad I: A0000003, A0000039, A0005001, A0005014, A0005022, A0005026, A0011021, A0011023 |
 

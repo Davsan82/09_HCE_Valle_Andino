@@ -6,4 +6,6 @@ Las cinco fases del aplicativo están implementadas. La actualización UX/UI est
 
 Usar las capturas versionadas de `docs/capturas/ux/` para los materiales actuales: login e inicio en computadora y celular. Son capturas reales de Netlify con un perfil docente temporal, eliminado al terminar. No contienen credenciales ni identidades de alumnos. Ver procedencia y tamaños en `docs/capturas/ux/capturas.json`.
 
-G1 sigue pendiente de material docente. Las guías las prepara Claude; no confundir esa dependencia con un módulo pendiente del aplicativo. Las credenciales del docente, alumnos, SQL y laboratorio están exclusivamente en la carpeta privada hermana `.hce-private`, nunca en GitHub ni en los documentos públicos.
+G1 entregada por Claude e incorporada a /ayuda junto a G2/G3 (C12/C04 cerrados). Las guías las prepara Claude; no confundir esa dependencia con un módulo pendiente del aplicativo. Las credenciales del docente, alumnos, SQL y laboratorio están exclusivamente en la carpeta privada hermana `.hce-private`, nunca en GitHub ni en los documentos públicos.
+
+Pedidos C11–C16 completados en el orden solicitado. Capturas C02 actuales: `docs/capturas/c02/`; seguridad: `docs/capturas/s2/`. Revisar `docs/REVISION_MANUALES_U2.md` y `docs/REVISION_GUIAS_UX.md` para aplicar correcciones a los materiales externos, que Codex no modificó. U060: Unidad 1 usa 78 (atenciones 2022–2024); Unidad 2 con 2025 usa 176. Detalles de validación y publicación en ESTADO.

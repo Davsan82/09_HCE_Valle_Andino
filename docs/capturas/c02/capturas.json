@@ -1,0 +1,109 @@
+{
+  "fecha": "2026-11-30T21:21:25.659Z",
+  "baseURL": "http://localhost:5173",
+  "viewport": {
+    "width": 1600,
+    "height": 900
+  },
+  "deviceScaleFactor": 2,
+  "capturas": [
+    {
+      "archivo": "01_ingreso.png",
+      "url": "http://localhost:5173/ingreso",
+      "width": 3200,
+      "height": 1800,
+      "sha256": "6484c164b09ffa0b68a0b5f39e48e91377686a586be33c7d735ad4801588e50f"
+    },
+    {
+      "archivo": "02_panel.png",
+      "url": "http://localhost:5173/inicio",
+      "width": 3200,
+      "height": 1800,
+      "sha256": "4e696ecd5b0fce3656a64e39923afce2735350ea7ee31471fac2207f3826116b"
+    },
+    {
+      "archivo": "03_busqueda_P003433.png",
+      "url": "http://localhost:5173/admision?q=P003433",
+      "width": 3200,
+      "height": 1800,
+      "sha256": "8e7d6edd419d4b2c3602c00f1862afa5b923d1f17b9bf18eb0dd65ca8759819a"
+    },
+    {
+      "archivo": "04_atencion_A0015667.png",
+      "url": "http://localhost:5173/atenciones/A0015667",
+      "width": 3200,
+      "height": 1800,
+      "sha256": "4b4943685ba6f1bd68f714204c48bb886610e0420f6c226bd5409643d55131bf"
+    },
+    {
+      "archivo": "05_laboratorio_criticos.png",
+      "url": "http://localhost:5173/laboratorio?criticos=1",
+      "width": 3200,
+      "height": 1800,
+      "sha256": "2fa0b929d9d672b99d4273eeeae408ec5f67bc3a53517464c766342ab7ceed7d"
+    },
+    {
+      "archivo": "06_bitacora_A0015667.png",
+      "url": "http://localhost:5173/bitacora?atencion=A0015667&origen=HISTORICO_2022_2025",
+      "width": 3200,
+      "height": 1800,
+      "sha256": "bb021643b4e05792d51d254f8d8490d8c76a09766286586f4cf1f367474bf013"
+    },
+    {
+      "archivo": "07_FHIR_R0007171.png",
+      "url": "http://localhost:5173/fhir",
+      "width": 3200,
+      "height": 1800,
+      "sha256": "697daaba95c3d786109363217d947006253467c66f9b8073fbba509073852802"
+    },
+    {
+      "archivo": "08_acceso_denegado_U051.png",
+      "url": "http://localhost:5173/atenciones/A0015667",
+      "width": 3200,
+      "height": 1800,
+      "sha256": "6245b8761b7c078195b4cd1aae7af01ebd91474a63a16797497636d5e2bf50e5"
+    },
+    {
+      "archivo": "09_ingreso_rechazado_U060.png",
+      "url": "http://localhost:5173/ingreso",
+      "width": 3200,
+      "height": 1800,
+      "sha256": "777184a9dce3358dd08375c221909c6714015202f1f194db68df810b30a0856d"
+    },
+    {
+      "archivo": "10_farmacia.png",
+      "url": "http://localhost:5173/farmacia",
+      "width": 3200,
+      "height": 1800,
+      "sha256": "312f4a0c878f8c293124c66e7a00a300c94e458536bcba5044d4d3e1e8749bf4"
+    },
+    {
+      "archivo": "11_hospitalizacion.png",
+      "url": "http://localhost:5173/hospitalizacion",
+      "width": 3200,
+      "height": 1800,
+      "sha256": "46f4ee723de60e6d4e1eca5fc49695c27526f881769acc347122043c1e67d7f3"
+    },
+    {
+      "archivo": "12_documentos.png",
+      "url": "http://localhost:5173/documentos?paciente=P003433",
+      "width": 3200,
+      "height": 1800,
+      "sha256": "8f1354fab9ab2bd7ce3cf24b9983c4512c69a1df672db5b620cc637ef56e7a39"
+    },
+    {
+      "archivo": "13_panel_docente.png",
+      "url": "http://localhost:5173/docente",
+      "width": 3200,
+      "height": 1800,
+      "sha256": "3b1608d8146cf96c4635a964dd188b8c9a3cab57f4af8fbb5229b0ac5c4ee998"
+    },
+    {
+      "archivo": "14_modo_presentacion.png",
+      "url": "http://localhost:5173/atenciones/A0015667?presentacion=1",
+      "width": 3200,
+      "height": 1800,
+      "sha256": "b29bf09c297311908b45a912d74bb47faec984dabc0d9d5d4456797ef493cefc"
+    }
+  ]
+}

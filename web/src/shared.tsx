@@ -5,6 +5,22 @@ import {
   useLocation,
   type To,
 } from "react-router-dom";
+export function HistoricalAccountEvidence() {
+  return (
+    <section className="card">
+      <h2>Caso U060 · Alcance del histórico</h2>
+      <p>
+        U060 registra 176 accesos exitosos posteriores a la baja en todo el
+        histórico, incluido 2025; 78 corresponden a atenciones de 2022–2024.
+      </p>
+      <p className="muted">
+        Unidad 1 usa 78; Unidad 2, al incluir 2025, usa 176. Son evidencias
+        históricas: el ingreso actual de la cuenta cesada se rechaza en el
+        entorno seguro.
+      </p>
+    </section>
+  );
+}
 function sessionFailure(status: number, path: string) {
   if (
     status === 401 &&

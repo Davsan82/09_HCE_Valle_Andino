@@ -38,7 +38,7 @@ Codex trabaja una fase por tarea. Cada fase termina con sus pruebas en verde y `
 
 ### Fase 5
 - `auditor_lectura` puede consultar `ipress_sim.*` y `hce_audit.v_*` y no puede escribir.
-- `v_bitacora_unificada` devuelve los accesos exitosos de U060 posteriores a la baja con origen `HISTORICO_2022_2025`; 78 de ellos corresponden a atenciones de 2022–2024.
+- `v_bitacora_unificada` devuelve los 176 accesos exitosos de U060 posteriores a la baja con origen `HISTORICO_2022_2025`; 78 de ellos corresponden a atenciones de 2022–2024.
 
 ## Prompt sugerido para iniciar cada fase en Codex
 

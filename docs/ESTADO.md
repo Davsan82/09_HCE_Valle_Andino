@@ -31,7 +31,7 @@ Ejecutadas contra `fase-1-validacion` y después contra la rama de destino `br-b
 |---|---|
 | Histórico: pacientes / atenciones / accesos / autorizaciones / resultados | 8.500 / 26.000 / 78.000 / 567 / 11.770, conforme |
 | Recorrido P003433–A0015667–R0007171 y tres accesos de U027 | Conforme, fechas, horas y referencias exactas |
-| U060 y 78 accesos posteriores a baja en atenciones 2022–2024 | Conforme, 01/07–15/12/2024 |
+| U060: 176 accesos posteriores a baja en todo el histórico; 78 en atenciones 2022–2024 | Conforme; los 78 del histórico 2022–2024 corresponden al 01/07–15/12/2024 |
 | R0006992 y ocho atenciones del taller | Conforme; aviso tardío de 184 minutos |
 | Cinco migraciones ejecutadas dos veces más | Sin errores; huellas del contenido conservadas |
 | Repetición de carga del histórico y semilla | Sin duplicados ni cambios de contenido |
@@ -262,3 +262,27 @@ Resultado final de esta entrega: **34/34 pruebas Playwright aprobadas**, sin fal
 Se capturaron directamente desde Netlify el login y el inicio en computadora (1366 × 900) y celular (390 × 844), en página completa. Se verificaron visualmente las cuatro imágenes. El inicio se obtuvo con una cuenta docente temporal creada para la captura y eliminada después junto con sus sesiones; no se usó la cuenta personal del superadministrador ni se cambiaron claves del curso.
 
 Las imágenes están versionadas en `docs/capturas/ux/`, con procedencia en `capturas.json`. Índice visible para Claude en `docs/ENTREGA_CLAUDE.md` y contexto de continuidad en `CLAUDE.md`. README enlaza ambos documentos. Regeneración: `npm run capturas:ux`, con las variables locales privadas y Chromium configurados. El script se ejecutó correctamente y TypeScript fue aprobado. Esta entrega documental no cambia la interfaz ni los permisos; las validaciones UX/UI previas siguen registradas arriba.
+
+## C11 completado · 30/11/2026
+
+Las 14 capturas C02 se regeneraron con la interfaz actual, conservando nombres, ventana de 1600 × 900 y escala 2 (PNG de 3200 × 1800). Se versionan en docs/capturas/c02/ junto con capturas.json (fecha, URL de cada pantalla, tamaño y SHA-256). Se usa la rama de validación con el mismo código publicado y perfiles del caso; el panel muestra solo los perfiles de demostración, sin el padrón de alumnos. No se modificaron imágenes antiguas usadas en materiales externos.
+
+## C13 completado · 30/11/2026
+
+Capturas actuales de seguridad y pares L01/L03/L06/L07 (seguro/laboratorio) en `docs/capturas/s2/`, con URLs y hashes en `capturas.json`. Incluye DENEGADO, U051, rechazo U060 y exportación CSV con SHA-256 verificado. Solo comportamiento visible y bitácora, sin cadenas de ataque, credenciales ni datos de alumnos. Se abrió una ventana protegida del laboratorio para la captura y se volvió a pausar (401 aun con autenticación básica válida). No se reinició la base. Las cuentas docentes temporales y sus sesiones fueron eliminadas; se conservan los eventos de auditoría. L02/L04/L05 sin capturas. L07 prueba ausencia de lecturas auditadas en lab frente a lecturas registradas en seguro, con login presente como control.
+
+## C14 completado · 30/11/2026
+
+Informe `docs/REVISION_MANUALES_U2.md` y evidencia `docs/revision-manuales-u2-resultados.json`: 18 SELECT del manual ejecutados contra main con auditor_lectura en transacción de solo lectura; 4 controles de 2022 exactos (93,84 %, 87,04 %, 95,86 %, 75,26 %). Se documentan diferencias de conexión, permisos y universo con 2025. Power BI contrastado mediante SQL equivalente, sin afirmar ejecución del PBIX. Originales sin cambios.
+
+## C15 completado · 30/11/2026
+
+Informe `docs/REVISION_GUIAS_UX.md`: G2/G3/G4/G6 y los dos guiones docentes leídos íntegramente; frases y reemplazos exactos para menús/rutas, filtros, FHIR, U060 y L01/L03/L06/L07. No se modificaron materiales externos. Claude debe aplicar las correcciones editoriales propuestas.
+
+## C16 completado · 30/11/2026
+
+U060: **176** accesos históricos exitosos posteriores a la baja en todo el histórico, incluido 2025; **78** en atenciones de 2022–2024. **Unidad 1 usa 78; Unidad 2 con 2025 usa 176.** Ayuda y Panel docente comparten el mismo componente de explicación, sin contar eventos actuales como histórico. Datos de prueba, aceptación y operación SQL actualizados. Recuento corroborado en main por el lector durante C14: 78 + 98 = 176.
+
+## C12 y C04 completados · 30/11/2026
+
+G1 entregada por Claude: `PSMA01469_U1_S1_G1_Acceso_y_uso_de_la_HCE.pdf`. Copia exacta en `web/public/guias/G1_Acceso_y_uso_de_la_HCE.pdf`, enlace junto a G2/G3 en `/ayuda`. SHA-256: `854af568cdfee964c85f98fbfdf30eb0847687bde35ade2ac8f2f7720d34daa8`. No se redactó ni modificó la guía. Esta entrega cierra la dependencia G1 anotada en estados anteriores.

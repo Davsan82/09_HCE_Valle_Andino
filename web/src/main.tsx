@@ -26,6 +26,7 @@ import {
   type Row,
   type User,
   presentationPath,
+  HistoricalAccountEvidence,
 } from "./shared.js";
 import {
   Pharmacy,
@@ -1467,8 +1468,16 @@ function Help() {
         <h2>Guías para la sesión 1</h2>
         <ul className="guide-list">
           <li>
-            <span>G1 · Acceso y uso de la HCE</span>
-            <p>Pendiente de publicación por el docente.</p>
+            <a
+              href="/guias/G1_Acceso_y_uso_de_la_HCE.pdf"
+              target="_blank"
+              rel="noreferrer"
+            >
+              G1 · Acceso y uso de la HCE (PDF)
+            </a>
+            <p>
+              Ingreso, cambio de contraseña y recorrido inicial del aplicativo.
+            </p>
           </li>
           <li>
             <a
@@ -1498,6 +1507,7 @@ function Help() {
           fallidos, la cuenta se bloquea durante 15 minutos.
         </p>
       </section>
+      <HistoricalAccountEvidence />
     </>
   );
 }

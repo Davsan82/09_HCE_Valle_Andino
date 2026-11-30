@@ -60,3 +60,6 @@ docs/                Especificación (empezar por AGENTS.md)
 | `docs/10_Despliegue.md` | Neon, Netlify y variables de entorno |
 | `docs/11_Plan_de_trabajo_y_aceptacion.md` | Fases y pruebas de aceptación |
 | `docs/12_Guia_visual.md` | Diseño de la interfaz |
+| `docs/ENTREGA_CLAUDE.md` | Capturas actuales y continuidad de materiales |
+| `docs/REVISION_MANUALES_U2.md` | Conciliación real de SQL y recuentos de Power BI |
+| `docs/REVISION_GUIAS_UX.md` | Frases que actualizar en guías y guiones docentes |

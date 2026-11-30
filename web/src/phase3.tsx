@@ -12,6 +12,7 @@ import {
   Link,
   download,
   presentationPath,
+  HistoricalAccountEvidence,
   type Row,
 } from "./shared.js";
 function Heading({ title, sub }: { title: string; sub: string }) {
@@ -414,6 +415,7 @@ export function TeacherPanel() {
         title="Panel docente"
         sub="Demostraciones por perfil y operación de la cohorte."
       />
+      <HistoricalAccountEvidence />
       <Status data={data} error={error} />
       {message && (
         <p className="notice" role="status">

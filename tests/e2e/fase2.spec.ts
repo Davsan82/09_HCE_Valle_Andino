@@ -236,7 +236,7 @@ test("cookie opaca protegida, caducidad, cierre de sesión y revocación por baj
     );
   }
 });
-test("EST01 solo lee, ve su propia bitácora y tiene ayuda G2/G3", async ({
+test("EST01 solo lee, ve su propia bitácora y abre las guías G1/G2/G3", async ({
   page,
 }) => {
   await login(page, "EST01");
@@ -266,9 +266,16 @@ test("EST01 solo lee, ve su propia bitácora y tiene ayuda G2/G3", async ({
   await expect(
     page.getByRole("link", { name: "G3 · Taller de recorrido y matriz (PDF)" }),
   ).toBeVisible();
+  const g1 = page.getByRole("link", {
+    name: "G1 · Acceso y uso de la HCE (PDF)",
+  });
+  await expect(g1).toBeVisible();
+  const pdf = await page.request.get((await g1.getAttribute("href"))!);
+  expect(pdf.status()).toBe(200);
+  expect((await pdf.body()).subarray(0, 5).toString()).toBe("%PDF-");
   await expect(
-    page.getByText("Pendiente de publicación por el docente."),
-  ).toBeVisible();
+    page.getByText(/U060 registra 176 accesos exitosos/),
+  ).toContainText("78 corresponden a atenciones de 2022–2024");
 });
 test("FHIR Patient, Encounter, Observation y Communication validan contra esquema oficial R4", async ({
   request,

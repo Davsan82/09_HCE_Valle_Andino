@@ -1,0 +1,155 @@
+{
+  "fecha": "2026-11-30T21:15:05.366Z",
+  "ventanaClase": true,
+  "viewport": {
+    "width": 1600,
+    "height": 900
+  },
+  "deviceScaleFactor": 2,
+  "capturas": [
+    {
+      "archivo": "L01_seguro.png",
+      "url": "https://hce-valle-andino.netlify.app/clave",
+      "sha256": "7ee8e36ec7bcb66745d29b430266eb924ba319fb89326f449f7f73993c4c3d89"
+    },
+    {
+      "archivo": "L01_seguro_bitacora.png",
+      "url": "https://hce-valle-andino.netlify.app/bitacora",
+      "sha256": "f10e35b3ac186b5f415843ef5a3cdded0468fc634c7c86566243e13314faea97"
+    },
+    {
+      "archivo": "L03_seguro.png",
+      "url": "https://hce-valle-andino.netlify.app/atenciones/A0015667",
+      "sha256": "d78db1d83ecd17bf5278dcd998b0a4cda9c2982913c070349439a6308035398b"
+    },
+    {
+      "archivo": "02_acceso_denegado_U051.png",
+      "url": "https://hce-valle-andino.netlify.app/atenciones/A0015667",
+      "sha256": "d78db1d83ecd17bf5278dcd998b0a4cda9c2982913c070349439a6308035398b"
+    },
+    {
+      "archivo": "L03_seguro_bitacora.png",
+      "url": "https://hce-valle-andino.netlify.app/bitacora",
+      "sha256": "468da9bfc9f9031cbf16356aa16176c9fd91e396d6dcbd6f4331165deeb98e5d"
+    },
+    {
+      "archivo": "01_bitacora_denegados.png",
+      "url": "https://hce-valle-andino.netlify.app/bitacora",
+      "sha256": "212514892888ed5e41b5f447d8eae7f574ce4b1b208c2e8572826b46bfba5739"
+    },
+    {
+      "archivo": "L06_seguro.png",
+      "url": "https://hce-valle-andino.netlify.app/ingreso",
+      "sha256": "80ad2764042e81558bdd4147482bc9564db2e6978f6deef59475b596df3905a9"
+    },
+    {
+      "archivo": "03_ingreso_rechazado_U060.png",
+      "url": "https://hce-valle-andino.netlify.app/ingreso",
+      "sha256": "80ad2764042e81558bdd4147482bc9564db2e6978f6deef59475b596df3905a9"
+    },
+    {
+      "archivo": "L06_seguro_bitacora.png",
+      "url": "https://hce-valle-andino.netlify.app/bitacora",
+      "sha256": "77b73a6f8504002e40c41740a24fd53585ae566774481c492a95f05fcc7f06af"
+    },
+    {
+      "archivo": "L07_seguro_resultados.png",
+      "url": "https://hce-valle-andino.netlify.app/laboratorio?criticos=1",
+      "sha256": "4086d53d18603cc1261379ac00290dc4f2724f0ca92e28c9f2b1ef9a2804ed93"
+    },
+    {
+      "archivo": "L07_seguro_login_bitacora.png",
+      "url": "https://hce-valle-andino.netlify.app/bitacora",
+      "sha256": "848b79f361159ac034ad25793f0189e989d9a47b8f2340ad8a1d63ae99fffa9b"
+    },
+    {
+      "archivo": "L07_seguro_lecturas_bitacora.png",
+      "url": "https://hce-valle-andino.netlify.app/bitacora",
+      "sha256": "156eb6eaaaefd1ef78887c053bd622b41db2cd6c6707a87587a9a5cd1cf9d570"
+    },
+    {
+      "archivo": "04_evento_exportacion.png",
+      "url": "https://hce-valle-andino.netlify.app/bitacora",
+      "sha256": "056f7b083d3675588bf4ccbb50b6c6ad723d4844830af41d94fb631b0628b1f4"
+    },
+    {
+      "archivo": "L01_laboratorio.png",
+      "url": "https://hce-valleandino-lab.netlify.app/inicio",
+      "sha256": "a379e428055f60290ba3fef879088875d39401f6ca050f15b613892aa2cec755"
+    },
+    {
+      "archivo": "L01_laboratorio_bitacora.png",
+      "url": "https://hce-valleandino-lab.netlify.app/bitacora",
+      "sha256": "30a88c3873935de115bec954bda08508fe1fc054060a4ec2b1a45f42871c3147"
+    },
+    {
+      "archivo": "L03_laboratorio.png",
+      "url": "https://hce-valleandino-lab.netlify.app/atenciones/A0015667",
+      "sha256": "9fbd69aea71fe4565c4d9047f787a8ff90a63b8ba9def7b11e7b83b371148cb3"
+    },
+    {
+      "archivo": "L03_laboratorio_bitacora.png",
+      "url": "https://hce-valleandino-lab.netlify.app/bitacora",
+      "sha256": "144bcef8b6ba3482f3954506b34c014383f5f3ba2ba1c70d54f11657a457a9fb"
+    },
+    {
+      "archivo": "L06_laboratorio.png",
+      "url": "https://hce-valleandino-lab.netlify.app/inicio",
+      "sha256": "48d0cb4a19f353a5be622ed9e9f5f6d3d7f2dd50b48d1d0afa932bde4b555773"
+    },
+    {
+      "archivo": "L06_laboratorio_bitacora.png",
+      "url": "https://hce-valleandino-lab.netlify.app/bitacora",
+      "sha256": "f75a05f9f54de24630341e04d7fa337c416ca23abed79d83e56553038309b746"
+    },
+    {
+      "archivo": "L07_laboratorio_resultados.png",
+      "url": "https://hce-valleandino-lab.netlify.app/laboratorio?criticos=1",
+      "sha256": "bf17d52c56d98749e2074c124078a4961e05a95b9f4990b41f7a03d77cde5b95"
+    },
+    {
+      "archivo": "L07_laboratorio_login_bitacora.png",
+      "url": "https://hce-valleandino-lab.netlify.app/bitacora",
+      "sha256": "42e47f863940cfa1cd6354fe3c569e5cf79c7592c57d50f74eb8d7fb437f14c8"
+    },
+    {
+      "archivo": "L07_laboratorio_lecturas_bitacora.png",
+      "url": "https://hce-valleandino-lab.netlify.app/bitacora",
+      "sha256": "2f787b74adbef145a8b746bc8b71389cb9e061951b7f89c713ec443c67956d24"
+    }
+  ],
+  "evidence": [
+    {
+      "escenario": "L01",
+      "entorno": "seguro",
+      "resultado": "DENEGADO",
+      "prueba": "Clave común omitida de las capturas"
+    },
+    {
+      "escenario": "L07",
+      "entorno": "seguro",
+      "lecturas_resultado": 20
+    },
+    {
+      "exportacion": "bitacora_20261130_1614.csv",
+      "sha256": "bitacora_20261130_1614.csv.sha256",
+      "integridad": true
+    },
+    {
+      "escenario": "L01",
+      "entorno": "laboratorio",
+      "resultado": "EXITO",
+      "prueba": "Clave común omitida de las capturas"
+    },
+    {
+      "escenario": "L07",
+      "entorno": "laboratorio",
+      "lecturas_resultado": 0
+    }
+  ],
+  "sinCapturas": [
+    "L02",
+    "L04",
+    "L05"
+  ]
+}

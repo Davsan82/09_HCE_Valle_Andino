@@ -1,0 +1,2 @@
+# Las evidencias exportadas conservan sus bytes para verificar SHA-256.
+docs/capturas/**/*.csv -text

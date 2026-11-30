@@ -10,6 +10,9 @@ test("la banda roja identifica el laboratorio en el ingreso", async ({
     { exact: true },
   );
   await expect(banner).toBeVisible();
+  await expect(page.getByText("Entorno seguro", { exact: true })).toHaveCount(
+    0,
+  );
   await expect(banner).toHaveCSS("background-color", "rgb(160, 0, 0)");
   await expect(page.getByLabel("Usuario", { exact: true })).toBeVisible();
 });

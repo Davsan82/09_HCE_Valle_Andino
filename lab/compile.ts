@@ -151,7 +151,10 @@ export async function patchLaboratory(target: string) {
     ),
   );
   const main = path.join(target, "web/src/main.tsx");
-  let frontend = await readFile(main, "utf8");
+  let frontend = (await readFile(main, "utf8")).replaceAll(
+    "Entorno seguro",
+    "Entorno de laboratorio",
+  );
   if (enabled("L01")) {
     // LAB: L01 · la pantalla docente permite observar el mismo contraste que la API.
     frontend = frontend

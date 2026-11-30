@@ -234,6 +234,10 @@ describe("Fase 4 · controles pareados", () => {
 describe("Aislamiento", () => {
   it("rechaza conexiones del laboratorio al destino seguro", async () => {
     setup(false);
+    const wrong = new URL(process.env.MIGRATION_DATABASE_URL!);
+    wrong.username = "hce_app";
+    process.env.DATABASE_URL = wrong.toString();
+    process.env.SITE_ID = cfg.siteId;
     const result = spawnSync(
       process.execPath,
       [
@@ -241,7 +245,7 @@ describe("Aislamiento", () => {
         "tsx",
         "--input-type=module",
         "-e",
-        "import {database} from './.generated/server/database.ts';try{database();process.exit(2)}catch{process.exit(0)}",
+        "import {database} from './.generated/server/database.ts';try{database();process.exit(2)}catch(e){process.exit(e.message.includes('Laboratorio aislado')?0:3)}",
       ],
       { cwd: resolve(), env: process.env, encoding: "utf8" },
     );

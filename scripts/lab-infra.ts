@@ -48,7 +48,9 @@ export async function configureLabSite(config: Record<string, string>) {
   const app = new URL(config.ownerUrl);
   app.username = "hce_app";
   app.password = config.appPassword;
-  app.hostname = app.hostname.replace(".c-9", "-pooler.c-9");
+  app.hostname = app.hostname
+    .replace("-pooler", "")
+    .replace(".c-9", "-pooler.c-9");
   const values = {
     DATABASE_URL: app.toString(),
     SESSION_SECRET: config.sessionSecret,

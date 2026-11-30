@@ -12,3 +12,11 @@ Codex anota aquí lo que no esté claro en la especificación y la decisión pro
 - La semilla fija el corte del caso en 31/01/2026 y genera ocho hospitalizaciones activas a esa fecha, sin depender del reloj de ejecución.
 - Los informes se generan localmente con hash y clave de almacenamiento prevista; la subida a Netlify Blobs queda para fase 3.
 - Se crean las vistas y el rol lector como infraestructura prevista por las migraciones 003–004. Los flujos de conexión de estudiantes y Power BI de fase 5 siguen pendientes.
+
+## Decisiones de la fase 2 · 29/11/2026
+
+- G1 no está entre los materiales disponibles. El docente indicó expresamente que las guías las elabora Claude y que Codex se encargue del aplicativo. No se redacta una guía alternativa: `/ayuda` muestra G1 pendiente y enlaza los PDF originales G2/G3 sin cambios. C04 queda con esta dependencia externa documentada.
+- La selección de ámbitos exclusivos para Functions requiere un plan superior de Netlify. Se mantienen el plan y las variables cifradas del sitio, con los ámbitos predeterminados completos; el cliente solo incorpora código de `web/`, sin importaciones de secretos ni prefijos VITE_ para ellos.
+- La prueba de esquema oficial R4 conserva el archivo original; al cargarlo en AJV se cambia únicamente el metadato raíz heredado `id` por `$id`, sin modificar las definiciones ni sus restricciones.
+- Se exige cambio inicial de contraseña mediante la API y la interfaz. Las pruebas restablecen cuentas únicamente en la rama aislada; no cambian contraseñas del docente ni de estudiantes en la base de destino.
+- Para capturas y pruebas de los tres eventos históricos se usa el filtro de origen HISTORICO_2022_2025, de modo que los eventos recientes no los desplacen a otra página de la bitácora.

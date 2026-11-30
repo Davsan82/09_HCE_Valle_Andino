@@ -2,9 +2,9 @@
 
 ## Requisitos
 
-- Cuenta gratuita de Neon (proyecto `psma01469-hce`, región AWS São Paulo).
-- Cuenta gratuita de Netlify conectada al repositorio de GitHub.
-- Node 20 y `psql` para la carga inicial.
+- Proyecto Neon existente `mute-dew-45186297`, base `neondb`, región AWS us-east-2, PostgreSQL 18.7. No crear una segunda base.
+- Sitio Netlify existente: https://hce-valle-andino.netlify.app, conectado a https://github.com/Davsan82/09_HCE_Valle_Andino.
+- Node.js 22 para build y Functions. El cargador TypeScript de fase 1 permite cargar el histórico sin `psql`.
 
 ## Variables de entorno
 
@@ -15,6 +15,7 @@
 | `LAB_ESCENARIOS` | Build de laboratorio | Lista de escenarios activos |
 | `LAB_BASIC_AUTH` | Edge Function del laboratorio | `usuario:clave` del acceso docente |
 | `SESSION_SECRET` | Funciones | Para firmar identificadores de sesión |
+| `APP_ORIGIN` | Funciones | `https://hce-valle-andino.netlify.app`; valida el origen de las escrituras |
 | `DATASET_ID` | Funciones | `LAB_COHORTE_2026_1` |
 | `BLOBS_STORE` | Funciones | Nombre del almacén de documentos |
 | `CUENTAS_CSV_SALIDA` | Script local | Ruta fuera del repo para el CSV de cuentas |
@@ -23,13 +24,15 @@
 
 ## Pasos
 
-1. Crear el proyecto en Neon y la base `hce`. Crear los roles de `003_roles.sql` con contraseñas propias.
+1. Usar el proyecto Neon y la base `neondb` indicados arriba. Los roles de `003_roles.sql` ya están creados.
 2. Cargar el histórico desde `db/ipress_sim/` con el rol propietario (comandos en `db/ipress_sim/LEEME_PostgreSQL.md`).
-3. Ejecutar `db/migrations/001` a `005`.
+3. Ejecutar `npm run db:migrate` para aplicar las migraciones `001` a `006` mediante conexión directa de propietario (`MIGRATION_DATABASE_URL`). La aplicación usa otro rol: `hce_app`.
 4. Ejecutar `db/seed/` y `scripts/crear-cuentas.ts`.
-5. Crear en Netlify el sitio seguro (`APP_BUILD=seguro`) y desplegar.
+5. En el sitio Netlify existente, configurar las variables mediante UI/API y desplegar desde `main`. `netlify.toml` fija `npm run build`, publicación `dist/`, Functions en `netlify/functions/` y build seguro. El plan actual usa todos los ámbitos para las variables; estas no se incorporan al navegador.
 6. Crear la rama `lab` en Neon y el sitio de laboratorio (`APP_BUILD=laboratorio`). Mantenerlo pausado fuera de las sesiones.
 7. Ejecutar las pruebas de aceptación contra ambos sitios.
+
+Los pasos 6 y las pruebas del laboratorio corresponden a fase 4. No se crean ni activan escenarios débiles en fase 2. Procedimiento local, pruebas y capturas en `FASE2_operacion.md`.
 
 ## Operación del curso
 

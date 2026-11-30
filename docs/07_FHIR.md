@@ -37,4 +37,6 @@ Todos requieren sesión, registran un evento `FHIR` y responden `Content-Type: a
 
 `/api/fhir/Patient/P003433`, `/api/fhir/Encounter/A0015667`, `/api/fhir/Observation/R0007171`, `/api/fhir/Communication?about=R0007171`.
 
+Pedido C01: los ids son `P003433`, `A0015667`, `R0007171` y `N-R0007171`. Communication conserva `about` → `Observation/R0007171` y `recipient` → `Practitioner/U027`. La observación usa LOINC `2823-3` con display «Potasio en suero o plasma».
+
 Validar la estructura de los JSON contra los esquemas oficiales de FHIR R4 en las pruebas.

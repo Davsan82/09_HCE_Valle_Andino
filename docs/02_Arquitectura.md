@@ -16,8 +16,8 @@ flowchart LR
 | Componente | Tecnología | Responsabilidad |
 |---|---|---|
 | Interfaz | React + Vite + TypeScript, React Router | Pantallas, sin lógica de permisos (solo oculta lo que el servidor ya niega). |
-| API | Netlify Functions (Node 20, TypeScript) | Autenticación, autorización por recurso, consultas, registro de eventos. |
-| Base de datos | Neon PostgreSQL 16 | Esquemas `ipress_sim` (histórico, lectura), `hce_app` (operación), `hce_audit` (bitácora). |
+| API | Netlify Functions (Node 22, TypeScript) | Autenticación, autorización por recurso, consultas, registro de eventos. |
+| Base de datos | Neon PostgreSQL 18.7, base `neondb`, AWS us-east-2 | Esquemas `ipress_sim` (histórico, lectura), `hce_app` (operación), `hce_audit` (bitácora). |
 | Archivos | Netlify Blobs | Documentos adjuntos de prueba (informes en PDF). En la base solo metadatos. |
 | Sesión | Cookie `httpOnly`, `Secure`, `SameSite=Lax` con identificador opaco; datos de sesión en `hce_app.sesion`. | |
 
@@ -27,7 +27,7 @@ El navegador nunca recibe `DATABASE_URL` ni ninguna clave de servicio.
 
 | Entorno | Sitio Netlify | Rama de Neon | Build | Quién accede |
 |---|---|---|---|---|
-| Seguro | `hce-valleandino` | `main` | `APP_BUILD=seguro` | Docente y estudiantes |
+| Seguro | `hce-valle-andino` | Rama de destino `br-bold-boat-berx80bn` | `APP_BUILD=seguro` | Docente y estudiantes |
 | Laboratorio | `hce-valleandino-lab` | `lab` (se reinicia desde `main`) | `APP_BUILD=laboratorio` | Solo docente, protegido por autenticación básica en una Edge Function |
 
 - El build de laboratorio se genera con una variable de compilación; el build seguro no contiene el código de las debilidades (se excluye por compilación condicional), no solo lo desactiva.

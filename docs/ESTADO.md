@@ -4,7 +4,7 @@
 |---|---|---|---|
 | 0 | Completada | 29/11/2026 | Especificación y pedidos C01–C06 disponibles. |
 | 1 | Completada y verificada en Neon | 29/11/2026 | Cinco migraciones, histórico, roles, semilla y 14 pruebas de aceptación aprobadas en validación y destino. |
-| 2 | Pendiente | | |
+| 2 | Implementada y validada; publicación en verificación | 29/11/2026 | HCE segura mínima, 17 pruebas Vitest y 12 Playwright aprobadas; C04 espera únicamente la guía G1 de Claude. |
 | 3 | Pendiente | | |
 | 4 | Pendiente | | |
 | 5 | Pendiente | | |
@@ -52,6 +52,40 @@ Ver `FASE1_operacion.md`. Con `.env` configurado: `npm ci`, `npm run db:setup`, 
 - La rama `fase-1-validacion` se conserva para reproducir pruebas; no es el entorno de laboratorio de fase 4.
 - El corte de los datos de demostración es 31/01/2026 y la semilla es determinista (1469), salvo las contraseñas de cuenta, que son aleatorias.
 - Las vistas y el rol lector son infraestructura inicial; la fase 5 no se da por terminada.
-- La fase 2 está pendiente: interfaz, autenticación web, API con autorización y bitácora, FHIR y pedidos C01, C02, C04, C05 y C06.
+- La implementación de fase 2 se detalla a continuación.
 - Los PDF se generan localmente; su subida a Netlify Blobs, farmacia y hospitalización en pantalla, panel docente y C03 corresponden a fase 3.
-- No se desplegaron sitios Netlify ni escenarios de seguridad. No se implementaron fases 2–5.
+- La fase 1 no desplegó sitios Netlify ni escenarios de seguridad. Las fases 3–5 siguen pendientes.
+
+## Fase 2 · Aplicativo y seguridad
+
+- React + Vite + TypeScript: ingreso, cambio inicial de contraseña, panel con últimos pacientes consultados, búsqueda paginada, ficha administrativa, historia, atención, notas, laboratorio con filtros y avisos, bitácora filtrable y ayuda.
+- Netlify Functions por recurso; consultas parametrizadas y permisos comprobados en el servidor. Admisión no recibe alergias, grupo sanguíneo ni datos clínicos. Estudiantes solo leen y consultan su propia bitácora. Calidad necesita motivo para datos clínicos; Soporte, motivo y ticket.
+- Contraseñas bcrypt, política de 15–128 caracteres y lista corta de claves comunes, bloqueo de 15 minutos tras cinco fallos, cuenta cesada rechazada, revocación de sesiones y cambio de contraseña obligatorio en primer ingreso.
+- Cookie opaca `__Host-hce`, HttpOnly, Secure y SameSite=Lax. Referencia HMAC en base, caducidad de 30 minutos sin actividad y ocho horas totales. Validación del origen de escrituras y respuestas sin caché.
+- Lecturas, escrituras, intentos denegados y acciones de cuenta generan eventos con IP, referencia de sesión, actor y regla. Nota y aviso se confirman en la misma transacción que su evento. El texto de la nota no se copia a la bitácora.
+- FHIR Patient, Encounter, Observation, Communication, Bundle y AuditEvent. Identificadores y referencias de C01 conservados; Observation usa LOINC 2823-3 y el display solicitado, sin inventar valores biológicos. Vista comparada con campos de pantalla y JSON resaltado.
+- Migración `006_seguridad_fase2.sql` validada en rama aislada y aplicada al destino. Índices y catálogo; histórico sin escrituras desde la aplicación.
+- Netlify existente conectado al repositorio: `hce-valle-andino.netlify.app`. Configuración de build, rutas, Functions, Node 22 y cabeceras en `netlify.toml`. Variables cargadas mediante API, sin secretos en Git ni en el bundle.
+
+## Fase 2 · Pruebas de aceptación
+
+| Comprobación | Evidencia |
+|---|---|
+| Regresión de fase 1 y política de seguridad | 17/17 pruebas Vitest aprobadas |
+| CU01, CU03, CU04, CU05 en navegador | Playwright con PostgreSQL real en rama de validación |
+| CU06 y CU07 | Denegación por API/pantalla y eventos consultados en base |
+| Cookies, inactividad, cierre de sesión y baja | Atributos comprobados en Chromium y revocación confirmada |
+| FHIR R4 | Cuatro recursos validados contra definiciones del esquema oficial, sin alterar sus restricciones |
+| Bloqueo, cambio inicial, motivo/ticket, inyección y CSRF | Casos de aceptación HTTP reales aprobados |
+| Ficha A0015667 a 1366×768 | Sin desplazamiento horizontal; notas y ficha dentro del alto de pantalla |
+| Bundle | Compilación y búsqueda de cadenas de conexión, secretos y marcadores de laboratorio aprobadas |
+| Capturas C02 | Nueve PNG a 1600×900, escala 2, en `artifacts/capturas/20261129/`; revisión visual de atención, bitácora y FHIR |
+
+Reportes locales excluidos de Git: `artifacts/aceptacion-fase2-vitest.json`, `artifacts/aceptacion-fase2-playwright.json`. Comandos y contrato en `FASE2_operacion.md` y `API_fase2.md`.
+
+## Fase 2 · Pedidos y pendientes
+
+- C01, C02 (nueve pantallas de fase 2), C05, C06 y C07 implementados.
+- C04: EST01 y `/ayuda` operativos; G2 y G3 publicados sin cambios. G1 no se encontró; el docente indicó que las guías las elabora Claude. Se deja el material pendiente, sin redactar otra guía ni crear un enlace roto.
+- C03 (modo presentación) y los módulos de fase 3 siguen pendientes. No hay escenarios de laboratorio en el código seguro.
+- El plan actual de Netlify no permite limitar variables al ámbito Functions: se usaron todos los ámbitos compatibles. Las variables no tienen prefijo VITE_ y nunca se importan en el cliente.

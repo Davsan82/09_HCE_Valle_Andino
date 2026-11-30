@@ -17,6 +17,7 @@
     "tests/**/*.ts",
     "vitest.config.ts",
     "server/**/*.ts",
+    "lab/**/*.ts",
     "netlify/**/*.mts",
     "web/src/**/*.tsx",
     "vite.config.ts",

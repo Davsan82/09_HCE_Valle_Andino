@@ -30,3 +30,18 @@ for (const file of files) {
 console.log(
   "Bundle de cliente comprobado: sin secretos ni escenarios de laboratorio.",
 );
+for (const file of [
+  ...(await walk(resolve(".generated/server"))),
+  ...(await walk(resolve(".generated/functions"))),
+]) {
+  const text = await readFile(file, "utf8");
+  if (
+    /LAB:|LAB_DEMO|DEMO_INEXISTENTE|patchLaboratory|LAB_ESCENARIOS/.test(text)
+  )
+    throw new Error(
+      "Código de laboratorio en funciones seguras: " + path.basename(file),
+    );
+}
+console.log(
+  "Funciones seguras comprobadas: sin código ni marcadores de laboratorio.",
+);

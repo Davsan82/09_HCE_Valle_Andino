@@ -13,7 +13,9 @@
 | `DATABASE_URL` | Funciones | Conexión con el rol `hce_app` (con `sslmode=require`) |
 | `APP_BUILD` | Build | `seguro` o `laboratorio` |
 | `LAB_ESCENARIOS` | Build de laboratorio | Lista de escenarios activos |
-| `LAB_BASIC_AUTH` | Edge Function del laboratorio | `usuario:clave` del acceso docente |
+| `LAB_BASIC_USER`, `LAB_BASIC_PASSWORD` | Edge y Functions del laboratorio | Credenciales exclusivas del docente |
+| `LAB_ENABLED` | Edge y Functions del laboratorio | `false` cierra el acceso incluso con credenciales correctas |
+| `LAB_DATABASE_HOST`, `LAB_SITE_ID` | Build del laboratorio | Destinos exclusivos fijados en el artefacto |
 | `SESSION_SECRET` | Funciones | Para firmar identificadores de sesión |
 | `APP_ORIGIN` | Funciones | `https://hce-valle-andino.netlify.app`; valida el origen de las escrituras |
 | `DATASET_ID` | Funciones | `LAB_COHORTE_2026_1` |
@@ -26,13 +28,13 @@
 
 1. Usar el proyecto Neon y la base `neondb` indicados arriba. Los roles de `003_roles.sql` ya están creados.
 2. Cargar el histórico desde `db/ipress_sim/` con el rol propietario (comandos en `db/ipress_sim/LEEME_PostgreSQL.md`).
-3. Ejecutar `npm run db:migrate` para aplicar las migraciones `001` a `006` mediante conexión directa de propietario (`MIGRATION_DATABASE_URL`). La aplicación usa otro rol: `hce_app`.
+3. Ejecutar `npm run db:migrate` para aplicar las migraciones `001` a `008` mediante conexión directa de propietario (`MIGRATION_DATABASE_URL`). La aplicación usa otro rol: `hce_app`.
 4. Ejecutar `db/seed/` y `scripts/crear-cuentas.ts`.
-5. En el sitio Netlify existente, configurar las variables mediante UI/API y desplegar desde `main`. `netlify.toml` fija `npm run build`, publicación `dist/`, Functions en `netlify/functions/` y build seguro. El plan actual usa todos los ámbitos para las variables; estas no se incorporan al navegador.
+5. En el sitio Netlify existente, configurar las variables mediante UI/API y desplegar desde `main`. `netlify.toml` fija `npm run build`, publicación `dist/`, Functions generadas en `.generated/functions/` desde `netlify/functions/` y build seguro. El plan actual usa todos los ámbitos para las variables; estas no se incorporan al navegador.
 6. Crear la rama `lab` en Neon y el sitio de laboratorio (`APP_BUILD=laboratorio`). Mantenerlo pausado fuera de las sesiones.
 7. Ejecutar las pruebas de aceptación contra ambos sitios.
 
-Los pasos 6 y las pruebas del laboratorio corresponden a fase 4. No se crean ni activan escenarios débiles en fase 2. Procedimiento local, pruebas y capturas en `FASE2_operacion.md`.
+El sitio docente usa `lab/netlify.toml`, publica `dist-lab/` y ejecuta la Edge Function generada en `.generated/edge/`. La rama `lab` tiene identificador `br-aged-tree-bevoxryo`. Procedimiento de reinicio, verificación y cierre en `LAB_operacion.md`. Procedimiento seguro, pruebas y capturas en `FASE2_operacion.md` y `FASE3_operacion.md`.
 
 ## Operación del curso
 

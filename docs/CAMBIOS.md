@@ -28,3 +28,7 @@ C01, C02, C05, C06 y C07 implementados. C02 dispone de las nueve capturas solici
 ## Cierre de implementación de fase 3
 
 C03 implementado con aumento de letra del 15 %, lateral oculto, banner fijo y permisos verificados. C02 se amplió a 14 capturas. C08 tiene un superadministrador y nueve estudiantes activos, con cambio de clave inicial obligatorio. C04 sigue pendiente únicamente del material G1 de Claude.
+
+## Revisión de fase 4
+
+C01–C08 revisados: no existen pedidos adicionales aplicables al laboratorio. Se conservan las funcionalidades seguras de C01–C03 y C05–C08. C04 espera la guía G1 de Claude; no se redactan guías de estudiantes. El laboratorio no incorpora las cuentas personales de C08: las copias quedan inactivas, con datos personales anonimizados y claves exclusivas.

@@ -28,3 +28,8 @@ Codex anota aquí lo que no esté claro en la especificación y la decisión pro
 - La demostración de perfiles usa sesiones con `docente_id`, rotación de cookie y vencimiento absoluto heredado. No cambia roles ni contraseñas de las cuentas del caso.
 - La descarga usa una URL de la aplicación firmada y ligada a sesión, con PDF servido desde Netlify Blobs privado; no se expone una URL pública del almacén ni se permite elegir blob_key.
 - Pedido adicional del usuario: crear su cuenta como SUPERADMINISTRADOR y preparar los nueve alumnos del Excel. Se usa CORREO 2, con excepción explícitamente autorizada de CORREO 1 para el alumno sin CORREO 2. El Markdown de claves queda en la carpeta privada hermana para el docente y Claude, fuera de GitHub.
+# Decisiones de fase 4
+
+- El laboratorio se restaura en su rama existente desde main, conservando el endpoint; evita cambiar cadenas de conexión en cada sesión. Después de comparar estructura e histórico, se aplica una capa de anonimización de las identidades reales del curso y claves distintas. La copia operativa resultante difiere intencionalmente de main para no exponer credenciales o identidades reales.
+- Prevalece el aislamiento de `docs/08`: no se agrega enlace al laboratorio en el panel docente ni en la ayuda pública. El acceso se entrega por archivo privado.
+- La puerta se verifica tanto en Edge como dentro de Functions. No se habilita Blobs ni descarga documental en laboratorio.

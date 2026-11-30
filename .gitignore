@@ -1,5 +1,6 @@
 node_modules/
 dist/
+dist-lab/
 .env
 .env.*
 !.env.example
@@ -10,3 +11,4 @@ cuentas*.csv
 .npm-cache/
 artifacts/
 coverage/
+.generated/

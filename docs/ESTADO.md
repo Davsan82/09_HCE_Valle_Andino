@@ -6,7 +6,7 @@
 | 1 | Completada y verificada en Neon | 29/11/2026 | Cinco migraciones, histórico, roles, semilla y 14 pruebas de aceptación aprobadas en validación y destino. |
 | 2 | Implementada, desplegada y verificada | 30/11/2026 | HCE segura mínima, 17 pruebas Vitest y 12 Playwright aprobadas; C04 espera únicamente la guía G1 de Claude. |
 | 3 | Implementada, desplegada y verificada | 30/11/2026 | Farmacia, hospitalización, documentos privados, panel docente, exportación, presentación y cuentas del curso. |
-| 4 | Pendiente | | |
+| 4 | Implementada; validación y publicación en curso | 30/11/2026 | Laboratorio aislado L01–L07, build independiente, puerta docente y rama lab. |
 | 5 | Pendiente | | |
 
 ## Fase 1 · Qué quedó hecho

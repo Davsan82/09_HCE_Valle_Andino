@@ -1507,6 +1507,25 @@ function Help() {
           fallidos, la cuenta se bloquea durante 15 minutos.
         </p>
       </section>
+      <section className="card">
+        <h2>Sesión 2</h2>
+        <ul className="guide-list">
+          {[
+            ["G4_Ingenieria_social", "G4 · Ingeniería social"],
+            ["G5_Ficha_laboratorio", "G5 · Ficha del laboratorio"],
+            [
+              "G6_Instrumento_seguridad",
+              "G6 · Instrumento de evaluación de seguridad",
+            ],
+          ].map(([file, title]) => (
+            <li key={file}>
+              <a href={`/guias/${file}.pdf`} target="_blank" rel="noreferrer">
+                {title} (PDF)
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
       <HistoricalAccountEvidence />
     </>
   );

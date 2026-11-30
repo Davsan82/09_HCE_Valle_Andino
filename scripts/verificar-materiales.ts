@@ -58,6 +58,9 @@ try {
           "G1_Acceso_y_uso_de_la_HCE",
           "G2_Leer_un_recurso_FHIR",
           "G3_Taller_recorrido_y_matriz",
+          "G4_Ingenieria_social",
+          "G5_Ficha_laboratorio",
+          "G6_Instrumento_seguridad",
         ]) {
           const href = "/guias/" + g + ".pdf";
           await expect(

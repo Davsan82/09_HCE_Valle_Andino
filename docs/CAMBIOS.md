@@ -42,3 +42,7 @@ C01–C08 revisados: no hay nuevos pedidos para esta fase. Se conservan los iden
 ## Revisión integral final
 
 C09 corregido y probado. C01–C03 y C05–C08 mantienen su comportamiento; se regeneraron las 14 capturas de C02. C04 conserva EST01 y ayuda operativos y únicamente espera G1 de Claude, ausente en los materiales revisados. La verificación de producción permite claves ya cambiadas y bloqueos legítimos de cuentas, sin restablecerlas para satisfacer una prueba de aprovisionamiento inicial.
+
+## Entrega de capturas a Claude
+
+Pedido del 30/11/2026: mostrar login e inicio en computadora y celular y actualizar los Markdown de estado y continuidad. HECHO: cuatro capturas reales de Netlify en docs/capturas/ux/, índice en docs/ENTREGA_CLAUDE.md, contexto en CLAUDE.md y actualización de README y ESTADO. Sin credenciales ni datos de alumnos en las imágenes.

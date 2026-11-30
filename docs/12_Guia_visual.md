@@ -45,3 +45,5 @@ Login e inicio incorporan la ilustración vectorial original `web/public/valle-a
 A 960 px o menos, la navegación pasa a un menú desplegable con botón, estado `aria-expanded`, cierre al elegir destino y tecla Escape. Hay enlace para saltar al contenido, controles táctiles, foco visible y reducción de movimiento. En móviles, formularios y detalles se apilan; filtros y pestañas se reorganizan; las tablas se desplazan dentro de su contenedor. El JSON FHIR y los hashes largos pueden partirse sin ensanchar la página. El modo presentación mantiene su aumento del 15 % y sus permisos.
 
 Pruebas responsive en 320, 390, 768, 1024 y 1366 px, recorriendo inicio, admisión, paciente, atención, laboratorio, farmacia, hospitalización, documentos, bitácora, FHIR, docente, cuentas, ayuda y cambio de contraseña. Capturas de login e inicio en móvil y escritorio en `artifacts/ux-*.png`.
+
+Referencias visuales actuales para Claude: [ENTREGA_CLAUDE.md](ENTREGA_CLAUDE.md), con cuatro capturas versionadas del sitio publicado.

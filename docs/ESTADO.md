@@ -256,3 +256,9 @@ TypeScript y builds seguro/laboratorio aprobados; el build seguro sigue sin secr
 Paleta, recursos y comportamiento responsive documentados en `docs/12_Guia_visual.md`. G1 sigue pendiente exclusivamente de Claude.
 
 Resultado final de esta entrega: **34/34 pruebas Playwright aprobadas**, sin fallos, omisiones ni reintentos (29 funcionales y 5 responsive). Informe de cierre en artifacts/ux-despliegues.json.
+
+## Capturas y entrega documental a Claude · 30/11/2026
+
+Se capturaron directamente desde Netlify el login y el inicio en computadora (1366 × 900) y celular (390 × 844), en página completa. Se verificaron visualmente las cuatro imágenes. El inicio se obtuvo con una cuenta docente temporal creada para la captura y eliminada después junto con sus sesiones; no se usó la cuenta personal del superadministrador ni se cambiaron claves del curso.
+
+Las imágenes están versionadas en `docs/capturas/ux/`, con procedencia en `capturas.json`. Índice visible para Claude en `docs/ENTREGA_CLAUDE.md` y contexto de continuidad en `CLAUDE.md`. README enlaza ambos documentos. Regeneración: `npm run capturas:ux`, con las variables locales privadas y Chromium configurados. El script se ejecutó correctamente y TypeScript fue aprobado. Esta entrega documental no cambia la interfaz ni los permisos; las validaciones UX/UI previas siguen registradas arriba.

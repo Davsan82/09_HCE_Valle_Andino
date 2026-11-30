@@ -8,6 +8,8 @@ Aplicación: https://hce-valle-andino.netlify.app
 
 Repositorio: https://github.com/Davsan82/09_HCE_Valle_Andino
 
+Entrega visual para Claude: [docs/ENTREGA_CLAUDE.md](docs/ENTREGA_CLAUDE.md), con capturas de login e inicio en computadora y celular. Contexto de continuidad en [CLAUDE.md](CLAUDE.md).
+
 ## Ejecutar la fase 1
 
 Requiere Node.js 22 o superior. Ejecutar `npm ci`, completar `.env` desde `.env.example` y definir una ruta absoluta externa al repositorio para `CUENTAS_CSV_SALIDA`. Después ejecutar:

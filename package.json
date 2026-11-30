@@ -17,6 +17,7 @@
     "build": "tsx scripts/build.ts",
     "test:e2e": "playwright test",
     "capturas": "tsx scripts/capturas.ts",
+    "capturas:ux": "tsx scripts/capturas-ux.ts",
     "test:fase2": "vitest run tests/fase2.test.ts",
     "db:documents": "tsx scripts/publicar-documentos.ts",
     "users:import": "tsx scripts/importar-alumnos.ts",

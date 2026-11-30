@@ -40,3 +40,9 @@ Basados en la matriz del expediente del caso (MAT-ROL-06) más dos roles del cur
 | `EST01`–`EST40` | ESTUDIANTE | Uso en clase |
 
 Las contraseñas no están en el repositorio. `scripts/crear-cuentas.ts` las genera, guarda solo el hash y escribe un CSV de entrega para el docente fuera del repositorio (ruta indicada por variable de entorno).
+
+## Ampliación de fase 3
+
+SUPERADMINISTRADOR tiene los permisos de DOCENTE y puede gestionar las cuentas privilegiadas; DOCENTE no puede bloquear a un superadministrador. La cuenta personal del docente y los nueve alumnos del padrón se aprovisionan con `scripts/importar-alumnos.ts`. Se ingresa con el correo sin distinguir mayúsculas, usando CORREO 2 salvo la excepción autorizada de CORREO 1. Las claves iniciales se entregan únicamente en el Markdown de la carpeta privada hermana y se cambian en el primer ingreso.
+
+En una demostración, la sesión guarda el docente responsable pero aplica los permisos del perfil elegido. Esta identidad no permite administrar ni cambiar claves desde el perfil de demostración; únicamente permite retornar al docente original, cuya cuenta debe seguir activa.

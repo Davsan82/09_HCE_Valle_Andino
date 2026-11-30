@@ -1,9 +1,7 @@
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   BrowserRouter,
-  Link,
-  NavLink,
   Navigate,
   Outlet,
   Route,
@@ -13,102 +11,30 @@ import {
   useSearchParams,
 } from "react-router-dom";
 import "./style.css";
-type Row = Record<string, any>;
-type User = {
-  usuario_id: string;
-  nombre_mostrado: string;
-  rol_app: string;
-  debe_cambiar_clave: boolean;
-};
-const Auth = createContext<{
-  user: User | null;
-  refresh: () => Promise<void>;
-  reason: string;
-  setReason: (s: string) => void;
-  ticket: string;
-  setTicket: (s: string) => void;
-}>({
-  user: null,
-  refresh: async () => {},
-  reason: "",
-  setReason: () => {},
-  ticket: "",
-  setTicket: () => {},
-});
-async function api(path: string, body?: unknown) {
-  const response = await fetch("/api" + path, {
-    credentials: "same-origin",
-    ...(body !== undefined
-      ? {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(body),
-        }
-      : {}),
-  });
-  const data = await response.json();
-  if (!response.ok)
-    throw new Error(data.error || "No se pudo cargar la información.");
-  return data;
-}
-function useData(path: string) {
-  const [data, setData] = useState<Row | null>(null),
-    [error, setError] = useState(""),
-    [version, setVersion] = useState(0);
-  useEffect(() => {
-    let active = true;
-    setData(null);
-    setError("");
-    api(path)
-      .then((d) => active && setData(d))
-      .catch((e) => active && setError(e.message));
-    return () => {
-      active = false;
-    };
-  }, [path, version]);
-  return { data, error, reload: () => setVersion((v) => v + 1) };
-}
-function useReason() {
-  const { reason, ticket } = useContext(Auth);
-  return `motivo=${encodeURIComponent(reason)}&ticket=${encodeURIComponent(ticket)}`;
-}
-const date = (v: unknown) =>
-  v
-    ? new Date(String(v)).toLocaleString("es-PE", {
-        timeZone: "America/Lima",
-        day: "2-digit",
-        month: "2-digit",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: false,
-      })
-    : "Sin registro";
-function ErrorBox({ message }: { message: string }) {
-  return (
-    <div className="error" role="alert">
-      {message}
-    </div>
-  );
-}
-function Status({ data, error }: { data: unknown; error: string }) {
-  return error ? (
-    <ErrorBox message={error} />
-  ) : !data ? (
-    <p role="status" className="muted">
-      Cargando información…
-    </p>
-  ) : null;
-}
-function Tag({
-  children,
-  tone = "good",
-}: {
-  children: React.ReactNode;
-  tone?: string;
-}) {
-  return <span className={"tag " + tone}>{children}</span>;
-}
+import {
+  Auth,
+  api,
+  useData,
+  useReason,
+  date,
+  ErrorBox,
+  Status,
+  Tag,
+  Pagination,
+  Link,
+  NavLink,
+  type Row,
+  type User,
+  presentationPath,
+} from "./shared.js";
+import {
+  Pharmacy,
+  Hospitalization,
+  Documents,
+  TeacherPanel,
+  Accounts,
+  ExportButton,
+} from "./phase3.js";
 function Banner({ p, clinical = true }: { p: Row; clinical?: boolean }) {
   return (
     <section className="patient-banner">
@@ -187,7 +113,7 @@ function Login() {
               value={login}
               onChange={(e) => setLogin(e.target.value)}
               required
-              maxLength={40}
+              maxLength={254}
             />
           </label>
           <label>
@@ -268,6 +194,10 @@ function ChangePassword() {
   );
 }
 function Layout() {
+  const [modeParams, setModeParams] = useSearchParams();
+  const navigate = useNavigate();
+  const presentation = modeParams.get("presentacion") === "1";
+  const [accountError, setAccountError] = useState("");
   const { user, reason, setReason, ticket, setTicket, refresh } =
     useContext(Auth);
   if (!user) return <Navigate to="/ingreso" replace />;
@@ -278,8 +208,9 @@ function Layout() {
       </div>
     );
   const clinical = user.rol_app !== "ADMISION";
+  const manager = ["DOCENTE", "SUPERADMINISTRADOR"].includes(user.rol_app);
   return (
-    <div className="app">
+    <div className={presentation ? "app presentation" : "app"}>
       <aside>
         <Link className="brand" to="/inicio">
           <b className="brand-mark">✚</b>
@@ -310,6 +241,29 @@ function Layout() {
               {"{ }"} <span>Vista FHIR</span>
             </NavLink>
           )}
+          {clinical && (
+            <>
+              <NavLink to="/farmacia">
+                ▤ <span>Farmacia</span>
+              </NavLink>
+              <NavLink to="/hospitalizacion">
+                ▦ <span>Hospitalización</span>
+              </NavLink>
+              <NavLink to="/documentos">
+                ▧ <span>Documentos</span>
+              </NavLink>
+            </>
+          )}
+          {manager && (
+            <>
+              <NavLink to="/docente">
+                ◈ <span>Panel docente</span>
+              </NavLink>
+              <NavLink to="/usuarios">
+                ♙ <span>Cuentas</span>
+              </NavLink>
+            </>
+          )}
           <NavLink to="/ayuda">
             ? <span>Ayuda y guías</span>
           </NavLink>
@@ -328,6 +282,69 @@ function Layout() {
             <i className="dot" /> Entorno seguro
           </span>
           <div>
+            {presentation && (
+              <label className="compact-nav">
+                Ir a módulo
+                <select
+                  aria-label="Ir a módulo"
+                  defaultValue=""
+                  onChange={(e) =>
+                    navigate(
+                      presentationPath(e.target.value, "?presentacion=1"),
+                    )
+                  }
+                >
+                  <option value="" disabled>
+                    Seleccione
+                  </option>
+                  <option value="/inicio">Inicio</option>
+                  <option value="/admision">Pacientes</option>
+                  {clinical && (
+                    <>
+                      <option value="/farmacia">Farmacia</option>
+                      <option value="/hospitalizacion">Hospitalización</option>
+                      <option value="/documentos">Documentos</option>
+                      <option value="/bitacora">Bitácora</option>
+                    </>
+                  )}
+                  {manager && <option value="/docente">Panel docente</option>}
+                </select>
+              </label>
+            )}
+            <button
+              className="ghost mode-toggle"
+              aria-pressed={presentation}
+              onClick={() => {
+                const p = new URLSearchParams(modeParams);
+                if (presentation) p.delete("presentacion");
+                else p.set("presentacion", "1");
+                setModeParams(p);
+              }}
+            >
+              {presentation ? "Salir de presentación" : "Modo presentación"}
+            </button>
+            {user.docente_id && (
+              <button
+                className="ghost"
+                onClick={async () => {
+                  try {
+                    await api("/docente/perfil", {
+                      usuario_id: user.docente_id,
+                    });
+                    setReason("");
+                    setTicket("");
+                    await refresh();
+                    navigate(
+                      presentationPath("/docente", modeParams.toString()),
+                    );
+                  } catch (e) {
+                    setAccountError((e as Error).message);
+                  }
+                }}
+              >
+                Volver a mi perfil docente
+              </button>
+            )}
             <strong>{user.nombre_mostrado}</strong>
             <span className="role">
               {user.rol_app} · {user.usuario_id}
@@ -344,6 +361,13 @@ function Layout() {
           </div>
         </header>
         <main className="content">
+          {user.docente_id && (
+            <p className="notice demo-banner">
+              Demostración de perfil · {user.rol_app} · Docente responsable:{" "}
+              {user.docente_id}
+            </p>
+          )}
+          {accountError && <ErrorBox message={accountError} />}
           {["CALIDAD", "SOPORTE"].includes(user.rol_app) && (
             <section className="access-context">
               <label>
@@ -552,35 +576,6 @@ function Admission() {
     </>
   );
 }
-function Pagination({
-  page,
-  next,
-  setPage,
-}: {
-  page: number;
-  next: boolean;
-  setPage: (p: number) => void;
-}) {
-  return (
-    <div className="pagination">
-      <button
-        className="ghost"
-        disabled={page === 1}
-        onClick={() => setPage(page - 1)}
-      >
-        Anterior
-      </button>
-      <span>Página {page}</span>
-      <button
-        className="ghost"
-        disabled={!next}
-        onClick={() => setPage(page + 1)}
-      >
-        Siguiente
-      </button>
-    </div>
-  );
-}
 function Patient() {
   const { id } = useParams();
   const { user } = useContext(Auth);
@@ -613,7 +608,13 @@ function Patient() {
           ) : (
             <>
               <div className="tabs">
-                {["Atenciones", "Resultados"].map((t) => (
+                {[
+                  "Atenciones",
+                  "Resultados",
+                  "Medicación",
+                  "Hospitalización",
+                  "Documentos",
+                ].map((t) => (
                   <button
                     key={t}
                     className={tab === t ? "selected" : "ghost"}
@@ -663,8 +664,14 @@ function Patient() {
                     <p className="empty">Sin atenciones registradas.</p>
                   )}
                 </section>
-              ) : (
+              ) : tab === "Resultados" ? (
                 <ResultTable results={data.resultados} />
+              ) : tab === "Medicación" ? (
+                <Pharmacy patientId={id} />
+              ) : tab === "Hospitalización" ? (
+                <Hospitalization patientId={id} />
+              ) : (
+                <Documents patientId={id} />
               )}
             </>
           )}
@@ -853,7 +860,9 @@ function Attention() {
                 )}
               </div>
             </div>
-            {["ASISTENCIAL", "DOCENTE"].includes(user?.rol_app || "") && (
+            {["ASISTENCIAL", "DOCENTE", "SUPERADMINISTRADOR"].includes(
+              user?.rol_app || "",
+            ) && (
               <form
                 onSubmit={async (e) => {
                   e.preventDefault();
@@ -1026,9 +1035,12 @@ function Laboratory() {
           <ResultTable
             results={data.resultados}
             onNotify={
-              ["ASISTENCIAL", "CALIDAD", "DOCENTE"].includes(
-                user?.rol_app || "",
-              )
+              [
+                "ASISTENCIAL",
+                "CALIDAD",
+                "DOCENTE",
+                "SUPERADMINISTRADOR",
+              ].includes(user?.rol_app || "")
                 ? setNotify
                 : undefined
             }
@@ -1067,6 +1079,7 @@ function AuditLog() {
           </p>
         </div>
       </div>
+      <ExportButton filters={filters} />
       <div className="toolbar audit-filters">
         {Object.entries({
           atencion: "Atención",
@@ -1455,6 +1468,11 @@ function App() {
           <Route path="/laboratorio" element={<Laboratory />} />
           <Route path="/bitacora" element={<AuditLog />} />
           <Route path="/fhir" element={<Fhir />} />
+          <Route path="/farmacia" element={<Pharmacy />} />
+          <Route path="/hospitalizacion" element={<Hospitalization />} />
+          <Route path="/documentos" element={<Documents />} />
+          <Route path="/docente" element={<TeacherPanel />} />
+          <Route path="/usuarios" element={<Accounts />} />
           <Route path="/ayuda" element={<Help />} />
           <Route path="*" element={<Navigate to="/inicio" replace />} />
         </Route>

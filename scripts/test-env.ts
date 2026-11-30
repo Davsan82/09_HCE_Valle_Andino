@@ -29,6 +29,7 @@ export function configureValidation() {
   process.env.DATABASE_URL = url.toString();
   process.env.DATASET_ID = "FASE2_ACEPTACION";
   process.env.APP_ORIGIN = "http://localhost:5173";
+  process.env.BLOBS_STORE='hce-valle-andino-validacion';
   process.env.SESSION_SECRET =
     "pruebas-locales-exclusivas-rama-validacion-1469";
   return url.toString();

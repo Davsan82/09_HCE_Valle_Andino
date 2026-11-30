@@ -5,7 +5,7 @@
 | 0 | Completada | 29/11/2026 | Especificación y pedidos C01–C06 disponibles. |
 | 1 | Completada y verificada en Neon | 29/11/2026 | Cinco migraciones, histórico, roles, semilla y 14 pruebas de aceptación aprobadas en validación y destino. |
 | 2 | Implementada, desplegada y verificada | 30/11/2026 | HCE segura mínima, 17 pruebas Vitest y 12 Playwright aprobadas; C04 espera únicamente la guía G1 de Claude. |
-| 3 | Pendiente | | |
+| 3 | Implementada y validada; publicación en verificación | 30/11/2026 | Farmacia, hospitalización, documentos privados, panel docente, exportación, presentación y cuentas del curso. |
 | 4 | Pendiente | | |
 | 5 | Pendiente | | |
 
@@ -54,7 +54,7 @@ Ver `FASE1_operacion.md`. Con `.env` configurado: `npm ci`, `npm run db:setup`, 
 - Las vistas y el rol lector son infraestructura inicial; la fase 5 no se da por terminada.
 - La implementación de fase 2 se detalla a continuación.
 - Los PDF se generan localmente; su subida a Netlify Blobs, farmacia y hospitalización en pantalla, panel docente y C03 corresponden a fase 3.
-- La fase 1 no desplegó sitios Netlify ni escenarios de seguridad. Las fases 3–5 siguen pendientes.
+- La fase 1 no desplegó sitios Netlify ni escenarios de seguridad. Las fases 4–5 siguen pendientes.
 
 ## Fase 2 · Aplicativo y seguridad
 
@@ -100,3 +100,41 @@ Reportes locales excluidos de Git: `artifacts/aceptacion-fase2-vitest.json`, `ar
 - Única dependencia externa de C04: entregar G1 elaborada por Claude para habilitar su enlace. La aplicación no redacta ni sustituye las guías del docente.
 
 Cierre 30/11/2026: la consulta del panel utiliza `hce_audit.v_eventos`, conservando la prohibición de SELECT directo sobre la tabla de eventos para el rol de aplicación. La aceptación de navegador y la verificación de producción comprueban expresamente esta ruta. Las capturas esperan a que termine la carga y fallan si el panel presenta un error.
+
+## Fase 3 · Implementación
+
+- Farmacia con filtros y dispensación transaccional, sin duplicación ni cambios en las prescripciones de semilla.
+- Hospitalización: mapa de 40 camas de cuatro servicios, ocho ingresos activos al corte y consulta de ingresos/altas.
+- Pestañas Medicación, Hospitalización y Documentos en la historia del paciente. Los 20 informes PDF están publicados y sus hashes verificados en Netlify Blobs privado, en almacenes separados para destino y validación.
+- Enlaces de documento firmados durante 60 segundos, ligados a la sesión y al recurso; comprobación de permisos y SHA-256 antes de descargar.
+- Exportación filtrada con CSV y SHA-256 del mismo conjunto de bytes, entregados en un ZIP único. Fórmulas de hoja de cálculo neutralizadas y evento de exportación registrado.
+- Panel docente con cambio real de perfil y retorno seguro. La sesión rota sin extender su límite absoluto y conserva `docente_id` en todos los eventos de demostración. No permite usar privilegios docentes desde el perfil elegido ni cambiar su contraseña.
+- Gestión de cuentas con bloqueo y revocación de sesiones; no permite reactivar cuentas cesadas ni que un docente bloquee al superadministrador.
+- Reinicio lógico de notas, avisos y dispensaciones de la cohorte, sin borrar histórico, semillas, cuentas ni bitácora.
+- C03: letra 15 % mayor, lateral oculto, encabezado fijo y navegación que conserva el modo presentación. Los permisos son los mismos.
+- C02 ampliado a 14 capturas: las nueve anteriores y farmacia, hospitalización, documentos, panel docente y presentación.
+- Migraciones 007 y 008 aplicadas en validación y destino. La vista de eventos usa columnas explícitas para mantener la repetibilidad al ampliar la tabla de auditoría.
+
+## Fase 3 · Usuarios del curso
+
+- Un SUPERADMINISTRADOR para el correo del docente y nueve ESTUDIANTES con nombres, códigos y correos del archivo proporcionado.
+- Ocho alumnos usan CORREO 2 y uno usa CORREO 1 por autorización expresa del docente. Todos están activos y deben cambiar la clave inicial. Las 101 cuentas de demostración se conservaron: 111 cuentas en total.
+- Markdown solicitado: `../.hce-private/Usuarios_y_claves_HCE_Valle_Andino.md`, fuera del repositorio y del sitio publicado. Disponible localmente para el docente y Claude.
+- Padrón y claves de aprovisionamiento también privados. Las contraseñas de destino no se cambian al repetir la importación; las pruebas de primer ingreso solo modifican la rama de validación.
+
+## Fase 3 · Pruebas de aceptación
+
+| Comprobación | Resultado |
+|---|---|
+| Base, migraciones, permisos y funciones puras | 20/20 pruebas Vitest aprobadas |
+| Regresión de fase 2 y flujos de fase 3 | 23/23 pruebas Playwright aprobadas |
+| CU02: medicación, hospitalización y adjunto del paciente | Conforme; PDF descargado desde Blobs real y comparado con SHA-256 de la base |
+| CU09: exportación filtrada | CSV y `.sha256` coinciden; tres eventos históricos exactos y evento de exportación registrado |
+| Dispensación | Operación única, semilla conservada y evento con paciente/atención |
+| Cambio de perfil | Acceso denegado de Admisión conservado, retorno seguro y docente responsable en auditoría |
+| Presentación | Tamaño calculado de fuente ×1,15, lateral oculto, encabezado fijo y permisos sin cambio |
+| Padrón y superadministrador | Nombres/correos/roles, claves iniciales, cambio obligatorio y permisos comprobados en validación |
+| Reinicio | Solo retira acciones de cohorte; conserva semillas, histórico y evidencia |
+| TypeScript y build | Aprobados; bundle sin secretos ni código de laboratorio |
+
+Reportes locales: `artifacts/aceptacion-fase3-vitest.json` y `artifacts/aceptacion-fase3-playwright.json`. Operación en `FASE3_operacion.md`. C04 sigue pendiente del archivo G1 de Claude; las fases 4 y 5 no se consideran terminadas.

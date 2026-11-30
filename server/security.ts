@@ -7,6 +7,8 @@ export type Account = {
   rol_app: string;
   debe_cambiar_clave: boolean;
   sesion_id: string;
+  docente_id?: string | null;
+  sesion_expira: Date | string;
 };
 export class HttpError extends Error {
   constructor(
@@ -16,6 +18,8 @@ export class HttpError extends Error {
     super(message);
   }
 }
+export const isTeacher = (role: string) =>
+  ["DOCENTE", "SUPERADMINISTRADOR"].includes(role);
 export function sessionHash(token: string) {
   const secret = process.env.SESSION_SECRET;
   if (!secret || secret.length < 32)
@@ -74,8 +78,8 @@ export async function audit(
   if (process.env.SITE_ID && !ip)
     throw new Error("Falta contexto de origen de la solicitud");
   await c.query(
-    `INSERT INTO hce_audit.evento(ocurrido_en,dataset_id,entorno,actor_id,rol,sesion_ref,accion,recurso_tipo,recurso_id,paciente_id,atencion_id,resultado,motivo,origen_ip,user_agent,request_id,regla)
- VALUES(now(),$1,'SEGURO',$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15)`,
+    `INSERT INTO hce_audit.evento(ocurrido_en,dataset_id,entorno,actor_id,rol,sesion_ref,accion,recurso_tipo,recurso_id,paciente_id,atencion_id,resultado,motivo,origen_ip,user_agent,request_id,regla,docente_id)
+ VALUES(now(),$1,'SEGURO',$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16)`,
     [
       process.env.DATASET_ID || "LAB_COHORTE_2026_1",
       data.actor_id || account?.usuario_id || "ANONIMO",
@@ -96,11 +100,19 @@ export async function audit(
       data.paciente_id || null,
       data.atencion_id || null,
       data.resultado || "EXITO",
-      data.motivo || null,
+      [
+        data.motivo,
+        account?.docente_id
+          ? `Demostración iniciada por ${account.docente_id}`
+          : null,
+      ]
+        .filter(Boolean)
+        .join("; ") || null,
       ip,
       req.headers.get("user-agent")?.slice(0, 200) || "sin información",
       req.headers.get("x-nf-request-id") || randomUUID(),
       data.regla || "MAT-ROL-06",
+      account?.docente_id || null,
     ],
   );
 }
@@ -111,10 +123,12 @@ export async function authenticate(c: pg.PoolClient, req: Request) {
   const {
     rows: [account],
   } = await c.query(
-    `SELECT c.usuario_id,c.nombre_mostrado,c.rol_app,c.debe_cambiar_clave,s.sesion_id
+    `SELECT c.usuario_id,c.nombre_mostrado,c.rol_app,(c.debe_cambiar_clave AND s.docente_id IS NULL) AS debe_cambiar_clave,s.sesion_id,s.docente_id,s.expira AS sesion_expira
  FROM hce_app.sesion s JOIN hce_app.cuenta c USING(usuario_id)
+ LEFT JOIN hce_app.cuenta docente ON docente.usuario_id=s.docente_id
  WHERE s.sesion_id=$1 AND NOT s.revocada AND s.expira>now() AND s.ultima_actividad>now()-interval '30 minutes'
- AND c.activa AND (c.fecha_baja IS NULL OR c.fecha_baja>=(now() AT TIME ZONE 'America/Lima')::date)`,
+ AND c.activa AND (c.fecha_baja IS NULL OR c.fecha_baja>=(now() AT TIME ZONE 'America/Lima')::date)
+ AND (s.docente_id IS NULL OR (docente.activa AND docente.rol_app IN ('DOCENTE','SUPERADMINISTRADOR') AND NOT docente.debe_cambiar_clave AND (docente.fecha_baja IS NULL OR docente.fecha_baja>=(now() AT TIME ZONE 'America/Lima')::date)))`,
     [sessionHash(token)],
   );
   if (!account) {

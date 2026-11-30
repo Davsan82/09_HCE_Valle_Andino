@@ -56,3 +56,5 @@ Todas las tablas con datos creados en la aplicación llevan `dataset_id` (`DEMO_
 ## Migraciones
 
 `db/migrations/001_hce_app.sql`, `002_hce_audit.sql`, `003_roles.sql`, `004_vistas_auditoria.sql`, `005_seed_demo.sql`. Deben poder ejecutarse dos veces sin error (`IF NOT EXISTS`, `ON CONFLICT DO NOTHING`).
+
+Fase 3 añade `007_operacion_fase3.sql` y `008_cuentas_curso.sql`: contexto docente de sesión y auditoría, marcas de reinicio en notas/avisos, tabla `dispensacion` de acciones de cohorte y campos `correo`/`codigo_alumno` de cuentas. La restricción de roles admite SUPERADMINISTRADOR. El histórico y las prescripciones de semilla se conservan; las dispensaciones activas se superponen al estado mostrado. La vista de eventos enumera sus columnas para poder repetir las migraciones al ampliar la tabla subyacente.

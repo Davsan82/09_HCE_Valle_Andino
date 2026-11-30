@@ -1,3 +1,4 @@
+import { auditFilters } from "./audit-query.js";
 import type pg from "pg";
 import {
   audit,
@@ -20,7 +21,7 @@ export const resultSQL = `SELECT r.*,a.paciente_id,a.servicio_id,s.nombre AS ser
  extract(epoch FROM (coalesce(n.momento,r.notificado AT TIME ZONE 'America/Lima')-(r.validado AT TIME ZONE 'America/Lima')))/60 AS minutos
  FROM ipress_sim.resultados r JOIN ipress_sim.atenciones a USING(atencion_id) JOIN ipress_sim.servicios s USING(servicio_id)
  JOIN hce_app.catalogo_prueba p ON p.codigo=r.prueba
- LEFT JOIN LATERAL (SELECT momento,receptor_id FROM hce_app.notificacion WHERE resultado_id=r.resultado_id ORDER BY momento DESC LIMIT 1) n ON true
+ LEFT JOIN LATERAL (SELECT momento,receptor_id FROM hce_app.notificacion WHERE resultado_id=r.resultado_id AND reiniciada_en IS NULL ORDER BY momento DESC LIMIT 1) n ON true
  LEFT JOIN hce_app.cuenta c ON c.usuario_id=coalesce(n.receptor_id,r.receptor_id)`;
 export async function patient(c: pg.PoolClient, id: string) {
   const {
@@ -146,7 +147,7 @@ export async function clinical(
         [id],
       );
       const { rows: notes } = await c.query(
-        "SELECT n.nota_id,n.texto,n.creada,c.nombre_mostrado AS autor FROM hce_app.nota n JOIN hce_app.cuenta c ON c.usuario_id=n.autor_id WHERE atencion_id=$1 ORDER BY creada",
+        "SELECT n.nota_id,n.texto,n.creada,c.nombre_mostrado AS autor FROM hce_app.nota n JOIN hce_app.cuenta c ON c.usuario_id=n.autor_id WHERE atencion_id=$1 AND reiniciada_en IS NULL ORDER BY creada",
         [id],
       );
       await read(c, req, a, "ATENCION", id, p.paciente_id, id);
@@ -155,7 +156,9 @@ export async function clinical(
       return { paciente: p, atencion: t, resultados: results, notas: notes };
     }
     if (am[2] && req.method === "POST") {
-      if (!["ASISTENCIAL", "DOCENTE"].includes(a.rol_app)) {
+      if (
+        !["ASISTENCIAL", "DOCENTE", "SUPERADMINISTRADOR"].includes(a.rol_app)
+      ) {
         await audit(c, req, a, {
           accion: "ACCESO_DENEGADO",
           recurso_tipo: "ATENCION",
@@ -261,7 +264,11 @@ export async function clinical(
       r.paciente_id,
       r.atencion_id,
     );
-    if (!["ASISTENCIAL", "CALIDAD", "DOCENTE"].includes(a.rol_app)) {
+    if (
+      !["ASISTENCIAL", "CALIDAD", "DOCENTE", "SUPERADMINISTRADOR"].includes(
+        a.rol_app,
+      )
+    ) {
       await audit(c, req, a, {
         accion: "ACCESO_DENEGADO",
         recurso_tipo: "RESULTADO",
@@ -314,42 +321,11 @@ export async function clinical(
   }
   if (path === "/api/bitacora" && req.method === "GET") {
     await authorize(c, req, a, "BITACORA", q.get("atencion") || "LISTA");
-    const values: unknown[] = [];
-    const where = ["true"];
-    if (["ASISTENCIAL", "ESTUDIANTE"].includes(a.rol_app)) {
-      values.push(a.usuario_id);
-      where.push(`b.actor=$${values.length}`);
-    }
-    for (const [param, column] of [
-      ["atencion", "atencion_id"],
-      ["actor", "actor"],
-      ["rol", "rol"],
-      ["accion", "accion"],
-      ["resultado", "resultado"],
-      ["origen", "origen"],
-    ] as const) {
-      const value = q.get(param);
-      if (value) {
-        if (value.length > 50) throw new HttpError(400, "Filtro no válido.");
-        values.push(value);
-        where.push(`b.${column}=$${values.length}`);
-      }
-    }
-    for (const param of ["desde", "hasta"]) {
-      const value = q.get(param);
-      if (value) {
-        if (!/^\d{4}-\d{2}-\d{2}$/.test(value))
-          throw new HttpError(400, "Fecha no válida.");
-        values.push(value);
-        where.push(
-          `(b.momento AT TIME ZONE 'America/Lima')::date ${param === "desde" ? ">=" : "<="} $${values.length}::date`,
-        );
-      }
-    }
+    const { values, where } = auditFilters(q, a);
     const page = Math.max(1, Math.min(5000, Number(q.get("pagina")) || 1));
     values.push((page - 1) * 50);
     const { rows } = await c.query(
-      `SELECT b.*,coalesce(c.nombre_mostrado,b.actor) AS nombre_mostrado,c.fecha_baja FROM hce_audit.v_bitacora_unificada b LEFT JOIN hce_app.cuenta c ON c.usuario_id=b.actor WHERE ${where.join(" AND ")} ORDER BY b.momento DESC,b.evento_id LIMIT 51 OFFSET $${values.length}`,
+      `SELECT b.*,coalesce(c.nombre_mostrado,b.actor) AS nombre_mostrado,c.fecha_baja,ctx.docente_id FROM hce_audit.v_bitacora_unificada b LEFT JOIN hce_app.cuenta c ON c.usuario_id=b.actor LEFT JOIN hce_audit.v_contexto_docente ctx ON ctx.evento_id::text=b.evento_id WHERE ${where} ORDER BY b.momento DESC,b.evento_id LIMIT 51 OFFSET $${values.length}`,
       values,
     );
     await read(c, req, a, "BITACORA", q.get("atencion") || "LISTA");

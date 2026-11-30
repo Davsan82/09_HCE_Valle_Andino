@@ -24,6 +24,7 @@ La bitácora es el producto principal para el curso: los estudiantes la leen, la
 | `user_agent` | text | Truncado a 200 caracteres |
 | `request_id` | text | ID de la solicitud para correlacionar |
 | `regla` | text | Regla de permiso aplicada, por ejemplo `MAT-ROL-06:ADMISION:clinico` |
+| `docente_id` | text | Docente o superadministrador que inició una sesión de demostración; lo obtiene el servidor de la sesión |
 
 ## Reglas
 
@@ -31,6 +32,7 @@ La bitácora es el producto principal para el curso: los estudiantes la leen, la
 - Nunca se registran contraseñas, cookies, tokens, cadenas de conexión ni el texto completo de notas clínicas.
 - LOGIN fallido no lleva `atencion_id`. Una lectura de resultado identifica el `resultado_id`.
 - Exportación CSV: columnas de `v_bitacora_unificada`, nombre `bitacora_AAAAMMDD_HHMM.csv`, y un archivo `.sha256` con el hash del CSV para la demostración de integridad.
+- En fase 3, CSV y `.csv.sha256` se entregan en un ZIP único, calculados a partir de una misma captura de los filtros. El evento de exportación se registra después de construir ese conjunto de bytes. Los valores susceptibles de interpretarse como fórmulas se neutralizan para abrirlos con seguridad en una hoja de cálculo.
 - No describir la tabla como «inmutable»: un administrador de base puede alterarla. Por eso la exportación con hash se guarda fuera.
 
 ## Lo que debe poder verse en clase

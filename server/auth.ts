@@ -20,7 +20,7 @@ export async function auth(c: pg.PoolClient, req: Request, path: string) {
     const b = await body(req);
     const login =
       typeof b.login === "string"
-        ? b.login.trim().toUpperCase().slice(0, 40)
+        ? b.login.trim().toUpperCase().slice(0, 254)
         : "";
     const password = typeof b.password === "string" ? b.password : "";
     if (password.length > 128)
@@ -30,7 +30,7 @@ export async function auth(c: pg.PoolClient, req: Request, path: string) {
       const {
         rows: [a],
       } = await c.query(
-        "SELECT *,fecha_baja<(now() AT TIME ZONE 'America/Lima')::date AS cesada FROM hce_app.cuenta WHERE login=$1 FOR UPDATE",
+        "SELECT *,fecha_baja<(now() AT TIME ZONE 'America/Lima')::date AS cesada FROM hce_app.cuenta WHERE upper(login)=$1 FOR UPDATE",
         [login],
       );
       const matches = await bcrypt.compare(password, a?.password_hash || dummy);
@@ -135,6 +135,7 @@ export async function auth(c: pg.PoolClient, req: Request, path: string) {
         nombre_mostrado: a.nombre_mostrado,
         rol_app: a.rol_app,
         debe_cambiar_clave: a.debe_cambiar_clave,
+        docente_id: a.docente_id || null,
       },
     };
   }
@@ -158,6 +159,19 @@ export async function auth(c: pg.PoolClient, req: Request, path: string) {
     return { data: { ok: true }, cookie: sessionCookie("", 0) };
   }
   if (path === "/api/auth/clave" && req.method === "POST") {
+    if (a.docente_id) {
+      await audit(c, req, a, {
+        accion: "ACCESO_DENEGADO",
+        recurso_tipo: "CUENTA",
+        recurso_id: a.usuario_id,
+        resultado: "DENEGADO",
+        motivo: "Cambio de contraseña no permitido en demostración",
+      });
+      throw new HttpError(
+        403,
+        "Vuelva a su perfil docente para gestionar su propia contraseña.",
+      );
+    }
     const b = await body(req);
     const password = typeof b.nueva === "string" ? b.nueva : "";
     const {
@@ -193,7 +207,7 @@ export async function auth(c: pg.PoolClient, req: Request, path: string) {
         [a.usuario_id, hash],
       );
       await c.query(
-        "UPDATE hce_app.sesion SET revocada=true WHERE usuario_id=$1",
+        "UPDATE hce_app.sesion SET revocada=true WHERE usuario_id=$1 OR docente_id=$1",
         [a.usuario_id],
       );
       await c.query(

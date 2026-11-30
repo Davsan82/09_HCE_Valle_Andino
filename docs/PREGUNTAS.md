@@ -20,3 +20,11 @@ Codex anota aquí lo que no esté claro en la especificación y la decisión pro
 - La prueba de esquema oficial R4 conserva el archivo original; al cargarlo en AJV se cambia únicamente el metadato raíz heredado `id` por `$id`, sin modificar las definiciones ni sus restricciones.
 - Se exige cambio inicial de contraseña mediante la API y la interfaz. Las pruebas restablecen cuentas únicamente en la rama aislada; no cambian contraseñas del docente ni de estudiantes en la base de destino.
 - Para capturas y pruebas de los tres eventos históricos se usa el filtro de origen HISTORICO_2022_2025, de modo que los eventos recientes no los desplacen a otra página de la bitácora.
+
+## Decisiones de fase 3 · 30/11/2026
+
+- La exportación entrega CSV y SHA-256 dentro de un ZIP único para conservar el mismo conjunto de bytes en ambos archivos. Las filas obedecen a los mismos filtros y permisos de la consulta de bitácora.
+- Las dispensaciones de clase se guardan como operaciones de cohorte separadas de las prescripciones de semilla. El reinicio retira operaciones de pantalla mediante marcas de reinicio, sin DELETE ni pérdida de evidencia.
+- La demostración de perfiles usa sesiones con `docente_id`, rotación de cookie y vencimiento absoluto heredado. No cambia roles ni contraseñas de las cuentas del caso.
+- La descarga usa una URL de la aplicación firmada y ligada a sesión, con PDF servido desde Netlify Blobs privado; no se expone una URL pública del almacén ni se permite elegir blob_key.
+- Pedido adicional del usuario: crear su cuenta como SUPERADMINISTRADOR y preparar los nueve alumnos del Excel. Se usa CORREO 2, con excepción explícitamente autorizada de CORREO 1 para el alumno sin CORREO 2. El Markdown de claves queda en la carpeta privada hermana para el docente y Claude, fuera de GitHub.

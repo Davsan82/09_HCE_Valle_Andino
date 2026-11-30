@@ -10,7 +10,7 @@ export default defineConfig({
   outputDir: "artifacts/playwright",
   reporter: [
     ["list"],
-    ["json", { outputFile: "artifacts/aceptacion-fase2-playwright.json" }],
+    ["json", { outputFile: "artifacts/aceptacion-fase3-playwright.json" }],
   ],
   use: {
     baseURL: "http://localhost:5173",

@@ -1,4 +1,4 @@
 import type { Config } from "@netlify/functions";
 import { handler } from "../../server/handler.js";
 export default handler;
-export const config: Config = { path: "/api/bitacora" };
+export const config: Config = { path: ["/api/bitacora", "/api/bitacora/*"] };

@@ -35,6 +35,7 @@ try {
   page.setDefaultTimeout(20000);
   async function shot(name: string) {
     await page.evaluate(() => document.fonts.ready);
+    await page.evaluate(() => window.scrollTo(0, 0));
     await page.screenshot({
       path: path.join(out, name + ".png"),
       animations: "disabled",
@@ -51,8 +52,9 @@ try {
       await page
         .getByRole("heading", { name: "Inicio", exact: true })
         .waitFor();
-      await page.getByRole('status').waitFor({state:'hidden'});
-      if(await page.getByRole('alert').count()) throw new Error('El panel no terminó de cargar correctamente');
+      await page.getByRole("status").waitFor({ state: "hidden" });
+      if (await page.getByRole("alert").count())
+        throw new Error("El panel no terminó de cargar correctamente");
     }
   }
   await page.goto("/ingreso");
@@ -83,6 +85,25 @@ try {
   await page.getByRole("alert").waitFor();
   await page.getByLabel("Contraseña", { exact: true }).fill("");
   await shot("09_ingreso_rechazado_U060");
+  await login("DOC01");
+  await page.goto("/farmacia");
+  await page
+    .getByRole("button", { name: "Dispensar", exact: true })
+    .first()
+    .waitFor();
+  await shot("10_farmacia");
+  await page.goto("/hospitalizacion");
+  await page.locator(".bed.occupied").first().waitFor();
+  await shot("11_hospitalizacion");
+  await page.goto("/documentos?paciente=P003433");
+  await page.getByRole("button", { name: "Descargar PDF" }).first().waitFor();
+  await shot("12_documentos");
+  await page.goto("/docente");
+  await page.getByRole("button", { name: "Usar ADMISION" }).waitFor();
+  await shot("13_panel_docente");
+  await page.goto("/atenciones/A0015667?presentacion=1");
+  await page.getByText("32 min · A tiempo").waitFor();
+  await shot("14_modo_presentacion");
   await context.close();
 } finally {
   await browser.close();

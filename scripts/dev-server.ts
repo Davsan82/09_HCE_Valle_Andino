@@ -2,6 +2,8 @@ import "dotenv/config";
 import { createServer } from "node:http";
 import { createServer as createViteServer } from "vite";
 import { handler } from "../server/handler.js";
+import {localBlobs} from './netlify-access.js';
+await localBlobs();
 if (process.env.APP_BUILD && process.env.APP_BUILD !== "seguro")
   throw new Error("Solo existe el entorno seguro en esta fase");
 const vite = await createViteServer({

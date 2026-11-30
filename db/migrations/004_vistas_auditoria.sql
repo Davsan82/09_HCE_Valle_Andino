@@ -1,4 +1,4 @@
-CREATE OR REPLACE VIEW hce_audit.v_eventos AS SELECT e.*,c.nombre_mostrado AS actor_nombre
+CREATE OR REPLACE VIEW hce_audit.v_eventos AS SELECT e.evento_id,e.ocurrido_en,e.registrado_en,e.dataset_id,e.entorno,e.actor_id,e.rol,e.sesion_ref,e.accion,e.recurso_tipo,e.recurso_id,e.paciente_id,e.atencion_id,e.resultado,e.motivo,e.origen_ip,e.user_agent,e.request_id,e.regla,c.nombre_mostrado AS actor_nombre
 FROM hce_audit.evento e LEFT JOIN hce_app.cuenta c ON c.usuario_id=e.actor_id;
 CREATE OR REPLACE VIEW hce_audit.v_bitacora_unificada AS
 SELECT e.evento_id::text AS evento_id,e.ocurrido_en AS momento,e.actor_id AS actor,e.rol,e.accion,

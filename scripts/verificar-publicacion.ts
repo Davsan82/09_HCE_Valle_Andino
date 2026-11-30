@@ -1,8 +1,9 @@
 import "dotenv/config";
 import pg from "pg";
 import bcrypt from "bcryptjs";
-import { randomBytes } from "node:crypto";
-import { writeFile } from "node:fs/promises";
+import { randomBytes, createHash } from "node:crypto";
+import { unzipSync, strFromU8 } from "fflate";
+import { writeFile, readFile } from "node:fs/promises";
 import { resolve } from "./db.js";
 const origin = "https://hce-valle-andino.netlify.app";
 const c = new pg.Client({
@@ -46,6 +47,11 @@ try {
   check(/^__Host-hce=[a-f0-9]{64}$/.test(cookie), "Valor de cookie opaco");
   for (const [path, label] of [
     ["/api/inicio", "Panel de pacientes recientes"],
+    ["/api/farmacia", "Farmacia publicada"],
+    ["/api/hospitalizacion", "Hospitalización publicada"],
+    ["/api/documentos", "Documentos publicados"],
+    ["/api/docente", "Panel docente publicado"],
+    ["/api/usuarios", "Cuentas disponibles para docente"],
     ["/api/atenciones/A0015667", "Atención y resultado crítico"],
     ["/api/fhir/Patient/P003433", "FHIR Patient"],
     ["/api/fhir/Encounter/A0015667", "FHIR Encounter"],
@@ -73,6 +79,125 @@ try {
         "Tres eventos históricos trazables",
       );
   }
+  r = await fetch(origin + "/api/hospitalizacion", {
+    headers: { Cookie: cookie },
+  });
+  const wards = await r.json();
+  check(
+    wards.activos?.length === 8 && wards.servicios?.length === 4,
+    "Ocho ingresos y cuatro servicios al corte",
+  );
+  r = await fetch(origin + "/api/documentos/DOC-A0015667/enlace", {
+    headers: { Cookie: cookie },
+  });
+  check(r.status === 200, "Enlace privado de documento");
+  const signed = await r.json();
+  r = await fetch(origin + signed.url, { headers: { Cookie: cookie } });
+  check(
+    r.status === 200 &&
+      !!r.headers.get("content-type")?.includes("application/pdf"),
+    "Descarga PDF desde Netlify Blobs",
+  );
+  const pdf = new Uint8Array(await r.arrayBuffer());
+  const {
+    rows: [document],
+  } = await c.query(
+    "SELECT sha256 FROM hce_app.documento WHERE documento_id='DOC-A0015667'",
+  );
+  check(
+    createHash("sha256").update(pdf).digest("hex") === document.sha256,
+    "SHA-256 de documento publicado",
+  );
+  r = await fetch(origin + "/api/bitacora/exportaciones", {
+    method: "POST",
+    headers: {
+      Cookie: cookie,
+      Origin: origin,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      filtros: { atencion: "A0015667", origen: "HISTORICO_2022_2025" },
+    }),
+  });
+  check(r.status === 200, "Exportación filtrada en producción");
+  const files = unzipSync(new Uint8Array(await r.arrayBuffer()));
+  const csvName = Object.keys(files).find((k) => k.endsWith(".csv"))!;
+  check(
+    strFromU8(files[csvName + ".sha256"]) ===
+      createHash("sha256").update(files[csvName]).digest("hex") +
+        "  " +
+        csvName +
+        "\n",
+    "CSV y SHA-256 publicados coinciden",
+  );
+  r = await fetch(origin + "/api/docente/perfil", {
+    method: "POST",
+    headers: {
+      Cookie: cookie,
+      Origin: origin,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ usuario_id: "U051" }),
+  });
+  check(r.status === 200, "Cambio a perfil Admisión");
+  cookie = r.headers.get("set-cookie")!.split(";")[0];
+  r = await fetch(origin + "/api/atenciones/A0015667", {
+    headers: { Cookie: cookie },
+  });
+  check(r.status === 403, "Demostración respeta denegación clínica");
+  r = await fetch(origin + "/api/docente/perfil", {
+    method: "POST",
+    headers: {
+      Cookie: cookie,
+      Origin: origin,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ usuario_id: id }),
+  });
+  check(r.status === 200, "Retorno seguro al perfil docente");
+  cookie = r.headers.get("set-cookie")!.split(";")[0];
+  const source = JSON.parse(
+    await readFile(resolve("../.hce-private/alumnos_25MGHAM001.json"), "utf8"),
+  );
+  const secretKeys = JSON.parse(
+    await readFile(
+      resolve("../.hce-private/credenciales_25MGHAM001.json"),
+      "utf8",
+    ),
+  );
+  const { rows: accounts } = await c.query(
+    "SELECT usuario_id,login,nombre_mostrado,rol_app,activa,codigo_alumno,password_hash,debe_cambiar_clave FROM hce_app.cuenta WHERE dataset_id='COHORTE_25MGHAM001'",
+  );
+  check(
+    accounts.length === source.alumnos.length + 1 &&
+      accounts.every((a) => a.activa),
+    "Superadministrador y nueve alumnos activos",
+  );
+  check(
+    source.alumnos.every((s: Record<string, string>) =>
+      accounts.some(
+        (a) =>
+          a.codigo_alumno === s.codigo &&
+          a.login === (s.correo_ingreso || s.correo2) &&
+          a.nombre_mostrado === s.nombre &&
+          a.rol_app === "ESTUDIANTE",
+      ),
+    ),
+    "Nombres y correos del padrón corresponden al Excel",
+  );
+  let initial = true;
+  for (const account of accounts)
+    initial =
+      initial &&
+      account.debe_cambiar_clave &&
+      (await bcrypt.compare(
+        secretKeys[account.usuario_id],
+        account.password_hash,
+      ));
+  check(
+    initial,
+    "Claves iniciales reales conservadas sin iniciar sesiones de alumnos",
+  );
   for (const guide of [
     "G2_Leer_un_recurso_FHIR.pdf",
     "G3_Taller_recorrido_y_matriz.pdf",
@@ -86,7 +211,7 @@ try {
   const {
     rows: [context],
   } = await c.query(
-    "SELECT count(*)::int n,count(*) FILTER (WHERE origen_ip IS NOT NULL AND sesion_ref IS NOT NULL)::int completos FROM hce_audit.evento WHERE actor_id=$1",
+    "SELECT count(*)::int n,count(*) FILTER (WHERE origen_ip IS NOT NULL AND sesion_ref IS NOT NULL)::int completos FROM hce_audit.evento WHERE actor_id=$1 OR docente_id=$1",
     [id],
   );
   check(
@@ -121,7 +246,10 @@ try {
     "comprobaciones aprobadas.",
   );
 } finally {
-  await c.query("DELETE FROM hce_app.sesion WHERE usuario_id=$1", [id]);
+  await c.query(
+    "DELETE FROM hce_app.sesion WHERE usuario_id=$1 OR docente_id=$1",
+    [id],
+  );
   await c.query("DELETE FROM hce_app.cuenta WHERE usuario_id=$1", [id]);
   await c.end();
 }

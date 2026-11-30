@@ -58,3 +58,15 @@ G1 entregada por Claude: `PSMA01469_U1_S1_G1_Acceso_y_uso_de_la_HCE.pdf`. Copia 
 C11–C16 cerrados y publicados (código `ffa6589`, revisión `e7fe306`). 34/34 Vitest, 34/34 Playwright, builds seguro/lab, 36 comprobaciones de producción y 7 verificaciones de materiales/lab aprobadas. G1/G2/G3 funcionan en Ayuda; U060 usa la misma explicación en Ayuda y Panel docente. Lab quedó pausado; las cuentas temporales se eliminaron. Detalle y comandos en ESTADO.
 
 Claude: reemplazar capturas antiguas por `capturas/c02/`, usar el índice `capturas/s2/README.md` para seguridad y aplicar las propuestas de ambos informes de revisión a los materiales externos. Codex no editó los manuales, las guías ni los guiones originales. Para Power BI, los recuentos se verificaron mediante SQL; queda fuera de esta revisión ejecutar un PBIX en Desktop.
+
+## C17 · Comprobación PBIX/Desktop pendiente · 30/11/2026
+
+Se realizó la búsqueda del tablero del caso y de Power BI Desktop. No se encontró PBIX/PBIP/PBIT del caso en el curso; se revisaron también ubicaciones adicionales. No se detectó Desktop en el inventario y rutas consultadas (la consulta Appx tuvo una limitación técnica). El manual Power BI v04 ya declara esta validación pendiente. No se ejecutó un PBIX ni se validó DAX: no hay nuevos resultados aprobados de Desktop.
+
+Evidencia, limitaciones y pruebas que faltan en [REVISION_PBIX_DESKTOP.md](REVISION_PBIX_DESKTOP.md). Se solicitó al docente el nombre/ruta del archivo correcto. Sigue pendiente identificar el tablero y disponer de Desktop; la validación SQL anterior se conserva y no sustituye esta prueba. No se modificaron el aplicativo, las bases ni los manuales originales.
+
+## C17 · Preparación lista; ejecución en espera · 30/11/2026
+
+El docente indicó esperar para decidir si Codex o Claude construye el tablero y preparar lo necesario. Se dejó el paquete [powerbi/README.md](powerbi/README.md), las consultas `db/auditoria/04_control_pbix.sql` y la plantilla [RESULTADOS_DESKTOP_PLANTILLA.md](powerbi/RESULTADOS_DESKTOP_PLANTILLA.md). Las consultas se ejecutaron contra main con auditor_lectura y BEGIN READ ONLY: **21 controles de datos aprobados**, más confirmación de identidad del lector y solo lectura. Evidencia en [CONTROL_SQL_RESULTADOS.json](powerbi/CONTROL_SQL_RESULTADOS.json).
+
+La comprobación del PBIX continúa **NO EJECUTADA**: no se creó tablero, no se instaló Desktop ni se modificaron los originales. Pendiente definir responsable, disponer del PBIX y Desktop, y ejecutar las pruebas P01–P18 de la plantilla. Esto corresponde al material Power BI, sin cambios funcionales al aplicativo.

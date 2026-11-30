@@ -77,3 +77,7 @@ WHERE usuario_id='U060' AND cuenta_baja
 ```
 
 Los nombres físicos y las reglas de cuatro indicadores son compatibles. Los cambios necesarios en los manuales corresponden sobre todo a conexión, universo temporal y columnas derivadas. Claude puede aplicar estas correcciones; esta revisión no modifica los originales.
+
+## Seguimiento de la ejecución en Desktop · C17
+
+Se intentó localizar el tablero y Desktop el 30/11/2026. La comprobación no pudo ejecutarse con los archivos y aplicaciones identificados. Ver [REVISION_PBIX_DESKTOP.md](REVISION_PBIX_DESKTOP.md). Se encontró el manual Power BI v04; el informe anterior conserva su alcance sobre v03 y SQL equivalente, sin certificar un PBIX.

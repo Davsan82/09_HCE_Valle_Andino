@@ -11,3 +11,7 @@ Usar las capturas versionadas de `docs/capturas/ux/` para los materiales actuale
 G1 entregada por Claude e incorporada a /ayuda junto a G2/G3 (C12/C04 cerrados). Las guías las prepara Claude; no confundir esa dependencia con un módulo pendiente del aplicativo. Las credenciales del docente, alumnos, SQL y laboratorio están exclusivamente en la carpeta privada hermana `.hce-private`, nunca en GitHub ni en los documentos públicos.
 
 Pedidos C11–C16 completados en el orden solicitado. Capturas C02 actuales: `docs/capturas/c02/`; seguridad: `docs/capturas/s2/`. Revisar `docs/REVISION_MANUALES_U2.md` y `docs/REVISION_GUIAS_UX.md` para aplicar correcciones a los materiales externos, que Codex no modificó. U060: Unidad 1 usa 78 (atenciones 2022–2024); Unidad 2 con 2025 usa 176. Detalles de validación y publicación en ESTADO.
+
+C17: la ejecución del PBIX en Desktop sigue pendiente; se buscó el tablero del caso sin encontrarlo y no se detectó Desktop en el entorno consultado. Ver `docs/REVISION_PBIX_DESKTOP.md`. El manual v04 existe, pero no sustituye al PBIX. No marcar DAX/modelo/visuales como comprobados a partir de la conciliación SQL.
+
+Última indicación del docente para C17: esperar para definir si Codex o Claude construye el PBIX. Preparación disponible en [docs/powerbi/README.md](docs/powerbi/README.md): 21 controles SQL aprobados y plantilla de 18 pruebas Desktop todavía sin ejecutar. No crear el tablero ni declarar validación Desktop completada mientras esa decisión siga pendiente.

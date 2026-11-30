@@ -310,3 +310,15 @@ No quedan pedidos pendientes del aplicativo en CAMBIOS. La siguiente acción edi
 ## Encargo editorial guardado para Claude · 30/11/2026
 
 Se creó `docs/ENCARGO_CLAUDE_MATERIALES.md` con el mensaje solicitado: informes que revisar, correcciones de manuales y guías, sustitución de capturas y entrega esperada. Enlazado desde CLAUDE.md y ENTREGA_CLAUDE.md; pedido registrado en CAMBIOS.md. Se verificaron los enlaces locales del encargo. Es una entrega documental para GitHub; las correcciones de los originales corresponden a Claude. No cambia el aplicativo ni requiere repetir las pruebas funcionales.
+
+## C17 · Comprobación PBIX/Desktop pendiente · 30/11/2026
+
+Se realizó la búsqueda del tablero del caso y de Power BI Desktop. No se encontró PBIX/PBIP/PBIT del caso en el curso; se revisaron también ubicaciones adicionales. No se detectó Desktop en el inventario y rutas consultadas (la consulta Appx tuvo una limitación técnica). El manual Power BI v04 ya declara esta validación pendiente. No se ejecutó un PBIX ni se validó DAX: no hay nuevos resultados aprobados de Desktop.
+
+Evidencia, limitaciones y pruebas que faltan en [REVISION_PBIX_DESKTOP.md](REVISION_PBIX_DESKTOP.md). Se solicitó al docente el nombre/ruta del archivo correcto. Sigue pendiente identificar el tablero y disponer de Desktop; la validación SQL anterior se conserva y no sustituye esta prueba. No se modificaron el aplicativo, las bases ni los manuales originales.
+
+## C17 · Preparación lista; ejecución en espera · 30/11/2026
+
+El docente indicó esperar para decidir si Codex o Claude construye el tablero y preparar lo necesario. Se dejó el paquete [powerbi/README.md](powerbi/README.md), las consultas `db/auditoria/04_control_pbix.sql` y la plantilla [RESULTADOS_DESKTOP_PLANTILLA.md](powerbi/RESULTADOS_DESKTOP_PLANTILLA.md). Las consultas se ejecutaron contra main con auditor_lectura y BEGIN READ ONLY: **21 controles de datos aprobados**, más confirmación de identidad del lector y solo lectura. Evidencia en [CONTROL_SQL_RESULTADOS.json](powerbi/CONTROL_SQL_RESULTADOS.json).
+
+La comprobación del PBIX continúa **NO EJECUTADA**: no se creó tablero, no se instaló Desktop ni se modificaron los originales. Pendiente definir responsable, disponer del PBIX y Desktop, y ejecutar las pruebas P01–P18 de la plantilla. Esto corresponde al material Power BI, sin cambios funcionales al aplicativo.

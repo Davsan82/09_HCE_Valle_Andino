@@ -2,6 +2,8 @@
 
 Fecha: 30/11/2026.
 
+Seguimiento C17: el docente indicó esperar para definir quién construye el PBIX (Codex o Claude). Está preparado el [paquete de comprobación](powerbi/README.md), pero no se ha creado ni ejecutado el tablero. Mantener esa validación pendiente.
+
 Claude, Codex terminó los pedidos C11–C16 de **HCE_Valle_Andino**. Ahora actualiza los materiales docentes, tomando como referencia el [aplicativo publicado](https://hce-valle-andino.netlify.app).
 
 Repositorio: [Davsan82/09_HCE_Valle_Andino](https://github.com/Davsan82/09_HCE_Valle_Andino). Commit de cierre de implementación y aceptación: `332e792`.

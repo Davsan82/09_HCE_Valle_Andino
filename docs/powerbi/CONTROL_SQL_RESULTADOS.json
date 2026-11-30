@@ -1,0 +1,177 @@
+{
+  "fecha": "2026-11-30T21:46:01.713Z",
+  "alcance": "Referencia SQL para futuro contraste; PBIX/Desktop NO EJECUTADO",
+  "controles_datos": 21,
+  "conjuntos": [
+    {
+      "numero": 1,
+      "filas": [
+        {
+          "usuario": "auditor_lectura",
+          "base": "neondb",
+          "zona": "America/Lima",
+          "solo_lectura": "on"
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "filas": [
+        {
+          "indicador": "Cierre oportuno",
+          "numerador": "4352",
+          "denominador": "5000",
+          "porcentaje": "87.04",
+          "coincide": true
+        },
+        {
+          "indicador": "Completitud",
+          "numerador": "4692",
+          "denominador": "5000",
+          "porcentaje": "93.84",
+          "coincide": true
+        },
+        {
+          "indicador": "Notificacion oportuna",
+          "numerador": "219",
+          "denominador": "291",
+          "porcentaje": "75.26",
+          "coincide": true
+        },
+        {
+          "indicador": "Trazabilidad",
+          "numerador": "14379",
+          "denominador": "15000",
+          "porcentaje": "95.86",
+          "coincide": true
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "filas": [
+        {
+          "tabla": "accesos",
+          "filas": "78000",
+          "esperado": 78000,
+          "coincide": true
+        },
+        {
+          "tabla": "atenciones",
+          "filas": "26000",
+          "esperado": 26000,
+          "coincide": true
+        },
+        {
+          "tabla": "autorizaciones",
+          "filas": "567",
+          "esperado": 567,
+          "coincide": true
+        },
+        {
+          "tabla": "pacientes",
+          "filas": "8500",
+          "esperado": 8500,
+          "coincide": true
+        },
+        {
+          "tabla": "resultados",
+          "filas": "11770",
+          "esperado": 11770,
+          "coincide": true
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "filas": [
+        {
+          "periodo": "2022–2024",
+          "post_baja": 78,
+          "sin_autorizacion": 266,
+          "con_autorizacion": 389,
+          "baja_obtenido": "78",
+          "sin_obtenido": "266",
+          "con_obtenido": "389",
+          "coincide": true
+        },
+        {
+          "periodo": "2022–2025",
+          "post_baja": 176,
+          "sin_autorizacion": 376,
+          "con_autorizacion": 567,
+          "baja_obtenido": "176",
+          "sin_obtenido": "376",
+          "con_obtenido": "567",
+          "coincide": true
+        }
+      ]
+    },
+    {
+      "numero": 5,
+      "filas": [
+        {
+          "periodo": "2022–2024",
+          "criticos": 1032,
+          "oportunos": 772,
+          "no_oportunos": 260,
+          "criticos_obtenido": "1032",
+          "oportunos_obtenido": "772",
+          "no_oportunos_obtenido": "260",
+          "coincide": true
+        },
+        {
+          "periodo": "2022–2025",
+          "criticos": 1424,
+          "oportunos": 1112,
+          "no_oportunos": 312,
+          "criticos_obtenido": "1424",
+          "oportunos_obtenido": "1112",
+          "no_oportunos_obtenido": "312",
+          "coincide": true
+        }
+      ]
+    },
+    {
+      "numero": 6,
+      "filas": [
+        {
+          "tabla": "usuarios",
+          "duplicados": "0"
+        },
+        {
+          "tabla": "autorizaciones",
+          "duplicados": "0"
+        },
+        {
+          "tabla": "servicios",
+          "duplicados": "0"
+        },
+        {
+          "tabla": "pacientes",
+          "duplicados": "0"
+        },
+        {
+          "tabla": "atenciones",
+          "duplicados": "0"
+        },
+        {
+          "tabla": "resultados",
+          "duplicados": "0"
+        },
+        {
+          "tabla": "accesos",
+          "duplicados": "0"
+        }
+      ]
+    },
+    {
+      "numero": 7,
+      "filas": [
+        {
+          "accesos_huerfanos": "0"
+        }
+      ]
+    }
+  ]
+}

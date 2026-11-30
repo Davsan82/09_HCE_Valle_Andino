@@ -254,4 +254,5 @@ La regresión de navegador incluye los 29 flujos existentes y los cinco casos re
 TypeScript y builds seguro/laboratorio aprobados; el build seguro sigue sin secretos ni código LAB. La publicación pasó 36 comprobaciones (`artifacts/verificacion-netlify.json`). Además se verificó el login real de Netlify en las cinco anchuras: imágenes cargadas, color de marca y ausencia de desbordamiento (`artifacts/ux-netlify-visual.json`). El laboratorio permanece pausado y no se modificaron las claves reales del curso.
 
 Paleta, recursos y comportamiento responsive documentados en `docs/12_Guia_visual.md`. G1 sigue pendiente exclusivamente de Claude.
-`nResultado final de esta entrega: **34/34 pruebas Playwright aprobadas**, sin fallos, omisiones ni reintentos (29 funcionales y 5 responsive). Informe de cierre en artifacts/ux-despliegues.json.
+
+Resultado final de esta entrega: **34/34 pruebas Playwright aprobadas**, sin fallos, omisiones ni reintentos (29 funcionales y 5 responsive). Informe de cierre en artifacts/ux-despliegues.json.

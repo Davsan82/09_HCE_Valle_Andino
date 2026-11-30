@@ -2,7 +2,7 @@
 
 Historia clínica electrónica de enseñanza para el curso PSMA01469 Auditoría en Salud y Auditoría Informática de la Salud I. Usa los datos de prueba del caso Centro Médico Valle Andino (2022–2025): no contiene personas ni historias clínicas reales.
 
-**Estado:** fase 3 implementada: farmacia, hospitalización, documentos privados, panel docente, exportación verificable y modo presentación, con cuentas del curso. Operación y pruebas en `docs/FASE3_operacion.md`.
+**Estado:** fases 1–5 implementadas: HCE segura, laboratorio aislado y auditoría SQL/Power BI. Estado y pruebas en `docs/ESTADO.md`; operación de auditoría en `docs/FASE5_operacion.md`. El laboratorio permanece pausado fuera de clase.
 
 Aplicación: https://hce-valle-andino.netlify.app
 
@@ -27,7 +27,7 @@ Las migraciones usan `MIGRATION_DATABASE_URL` con conexión directa. El procedim
 - **Sesión 2 (seguridad):** comparar un entorno seguro con un entorno de laboratorio que tiene controles ausentes a propósito, y leer la bitácora que deja cada acción.
 - **Unidad II:** fuente de datos para SQL, Power BI y la solución de auditoría.
 
-## Estructura prevista
+## Estructura
 
 ```
 web/                 Interfaz React + Vite
@@ -35,6 +35,8 @@ netlify/functions/   API (una función por recurso)
 db/ipress_sim/       Histórico del caso: esquema, carga, vistas y CSV (solo lectura)
 db/migrations/       Esquemas hce_app y hce_audit
 db/seed/             Datos de demostración (farmacia, hospitalización, perfiles)
+db/auditoria/        Consultas parametrizadas de auditoría
+powerbi/             Plantilla M sin credenciales
 scripts/             Utilidades: crear usuarios, reiniciar laboratorio, exportar bitácora
 tests/               Vitest y Playwright
 docs/                Especificación (empezar por AGENTS.md)

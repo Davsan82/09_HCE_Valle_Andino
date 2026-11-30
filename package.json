@@ -20,7 +20,11 @@
     "test:fase2": "vitest run tests/fase2.test.ts",
     "db:documents": "tsx scripts/publicar-documentos.ts",
     "users:import": "tsx scripts/importar-alumnos.ts",
-    "test:lab": "vitest run --config vitest.lab.config.ts"
+    "test:lab": "vitest run --config vitest.lab.config.ts",
+    "db:auditor": "tsx scripts/preparar-auditoria.ts",
+    "audit:verify": "tsx scripts/verificar-auditoria.ts",
+    "test:fase5": "vitest run tests/fase5.test.ts",
+    "test:e2e:fase5": "playwright test --config playwright.fase5.config.ts"
   },
   "keywords": [],
   "author": "",

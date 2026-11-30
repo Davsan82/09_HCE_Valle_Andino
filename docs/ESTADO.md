@@ -7,7 +7,7 @@
 | 2 | Implementada, desplegada y verificada | 30/11/2026 | HCE segura mínima, 17 pruebas Vitest y 12 Playwright aprobadas; C04 espera únicamente la guía G1 de Claude. |
 | 3 | Implementada, desplegada y verificada | 30/11/2026 | Farmacia, hospitalización, documentos privados, panel docente, exportación, presentación y cuentas del curso. |
 | 4 | Implementada, desplegada y verificada | 30/11/2026 | Laboratorio aislado L01–L07; 67 pruebas aprobadas. Sitio docente pausado fuera de clase. |
-| 5 | Pendiente | | |
+| 5 | Implementada, desplegada y verificada | 30/11/2026 | Auditor SQL/Power BI, ACL de solo lectura y baja histórica por origen; 30 pruebas y 96 comprobaciones aprobadas. |
 
 ## Fase 1 · Qué quedó hecho
 
@@ -176,3 +176,25 @@ Implementación en los commits `7bb8bfc`, `9bb6e1b` y `24a55d3`, publicada en Gi
 Total: 67 pruebas automatizadas y 62 comprobaciones de publicación. La primera regresión se ejecutó con el destino predeterminado anterior; las pruebas transaccionales y de repetibilidad confirmaron conservación de datos. Se fijó `tests/setup.ts` para seleccionar siempre validación y se repitieron las 20 pruebas allí con resultado aprobado.
 
 Operación, activación de escenarios, reinicio y pausa en `docs/LAB_operacion.md`. El laboratorio queda pausado al cierre con `LAB_ENABLED=false`, desplegado y verificado; el sitio seguro permanece disponible. C01–C08 revisados sin nuevos pedidos para fase 4; C04 continúa esperando exclusivamente G1 de Claude. No se redactaron guías de estudiantes.
+
+## Fase 5 · Auditoría SQL y Power BI
+
+- Migración repetible `009_auditoria_sql_powerbi.sql`, probada primero en la rama de validación y aplicada en el destino principal. Se conserva el contrato de 16 columnas de `v_bitacora_unificada` y los permisos de `hce_app`.
+- `auditor_lectura` ingresa por una conexión PostgreSQL real con TLS y certificado validado. Lee las siete tablas y cuatro vistas históricas y las cuatro vistas de auditoría. No accede a cuentas, sesiones, notas ni a la tabla base de eventos, y no tiene permisos de escritura ni creación en los esquemas. Se comprobaron las ACL incluso solicitando una transacción de lectura/escritura.
+- La actividad posterior a la baja usa el padrón correspondiente a su origen. Una edición de la cuenta operativa ya no altera la evidencia histórica. U060 conserva 176 accesos históricos exitosos posteriores a su baja; 78 corresponden a atenciones de 2022–2024. Se comprobó también el cambio de día en Lima mediante eventos de prueba revertidos.
+- Tres consultas parametrizadas en `db/auditoria/`: bitácora filtrada, actividad posterior a baja e indicadores diarios. Conservan origen y zona horaria explícita.
+- Plantilla `powerbi/Bitacora.m`, sin secretos, para seleccionar la bitácora y un rango de fechas mediante el conector PostgreSQL. La autenticación y las consultas se verificaron con PostgreSQL real; no se ejecutó Power BI Desktop ni se creó un PBIX o una publicación en Power BI Service.
+- `db:auditor` aplica solo la ampliación de fase 5 sobre la instalación existente, sin revocar temporalmente permisos de aplicación de migraciones antiguas. Reutiliza la contraseña de auditor ya configurada; no cambia las claves de las cuentas del curso ni de `hce_app`. El archivo de acceso SQL y Power BI se entrega en `../.hce-private/Auditoria_SQL_PowerBI_acceso.md`, fuera de Git y Netlify.
+
+### Pruebas ejecutadas
+
+| Comprobación | Resultado | Evidencia local |
+|---|---|---|
+| Vitest específico de fase 5 | 8/8 | `artifacts/aceptacion-fase5.json` |
+| Regresión Vitest completa en validación, incluidas las ocho nuevas | 28/28 | `artifacts/aceptacion-fase5-regresion.json` |
+| Playwright CU03/C05 y CU09: bitácora y exportación con SHA-256 | 2/2 | `artifacts/aceptacion-fase5-playwright.json` |
+| Conexión de auditor en destino: TLS, lectura, ACL, vistas, consultas y U060 | 60 comprobaciones | `artifacts/verificacion-auditoria-destino.json` |
+| Sitio seguro publicado: módulos, roles, documentos, exportación y cuentas | 36 comprobaciones | `artifacts/verificacion-netlify.json` |
+| TypeScript y build seguro | Aprobados; cliente y Functions sin código del laboratorio | `npm run typecheck`, `npm run build` |
+
+Total sin duplicar la corrida específica: 30 pruebas automatizadas y 96 comprobaciones de integración/publicación. Operación y comandos reproducibles en `docs/FASE5_operacion.md`. El laboratorio permanece pausado y no se reinició durante esta fase. C01–C08 revisados; C04 sigue esperando únicamente G1 de Claude. Las cinco fases de aplicativo quedan implementadas; la guía externa pendiente no se considera desarrollo del aplicativo.

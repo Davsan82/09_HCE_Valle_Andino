@@ -28,7 +28,7 @@
 
 1. Usar el proyecto Neon y la base `neondb` indicados arriba. Los roles de `003_roles.sql` ya están creados.
 2. Cargar el histórico desde `db/ipress_sim/` con el rol propietario (comandos en `db/ipress_sim/LEEME_PostgreSQL.md`).
-3. Ejecutar `npm run db:migrate` para aplicar las migraciones `001` a `008` mediante conexión directa de propietario (`MIGRATION_DATABASE_URL`). La aplicación usa otro rol: `hce_app`.
+3. Ejecutar `npm run db:migrate` para aplicar las migraciones `001` a `009` mediante conexión directa de propietario (`MIGRATION_DATABASE_URL`). La aplicación usa otro rol: `hce_app`. En una instalación existente de fase 4, `npm run db:auditor` aplica únicamente `009` y comprueba el acceso `auditor_lectura`; ver `FASE5_operacion.md`.
 4. Ejecutar `db/seed/` y `scripts/crear-cuentas.ts`.
 5. En el sitio Netlify existente, configurar las variables mediante UI/API y desplegar desde `main`. `netlify.toml` fija `npm run build`, publicación `dist/`, Functions generadas en `.generated/functions/` desde `netlify/functions/` y build seguro. El plan actual usa todos los ámbitos para las variables; estas no se incorporan al navegador.
 6. Crear la rama `lab` en Neon y el sitio de laboratorio (`APP_BUILD=laboratorio`). Mantenerlo pausado fuera de las sesiones.

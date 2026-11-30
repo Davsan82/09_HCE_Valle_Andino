@@ -32,3 +32,7 @@ C03 implementado con aumento de letra del 15 %, lateral oculto, banner fijo y pe
 ## Revisión de fase 4
 
 C01–C08 revisados: no existen pedidos adicionales aplicables al laboratorio. Se conservan las funcionalidades seguras de C01–C03 y C05–C08. C04 espera la guía G1 de Claude; no se redactan guías de estudiantes. El laboratorio no incorpora las cuentas personales de C08: las copias quedan inactivas, con datos personales anonimizados y claves exclusivas.
+
+## Revisión de fase 5
+
+C01–C08 revisados: no hay nuevos pedidos para esta fase. Se conservan los identificadores FHIR, las capturas, el modo presentación y las tres evidencias históricas de C05. El acceso SQL/Power BI no publica el padrón ni las credenciales de C08. C04 sigue pendiente únicamente del material G1 de Claude; se entrega documentación técnica de operación, sin redactar guías de estudiantes.

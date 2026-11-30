@@ -21,6 +21,6 @@
     "netlify/**/*.mts",
     "web/src/**/*.tsx",
     "vite.config.ts",
-    "playwright.config.ts"
+    "playwright*.config.ts"
   ]
 }

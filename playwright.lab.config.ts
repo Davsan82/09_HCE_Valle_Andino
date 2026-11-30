@@ -7,6 +7,7 @@ const cfg = JSON.parse(
   ),
 );
 export default defineConfig({
+  outputDir: "artifacts/playwright-lab",
   testDir: "tests/lab",
   testMatch: "*.spec.ts",
   workers: 1,

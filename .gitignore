@@ -11,4 +11,5 @@ cuentas*.csv
 .npm-cache/
 artifacts/
 coverage/
+test-results/
 .generated/

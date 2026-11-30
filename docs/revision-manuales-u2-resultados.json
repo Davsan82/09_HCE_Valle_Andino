@@ -1,0 +1,691 @@
+{
+  "fecha": "2026-11-30T21:16:51.557Z",
+  "identity": {
+    "usuario": "auditor_lectura",
+    "base": "neondb",
+    "version": "18.7 (3190d2f)",
+    "solo_lectura": "on",
+    "zona": "America/Lima"
+  },
+  "results": [
+    {
+      "consulta": 1,
+      "sql": "SELECT table_name\nFROM information_schema.tables\nWHERE table_schema = 'ipress_sim'\n  AND table_type = 'BASE TABLE'\nORDER BY table_name;",
+      "filas": [
+        {
+          "table_name": "accesos"
+        },
+        {
+          "table_name": "atenciones"
+        },
+        {
+          "table_name": "autorizaciones"
+        },
+        {
+          "table_name": "pacientes"
+        },
+        {
+          "table_name": "resultados"
+        },
+        {
+          "table_name": "servicios"
+        },
+        {
+          "table_name": "usuarios"
+        }
+      ]
+    },
+    {
+      "consulta": 2,
+      "sql": "SELECT 'atenciones' AS tabla, COUNT(*) AS filas FROM ipress_sim.atenciones\nUNION ALL SELECT 'accesos', COUNT(*) FROM ipress_sim.accesos\nUNION ALL SELECT 'resultados', COUNT(*) FROM ipress_sim.resultados\nUNION ALL SELECT 'pacientes', COUNT(*) FROM ipress_sim.pacientes\nUNION ALL SELECT 'usuarios', COUNT(*) FROM ipress_sim.usuarios;",
+      "filas": [
+        {
+          "tabla": "usuarios",
+          "filas": "60"
+        },
+        {
+          "tabla": "pacientes",
+          "filas": "8500"
+        },
+        {
+          "tabla": "accesos",
+          "filas": "78000"
+        },
+        {
+          "tabla": "atenciones",
+          "filas": "26000"
+        },
+        {
+          "tabla": "resultados",
+          "filas": "11770"
+        }
+      ]
+    },
+    {
+      "consulta": 3,
+      "sql": "SELECT atencion_id, paciente_id, servicio_id, inicio, cierre\nFROM ipress_sim.atenciones\nORDER BY inicio, atencion_id\nLIMIT 5;",
+      "filas": [
+        {
+          "atencion_id": "A0001786",
+          "paciente_id": "P005319",
+          "servicio_id": "S02",
+          "inicio": "2022-01-01T14:57:00.000Z",
+          "cierre": "2022-01-02T05:57:00.000Z"
+        },
+        {
+          "atencion_id": "A0004861",
+          "paciente_id": "P003859",
+          "servicio_id": "S02",
+          "inicio": "2022-01-01T14:59:00.000Z",
+          "cierre": "2022-01-02T08:59:00.000Z"
+        },
+        {
+          "atencion_id": "A0004480",
+          "paciente_id": "P002575",
+          "servicio_id": "S02",
+          "inicio": "2022-01-01T15:04:00.000Z",
+          "cierre": "2022-01-02T11:04:00.000Z"
+        },
+        {
+          "atencion_id": "A0000859",
+          "paciente_id": "P002231",
+          "servicio_id": "S02",
+          "inicio": "2022-01-01T15:42:00.000Z",
+          "cierre": "2022-01-02T08:42:00.000Z"
+        },
+        {
+          "atencion_id": "A0004864",
+          "paciente_id": "P005904",
+          "servicio_id": "S02",
+          "inicio": "2022-01-01T18:09:00.000Z",
+          "cierre": "2022-01-02T09:09:00.000Z"
+        }
+      ]
+    },
+    {
+      "consulta": 4,
+      "sql": "SELECT COUNT(*) AS atenciones_2024\nFROM ipress_sim.atenciones\nWHERE inicio >= TIMESTAMP '2024-01-01 00:00:00'\n  AND inicio <  TIMESTAMP '2025-01-01 00:00:00';",
+      "filas": [
+        {
+          "atenciones_2024": "7000"
+        }
+      ]
+    },
+    {
+      "consulta": 5,
+      "sql": "SELECT atencion_id, inicio, cierre\nFROM ipress_sim.atenciones\nWHERE cierre IS NULL\nORDER BY inicio, atencion_id\nLIMIT 5;",
+      "filas": [
+        {
+          "atencion_id": "A0001008",
+          "inicio": "2022-01-03T21:46:00.000Z",
+          "cierre": null
+        },
+        {
+          "atencion_id": "A0004738",
+          "inicio": "2022-01-06T13:05:00.000Z",
+          "cierre": null
+        },
+        {
+          "atencion_id": "A0002871",
+          "inicio": "2022-01-11T18:42:00.000Z",
+          "cierre": null
+        },
+        {
+          "atencion_id": "A0004755",
+          "inicio": "2022-01-14T17:22:00.000Z",
+          "cierre": null
+        },
+        {
+          "atencion_id": "A0004289",
+          "inicio": "2022-01-17T15:24:00.000Z",
+          "cierre": null
+        }
+      ]
+    },
+    {
+      "consulta": 6,
+      "sql": "SELECT COUNT(*)                    AS filas,\n       COUNT(cierre)               AS con_cierre,\n       COUNT(diagnostico_codigo)   AS con_diagnostico,\n       COUNT(DISTINCT paciente_id) AS pacientes_distintos\nFROM ipress_sim.atenciones;",
+      "filas": [
+        {
+          "filas": "26000",
+          "con_cierre": "25330",
+          "con_diagnostico": "25410",
+          "pacientes_distintos": "7559"
+        }
+      ]
+    },
+    {
+      "consulta": 7,
+      "sql": "SELECT EXTRACT(YEAR FROM inicio)::int AS anio,\n       COUNT(*) AS atenciones\nFROM ipress_sim.atenciones\nGROUP BY anio\nORDER BY anio;",
+      "filas": [
+        {
+          "anio": 2022,
+          "atenciones": "5000"
+        },
+        {
+          "anio": 2023,
+          "atenciones": "6000"
+        },
+        {
+          "anio": 2024,
+          "atenciones": "7000"
+        },
+        {
+          "anio": 2025,
+          "atenciones": "8000"
+        }
+      ]
+    },
+    {
+      "consulta": 8,
+      "sql": "SELECT s.nombre AS servicio,\n       COUNT(*) AS atenciones\nFROM ipress_sim.atenciones AS a\nJOIN ipress_sim.servicios  AS s ON s.servicio_id = a.servicio_id\nGROUP BY s.nombre\nORDER BY atenciones DESC;",
+      "filas": [
+        {
+          "servicio": "Ginecologia",
+          "atenciones": "5322"
+        },
+        {
+          "servicio": "Odontologia",
+          "atenciones": "5207"
+        },
+        {
+          "servicio": "Pediatria",
+          "atenciones": "5183"
+        },
+        {
+          "servicio": "Medicina interna",
+          "atenciones": "5168"
+        },
+        {
+          "servicio": "Medicina general",
+          "atenciones": "5120"
+        }
+      ]
+    },
+    {
+      "consulta": 9,
+      "sql": "SELECT COUNT(*)                     AS filas_combinadas,\n       COUNT(DISTINCT a.atencion_id) AS atenciones_unicas\nFROM ipress_sim.atenciones AS a\nJOIN ipress_sim.accesos    AS e ON e.atencion_id = a.atencion_id;",
+      "filas": [
+        {
+          "filas_combinadas": "78000",
+          "atenciones_unicas": "26000"
+        }
+      ]
+    },
+    {
+      "consulta": 10,
+      "sql": "SELECT COUNT(*) AS atenciones_sin_resultado\nFROM ipress_sim.atenciones AS a\nLEFT JOIN ipress_sim.resultados AS r ON r.atencion_id = a.atencion_id\nWHERE r.resultado_id IS NULL;",
+      "filas": [
+        {
+          "atenciones_sin_resultado": "14230"
+        }
+      ]
+    },
+    {
+      "consulta": 11,
+      "sql": "SELECT EXTRACT(YEAR FROM inicio)::int AS anio,\n       COUNT(*) AS denominador,\n       COUNT(*) FILTER (WHERE diagnostico_codigo IS NOT NULL\n                          AND plan_registrado\n                          AND firma_usuario_id IS NOT NULL) AS completas,\n       ROUND(100.0 * COUNT(*) FILTER (WHERE diagnostico_codigo IS NOT NULL\n                          AND plan_registrado\n                          AND firma_usuario_id IS NOT NULL)\n             / NULLIF(COUNT(*), 0), 2) AS completitud_pct\nFROM ipress_sim.atenciones\nGROUP BY anio\nORDER BY anio;",
+      "filas": [
+        {
+          "anio": 2022,
+          "denominador": "5000",
+          "completas": "4692",
+          "completitud_pct": "93.84"
+        },
+        {
+          "anio": 2023,
+          "denominador": "6000",
+          "completas": "5680",
+          "completitud_pct": "94.67"
+        },
+        {
+          "anio": 2024,
+          "denominador": "7000",
+          "completas": "6225",
+          "completitud_pct": "88.93"
+        },
+        {
+          "anio": 2025,
+          "denominador": "8000",
+          "completas": "7652",
+          "completitud_pct": "95.65"
+        }
+      ]
+    },
+    {
+      "consulta": 12,
+      "sql": "SELECT EXTRACT(YEAR FROM a.inicio)::int AS anio,\n       COUNT(*) AS accesos,\n       COUNT(*) FILTER (WHERE e.origen_ip IS NOT NULL\n                          AND e.sesion_id IS NOT NULL) AS trazables,\n       ROUND(100.0 * COUNT(*) FILTER (WHERE e.origen_ip IS NOT NULL\n                          AND e.sesion_id IS NOT NULL)\n             / NULLIF(COUNT(*), 0), 2) AS trazabilidad_pct\nFROM ipress_sim.accesos AS e\nJOIN ipress_sim.atenciones AS a ON a.atencion_id = e.atencion_id\nGROUP BY anio\nORDER BY anio;",
+      "filas": [
+        {
+          "anio": 2022,
+          "accesos": "15000",
+          "trazables": "14379",
+          "trazabilidad_pct": "95.86"
+        },
+        {
+          "anio": 2023,
+          "accesos": "18000",
+          "trazables": "17189",
+          "trazabilidad_pct": "95.49"
+        },
+        {
+          "anio": 2024,
+          "accesos": "21000",
+          "trazables": "20121",
+          "trazabilidad_pct": "95.81"
+        },
+        {
+          "anio": 2025,
+          "accesos": "24000",
+          "trazables": "22933",
+          "trazabilidad_pct": "95.55"
+        }
+      ]
+    },
+    {
+      "consulta": 13,
+      "sql": "SELECT e.acceso_id, e.usuario_id, u.rol, u.fecha_baja, e.momento, e.accion\nFROM ipress_sim.accesos  AS e\nJOIN ipress_sim.usuarios AS u ON u.usuario_id = e.usuario_id\nWHERE e.resultado = 'EXITO'\n  AND u.fecha_baja IS NOT NULL\n  AND e.momento::date > u.fecha_baja\nORDER BY e.momento, e.acceso_id\nLIMIT 5;",
+      "filas": [
+        {
+          "acceso_id": "E00034021",
+          "usuario_id": "U060",
+          "rol": "SOPORTE",
+          "fecha_baja": "2024-06-30T05:00:00.000Z",
+          "momento": "2024-07-01T15:00:00.000Z",
+          "accion": "LECTURA"
+        },
+        {
+          "acceso_id": "E00035746",
+          "usuario_id": "U060",
+          "rol": "SOPORTE",
+          "fecha_baja": "2024-06-30T05:00:00.000Z",
+          "momento": "2024-07-01T15:00:00.000Z",
+          "accion": "LECTURA"
+        },
+        {
+          "acceso_id": "E00035785",
+          "usuario_id": "U060",
+          "rol": "SOPORTE",
+          "fecha_baja": "2024-06-30T05:00:00.000Z",
+          "momento": "2024-07-01T15:00:00.000Z",
+          "accion": "LECTURA"
+        },
+        {
+          "acceso_id": "E00035881",
+          "usuario_id": "U060",
+          "rol": "SOPORTE",
+          "fecha_baja": "2024-06-30T05:00:00.000Z",
+          "momento": "2024-07-01T15:00:00.000Z",
+          "accion": "LECTURA"
+        },
+        {
+          "acceso_id": "E00036688",
+          "usuario_id": "U060",
+          "rol": "SOPORTE",
+          "fecha_baja": "2024-06-30T05:00:00.000Z",
+          "momento": "2024-07-01T15:00:00.000Z",
+          "accion": "LECTURA"
+        }
+      ]
+    },
+    {
+      "consulta": 14,
+      "sql": "SELECT COUNT(*) AS accesos_exitosos_post_baja,\n       COUNT(DISTINCT e.usuario_id) AS cuentas\nFROM ipress_sim.accesos  AS e\nJOIN ipress_sim.usuarios AS u ON u.usuario_id = e.usuario_id\nWHERE e.resultado = 'EXITO'\n  AND u.fecha_baja IS NOT NULL\n  AND e.momento::date > u.fecha_baja;",
+      "filas": [
+        {
+          "accesos_exitosos_post_baja": "176",
+          "cuentas": "1"
+        }
+      ]
+    },
+    {
+      "consulta": 15,
+      "sql": "SELECT autorizado, resultado, COUNT(*) AS eventos\nFROM ipress_sim.v_accesos\nWHERE fuera_horario\nGROUP BY autorizado, resultado\nORDER BY autorizado, resultado;",
+      "filas": [
+        {
+          "autorizado": false,
+          "resultado": "EXITO",
+          "eventos": "376"
+        },
+        {
+          "autorizado": true,
+          "resultado": "EXITO",
+          "eventos": "567"
+        }
+      ]
+    },
+    {
+      "consulta": 16,
+      "sql": "SELECT resultado_id, atencion_id, validado, notificado, receptor_id\nFROM ipress_sim.v_resultados\nWHERE es_critico AND NOT oportuno\nORDER BY validado, resultado_id\nLIMIT 5;",
+      "filas": [
+        {
+          "resultado_id": "R0001203",
+          "atencion_id": "A0002677",
+          "validado": "2022-01-02T03:59:00.000Z",
+          "notificado": "2022-01-02T06:35:00.000Z",
+          "receptor_id": "U004"
+        },
+        {
+          "resultado_id": "R0000425",
+          "atencion_id": "A0000966",
+          "validado": "2022-01-04T20:00:00.000Z",
+          "notificado": "2022-01-04T23:01:00.000Z",
+          "receptor_id": "U024"
+        },
+        {
+          "resultado_id": "R0001644",
+          "atencion_id": "A0003664",
+          "validado": "2022-01-11T13:24:00.000Z",
+          "notificado": null,
+          "receptor_id": null
+        },
+        {
+          "resultado_id": "R0000588",
+          "atencion_id": "A0001317",
+          "validado": "2022-01-14T07:42:00.000Z",
+          "notificado": "2022-01-14T11:45:00.000Z",
+          "receptor_id": "U024"
+        },
+        {
+          "resultado_id": "R0000137",
+          "atencion_id": "A0000345",
+          "validado": "2022-01-18T04:35:00.000Z",
+          "notificado": "2022-01-18T08:20:00.000Z",
+          "receptor_id": "U011"
+        }
+      ]
+    },
+    {
+      "consulta": 17,
+      "sql": "SELECT 'atenciones' AS tabla, COUNT(*) AS filas, COUNT(DISTINCT atencion_id) AS claves\nFROM ipress_sim.atenciones\nUNION ALL SELECT 'accesos', COUNT(*), COUNT(DISTINCT acceso_id) FROM ipress_sim.accesos\nUNION ALL SELECT 'resultados', COUNT(*), COUNT(DISTINCT resultado_id) FROM ipress_sim.resultados\nUNION ALL SELECT 'pacientes', COUNT(*), COUNT(DISTINCT paciente_id) FROM ipress_sim.pacientes;",
+      "filas": [
+        {
+          "tabla": "pacientes",
+          "filas": "8500",
+          "claves": "8500"
+        },
+        {
+          "tabla": "resultados",
+          "filas": "11770",
+          "claves": "11770"
+        },
+        {
+          "tabla": "atenciones",
+          "filas": "26000",
+          "claves": "26000"
+        },
+        {
+          "tabla": "accesos",
+          "filas": "78000",
+          "claves": "78000"
+        }
+      ]
+    },
+    {
+      "consulta": 18,
+      "sql": "SELECT COUNT(*) AS accesos_huerfanos\nFROM ipress_sim.accesos e\nLEFT JOIN ipress_sim.atenciones a USING (atencion_id)\nWHERE a.atencion_id IS NULL;",
+      "filas": [
+        {
+          "accesos_huerfanos": "0"
+        }
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "anio": 2022,
+      "atenciones": "5000",
+      "completas": "4692",
+      "cierre_24h": "4352",
+      "accesos": "15000",
+      "trazables": "14379",
+      "criticos": "291",
+      "criticos_60min": "219",
+      "completitud_pct": "93.84",
+      "cierre_pct": "87.04",
+      "trazabilidad_pct": "95.86",
+      "notificacion_pct": "75.26"
+    },
+    {
+      "anio": 2023,
+      "atenciones": "6000",
+      "completas": "5680",
+      "cierre_24h": "5356",
+      "accesos": "18000",
+      "trazables": "17189",
+      "criticos": "376",
+      "criticos_60min": "295",
+      "completitud_pct": "94.67",
+      "cierre_pct": "89.27",
+      "trazabilidad_pct": "95.49",
+      "notificacion_pct": "78.46"
+    },
+    {
+      "anio": 2024,
+      "atenciones": "7000",
+      "completas": "6225",
+      "cierre_24h": "5569",
+      "accesos": "21000",
+      "trazables": "20121",
+      "criticos": "365",
+      "criticos_60min": "258",
+      "completitud_pct": "88.93",
+      "cierre_pct": "79.56",
+      "trazabilidad_pct": "95.81",
+      "notificacion_pct": "70.68"
+    },
+    {
+      "anio": 2025,
+      "atenciones": "8000",
+      "completas": "7652",
+      "cierre_24h": "7224",
+      "accesos": "24000",
+      "trazables": "22933",
+      "criticos": "392",
+      "criticos_60min": "340",
+      "completitud_pct": "95.65",
+      "cierre_pct": "90.30",
+      "trazabilidad_pct": "95.55",
+      "notificacion_pct": "86.73"
+    }
+  ],
+  "alerts": [
+    {
+      "periodo": "2022–2024",
+      "post_baja": "78",
+      "sin_autorizacion": "266",
+      "autorizados": "389"
+    },
+    {
+      "periodo": "2025",
+      "post_baja": "98",
+      "sin_autorizacion": "110",
+      "autorizados": "178"
+    }
+  ],
+  "critical": [
+    {
+      "periodo": "2022–2024",
+      "criticos": "1032",
+      "oportunos": "772",
+      "no_oportunos": "260",
+      "sin_notificacion": "42"
+    },
+    {
+      "periodo": "2025",
+      "criticos": "392",
+      "oportunos": "340",
+      "no_oportunos": "52",
+      "sin_notificacion": "15"
+    }
+  ],
+  "permissions": [
+    {
+      "esquema": "hce_app",
+      "objeto": "catalogo_diagnostico",
+      "lectura": false,
+      "escritura": false
+    },
+    {
+      "esquema": "hce_app",
+      "objeto": "catalogo_prueba",
+      "lectura": false,
+      "escritura": false
+    },
+    {
+      "esquema": "hce_app",
+      "objeto": "cuenta",
+      "lectura": false,
+      "escritura": false
+    },
+    {
+      "esquema": "hce_app",
+      "objeto": "dispensacion",
+      "lectura": false,
+      "escritura": false
+    },
+    {
+      "esquema": "hce_app",
+      "objeto": "documento",
+      "lectura": false,
+      "escritura": false
+    },
+    {
+      "esquema": "hce_app",
+      "objeto": "hospitalizacion",
+      "lectura": false,
+      "escritura": false
+    },
+    {
+      "esquema": "hce_app",
+      "objeto": "medicamento",
+      "lectura": false,
+      "escritura": false
+    },
+    {
+      "esquema": "hce_app",
+      "objeto": "nota",
+      "lectura": false,
+      "escritura": false
+    },
+    {
+      "esquema": "hce_app",
+      "objeto": "notificacion",
+      "lectura": false,
+      "escritura": false
+    },
+    {
+      "esquema": "hce_app",
+      "objeto": "paciente_perfil",
+      "lectura": false,
+      "escritura": false
+    },
+    {
+      "esquema": "hce_app",
+      "objeto": "prescripcion",
+      "lectura": false,
+      "escritura": false
+    },
+    {
+      "esquema": "hce_app",
+      "objeto": "sesion",
+      "lectura": false,
+      "escritura": false
+    },
+    {
+      "esquema": "hce_audit",
+      "objeto": "evento",
+      "lectura": false,
+      "escritura": false
+    },
+    {
+      "esquema": "hce_audit",
+      "objeto": "v_bitacora_unificada",
+      "lectura": true,
+      "escritura": false
+    },
+    {
+      "esquema": "hce_audit",
+      "objeto": "v_contexto_docente",
+      "lectura": true,
+      "escritura": false
+    },
+    {
+      "esquema": "hce_audit",
+      "objeto": "v_cuentas_cesadas_con_actividad",
+      "lectura": true,
+      "escritura": false
+    },
+    {
+      "esquema": "hce_audit",
+      "objeto": "v_eventos",
+      "lectura": true,
+      "escritura": false
+    },
+    {
+      "esquema": "ipress_sim",
+      "objeto": "accesos",
+      "lectura": true,
+      "escritura": false
+    },
+    {
+      "esquema": "ipress_sim",
+      "objeto": "atenciones",
+      "lectura": true,
+      "escritura": false
+    },
+    {
+      "esquema": "ipress_sim",
+      "objeto": "autorizaciones",
+      "lectura": true,
+      "escritura": false
+    },
+    {
+      "esquema": "ipress_sim",
+      "objeto": "pacientes",
+      "lectura": true,
+      "escritura": false
+    },
+    {
+      "esquema": "ipress_sim",
+      "objeto": "resultados",
+      "lectura": true,
+      "escritura": false
+    },
+    {
+      "esquema": "ipress_sim",
+      "objeto": "servicios",
+      "lectura": true,
+      "escritura": false
+    },
+    {
+      "esquema": "ipress_sim",
+      "objeto": "usuarios",
+      "lectura": true,
+      "escritura": false
+    },
+    {
+      "esquema": "ipress_sim",
+      "objeto": "v_accesos",
+      "lectura": true,
+      "escritura": false
+    },
+    {
+      "esquema": "ipress_sim",
+      "objeto": "v_atenciones",
+      "lectura": true,
+      "escritura": false
+    },
+    {
+      "esquema": "ipress_sim",
+      "objeto": "v_indicadores_anuales",
+      "lectura": true,
+      "escritura": false
+    },
+    {
+      "esquema": "ipress_sim",
+      "objeto": "v_resultados",
+      "lectura": true,
+      "escritura": false
+    }
+  ]
+}

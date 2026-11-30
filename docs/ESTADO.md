@@ -4,7 +4,7 @@
 |---|---|---|---|
 | 0 | Completada | 29/11/2026 | Especificación y pedidos C01–C06 disponibles. |
 | 1 | Completada y verificada en Neon | 29/11/2026 | Cinco migraciones, histórico, roles, semilla y 14 pruebas de aceptación aprobadas en validación y destino. |
-| 2 | Implementada y validada; publicación en verificación | 29/11/2026 | HCE segura mínima, 17 pruebas Vitest y 12 Playwright aprobadas; C04 espera únicamente la guía G1 de Claude. |
+| 2 | Implementada, desplegada y verificada | 29/11/2026 | HCE segura mínima, 17 pruebas Vitest y 12 Playwright aprobadas; C04 espera únicamente la guía G1 de Claude. |
 | 3 | Pendiente | | |
 | 4 | Pendiente | | |
 | 5 | Pendiente | | |
@@ -89,3 +89,12 @@ Reportes locales excluidos de Git: `artifacts/aceptacion-fase2-vitest.json`, `ar
 - C04: EST01 y `/ayuda` operativos; G2 y G3 publicados sin cambios. G1 no se encontró; el docente indicó que las guías las elabora Claude. Se deja el material pendiente, sin redactar otra guía ni crear un enlace roto.
 - C03 (modo presentación) y los módulos de fase 3 siguen pendientes. No hay escenarios de laboratorio en el código seguro.
 - El plan actual de Netlify no permite limitar variables al ámbito Functions: se usaron todos los ámbitos compatibles. Las variables no tienen prefijo VITE_ y nunca se importan en el cliente.
+
+## Fase 2 · Publicación verificada
+
+- Implementación subida a GitHub: commit `3695dba537f21f34a57366dc0d67ac7796bcf0e8`.
+- Despliegue Netlify `6b0d023477c53a0c79c88747`, estado `ready`, sitio https://hce-valle-andino.netlify.app.
+- 18 comprobaciones de publicación aprobadas: página y bundle, API sin sesión denegada, ingreso HTTPS, atributos y opacidad de cookie, atención del caso, cuatro recursos FHIR, tres eventos históricos trazables, PDF G2/G3, auditoría con IP y sesión, cierre y revocación.
+- Se usó una cuenta temporal de verificación, eliminada junto con sus sesiones al terminar; se conserva su evidencia en la bitácora. No se cambiaron las contraseñas de las cuentas del curso.
+- Reporte local: `artifacts/verificacion-netlify.json`. Las 17 pruebas Vitest y 12 Playwright quedaron aprobadas, sin omisiones ni fallos; nueve capturas confirmadas de 3200×1800 píxeles.
+- Única dependencia externa de C04: entregar G1 elaborada por Claude para habilitar su enlace. La aplicación no redacta ni sustituye las guías del docente.

@@ -6,7 +6,7 @@
 | 1 | Completada y verificada en Neon | 29/11/2026 | Cinco migraciones, histórico, roles, semilla y 14 pruebas de aceptación aprobadas en validación y destino. |
 | 2 | Implementada, desplegada y verificada | 30/11/2026 | HCE segura mínima, 17 pruebas Vitest y 12 Playwright aprobadas; C04 espera únicamente la guía G1 de Claude. |
 | 3 | Implementada, desplegada y verificada | 30/11/2026 | Farmacia, hospitalización, documentos privados, panel docente, exportación, presentación y cuentas del curso. |
-| 4 | Implementada; validación y publicación en curso | 30/11/2026 | Laboratorio aislado L01–L07, build independiente, puerta docente y rama lab. |
+| 4 | Implementada, desplegada y verificada | 30/11/2026 | Laboratorio aislado L01–L07; 67 pruebas aprobadas. Sitio docente pausado fuera de clase. |
 | 5 | Pendiente | | |
 
 ## Fase 1 · Qué quedó hecho
@@ -148,3 +148,31 @@ Reportes locales: `artifacts/aceptacion-fase3-vitest.json` y `artifacts/aceptaci
 - Las nueve cuentas de alumnos y la de superadministrador están activas. Ocho correos proceden de CORREO 2; la excepción de CORREO 1 está autorizada en el chat y documentada en el padrón privado. No se modificó el Excel fuente.
 - El archivo privado de entrega contiene diez filas de usuarios y claves iniciales. Las pruebas solo cambiaron claves de la rama de validación; las del sitio publicado siguen correspondiendo al archivo de entrega.
 - Informe local de publicación: `artifacts/verificacion-netlify.json`. El repositorio contiene herramientas de importación y pruebas, pero no el padrón, las claves ni los datos personales del Excel.
+
+## Fase 4 · Laboratorio de seguridad aislado
+
+Implementación en los commits `7bb8bfc`, `9bb6e1b` y `24a55d3`, publicada en GitHub y Netlify. El sitio seguro continúa en `hce-valle-andino`; el sitio docente independiente es `hce-valleandino-lab`, con su propio `lab/netlify.toml` y rama Neon `lab` (`br-aged-tree-bevoxryo`). La fase 5 continúa pendiente.
+
+- L01–L07 se incluyen únicamente al compilar `APP_BUILD=laboratorio`, cada uno según `LAB_ESCENARIOS`. El build normal copia solo el servidor seguro y revisa cliente y Functions para impedir marcadores o código de laboratorio.
+- La puerta docente exige autenticación básica en Edge y nuevamente en Functions; todas las respuestas llevan `noindex` y no se cachean. Hay banda roja visible, sin etiquetas contradictorias de entorno seguro ni enlaces desde la aplicación segura.
+- La API del laboratorio rechaza hosts y sitios distintos de los fijados en compilación. No accede a documentos privados ni a Blobs. El buscador L02 funciona dentro de una transacción de solo lectura, una sentencia, límite de resultados y tiempo acotado; el rol no escribe en sus tablas ni tiene DDL sobre los esquemas de aplicación.
+- Se ejecutó el reinicio real de `lab` desde `main` con autorización expresa del docente el 30/11/2026. La puerta se cerró y verificó antes de restaurar. Coincidieron los hashes completos de las cinco tablas históricas (8.500 / 26.000 / 78.000 / 567 / 11.770) y la estructura de columnas. Evidencia local en `artifacts/reinicio-lab.json`.
+- Después de comparar la copia, se vaciaron sesiones, eventos operativos, notas, notificaciones y dispensaciones; las identidades del curso quedaron anonimizadas e inactivas, sin correos ni códigos. Todas las claves se reemplazaron por claves exclusivas. Main y las claves reales del curso se conservaron.
+- Las credenciales de acceso docente y siete cuentas de prueba se entregan fuera de Git en `../.hce-private/Laboratorio_acceso_docente.md`. No se copiaron al directorio publicado ni al repositorio. La muestra de L05 no corresponde a ninguna cuenta existente.
+
+### Aceptación y evidencia
+
+| Comprobación | Resultado |
+|---|---|
+| Regresión Vitest en rama de validación | 20/20; `artifacts/regresion-fase4-vitest-validacion.json` |
+| Escenarios L01–L07, siete pares seguro/laboratorio y aislamiento | 22/22; `artifacts/aceptacion-fase4.json` |
+| Flujos Playwright del entorno seguro | 23/23; `artifacts/aceptacion-fase3-playwright.json` |
+| Interfaz de laboratorio en Netlify: banda roja y contraste de Admisión | 2/2; `artifacts/aceptacion-lab-playwright.json` |
+| Verificación HTTP del sitio seguro | 36 comprobaciones; `artifacts/verificacion-netlify.json` |
+| Verificación HTTP del laboratorio | 26 comprobaciones; `artifacts/verificacion-netlify-lab.json` |
+| Build seguro, búsqueda de secretos/marcadores y TypeScript | Aprobados; Functions seguras sin código de laboratorio |
+| Reinicio real de Neon y reaplicación de privacidad | Aprobado; mismo endpoint, histórico y estructura verificados |
+
+Total: 67 pruebas automatizadas y 62 comprobaciones de publicación. La primera regresión se ejecutó con el destino predeterminado anterior; las pruebas transaccionales y de repetibilidad confirmaron conservación de datos. Se fijó `tests/setup.ts` para seleccionar siempre validación y se repitieron las 20 pruebas allí con resultado aprobado.
+
+Operación, activación de escenarios, reinicio y pausa en `docs/LAB_operacion.md`. El laboratorio queda pausado al cierre con `LAB_ENABLED=false`, desplegado y verificado; el sitio seguro permanece disponible. C01–C08 revisados sin nuevos pedidos para fase 4; C04 continúa esperando exclusivamente G1 de Claude. No se redactaron guías de estudiantes.

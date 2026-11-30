@@ -6,7 +6,7 @@ Propósito: que el docente muestre, en un entorno aislado y con datos de prueba,
 
 1. **Build separado.** Las debilidades existen solo si `APP_BUILD=laboratorio` en tiempo de compilación. El build seguro no contiene ese código: una prueba automática busca los marcadores `// LAB:` en el bundle y en las funciones del build seguro y falla si los encuentra.
 2. **Sitio separado.** `hce-valleandino-lab` en Netlify, con autenticación básica en una Edge Function (credenciales por variable de entorno), `noindex`, sin enlaces públicos.
-3. **Base separada.** Rama `lab` de Neon creada desde `main`. El rol de la aplicación en `lab` no tiene permisos DDL. `scripts/reiniciar-lab.ts` recrea la rama desde `main` antes de cada sesión.
+3. **Base separada.** Rama `lab` de Neon creada desde `main`. El rol de la aplicación en `lab` no tiene permisos DDL. `scripts/reiniciar-lab.ts` restaura la rama desde `main` antes de cada sesión, conservando el endpoint. Verifica la copia y después anonimiza las identidades personales y reemplaza las claves por otras exclusivas del laboratorio.
 4. **Indicador visible.** Banda superior roja: «Entorno de laboratorio · controles desactivados para enseñanza».
 5. **Sin terceros.** Nada en el laboratorio se conecta a servicios externos ni envía correos.
 

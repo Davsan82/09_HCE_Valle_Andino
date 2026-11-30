@@ -36,4 +36,4 @@ Preparar únicamente la rama de validación con `npx tsx scripts/validacion-fase
 
 `npm run build` ejecuta automáticamente `scripts/comprobar-bundle.ts`: no permite marcadores ni código de laboratorio en cliente o funciones seguros. Las pruebas de regresión de fases anteriores se ejecutan contra la rama de validación, nunca restablecen las claves de alumnos en main.
 
-Al terminar la sesión, poner `LAB_ENABLED=false`, desplegar y comprobar HTTP 401 con y sin autenticación. Antes de la próxima sesión, repetir el reinicio. No existen correos, integraciones clínicas, escaneos ni llamadas a sistemas de terceros desde el laboratorio.
+Al terminar la sesión, ejecutar `npx tsx scripts/reiniciar-lab.ts --confirmar-lab --pausar`: pone `LAB_ENABLED=false`, despliega y confirma HTTP 401 aun con credenciales correctas, sin restaurar la rama. Antes de la próxima sesión, repetir el reinicio completo; este reabre el acceso únicamente después de verificar y anonimizar la copia. No existen correos, integraciones clínicas, escaneos ni llamadas a sistemas de terceros desde el laboratorio.

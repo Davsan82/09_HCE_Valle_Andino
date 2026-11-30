@@ -1,5 +1,7 @@
 # Estado del proyecto
 
+**Estado vigente · revisión integral del 30/11/2026:** cinco fases revisadas; correcciones del aplicativo en `e9af409`. 88 pruebas automatizadas aprobadas, 123 comprobaciones de integración/publicación y 14 capturas regeneradas. Sin pendientes funcionales detectados dentro del alcance probado. G1 continúa como material externo a cargo de Claude. Los apartados por fase que siguen conservan el historial de implementación.
+
 | Fase | Estado | Fecha | Notas |
 |---|---|---|---|
 | 0 | Completada | 29/11/2026 | Especificación y pedidos C01–C06 disponibles. |
@@ -51,10 +53,10 @@ Ver `FASE1_operacion.md`. Con `.env` configurado: `npm ci`, `npm run db:setup`, 
 - Se conserva el destino proporcionado: `neondb`, AWS us-east-2, PostgreSQL 18.7. Herramientas ejecutadas con Node.js 24.22.1; requieren Node.js 22 o superior.
 - La rama `fase-1-validacion` se conserva para reproducir pruebas; no es el entorno de laboratorio de fase 4.
 - El corte de los datos de demostración es 31/01/2026 y la semilla es determinista (1469), salvo las contraseñas de cuenta, que son aleatorias.
-- Las vistas y el rol lector son infraestructura inicial; la fase 5 no se da por terminada.
+- Las vistas y el rol lector se crearon como infraestructura inicial; su acceso quedó completado y verificado en fase 5.
 - La implementación de fase 2 se detalla a continuación.
 - Los PDF se generan localmente; su subida a Netlify Blobs, farmacia y hospitalización en pantalla, panel docente y C03 corresponden a fase 3.
-- La fase 1 no desplegó sitios Netlify ni escenarios de seguridad. Las fases 4–5 siguen pendientes.
+- La fase 1 no desplegó sitios Netlify ni escenarios de seguridad. Ambas capacidades se completaron posteriormente en las fases 4–5.
 
 ## Fase 2 · Aplicativo y seguridad
 
@@ -87,7 +89,7 @@ Reportes locales excluidos de Git: `artifacts/aceptacion-fase2-vitest.json`, `ar
 
 - C01, C02 (nueve pantallas de fase 2), C05, C06 y C07 implementados.
 - C04: EST01 y `/ayuda` operativos; G2 y G3 publicados sin cambios. G1 no se encontró; el docente indicó que las guías las elabora Claude. Se deja el material pendiente, sin redactar otra guía ni crear un enlace roto.
-- C03 (modo presentación) y los módulos de fase 3 siguen pendientes. No hay escenarios de laboratorio en el código seguro.
+- C03 (modo presentación) y los módulos correspondientes se completaron en fase 3. No hay escenarios de laboratorio en el código seguro.
 - El plan actual de Netlify no permite limitar variables al ámbito Functions: se usaron todos los ámbitos compatibles. Las variables no tienen prefijo VITE_ y nunca se importan en el cliente.
 
 ## Fase 2 · Publicación verificada
@@ -137,7 +139,7 @@ Cierre 30/11/2026: la consulta del panel utiliza `hce_audit.v_eventos`, conserva
 | Reinicio | Solo retira acciones de cohorte; conserva semillas, histórico y evidencia |
 | TypeScript y build | Aprobados; bundle sin secretos ni código de laboratorio |
 
-Reportes locales: `artifacts/aceptacion-fase3-vitest.json` y `artifacts/aceptacion-fase3-playwright.json`. Operación en `FASE3_operacion.md`. C04 sigue pendiente del archivo G1 de Claude; las fases 4 y 5 no se consideran terminadas.
+Reportes locales: `artifacts/aceptacion-fase3-vitest.json` y `artifacts/aceptacion-fase3-playwright.json`. Operación en `FASE3_operacion.md`. C04 sigue pendiente del archivo G1 de Claude; las fases 4 y 5 están documentadas en los apartados posteriores.
 
 ## Fase 3 · Publicación y entrega verificadas
 
@@ -151,7 +153,7 @@ Reportes locales: `artifacts/aceptacion-fase3-vitest.json` y `artifacts/aceptaci
 
 ## Fase 4 · Laboratorio de seguridad aislado
 
-Implementación en los commits `7bb8bfc`, `9bb6e1b` y `24a55d3`, publicada en GitHub y Netlify. El sitio seguro continúa en `hce-valle-andino`; el sitio docente independiente es `hce-valleandino-lab`, con su propio `lab/netlify.toml` y rama Neon `lab` (`br-aged-tree-bevoxryo`). La fase 5 continúa pendiente.
+Implementación en los commits `7bb8bfc`, `9bb6e1b` y `24a55d3`, publicada en GitHub y Netlify. El sitio seguro continúa en `hce-valle-andino`; el sitio docente independiente es `hce-valleandino-lab`, con su propio `lab/netlify.toml` y rama Neon `lab` (`br-aged-tree-bevoxryo`). El acceso de auditoría se completó en la fase 5.
 
 - L01–L07 se incluyen únicamente al compilar `APP_BUILD=laboratorio`, cada uno según `LAB_ESCENARIOS`. El build normal copia solo el servidor seguro y revisa cliente y Functions para impedir marcadores o código de laboratorio.
 - La puerta docente exige autenticación básica en Edge y nuevamente en Functions; todas las respuestas llevan `noindex` y no se cachean. Hay banda roja visible, sin etiquetas contradictorias de entorno seguro ni enlaces desde la aplicación segura.
@@ -198,3 +200,35 @@ Operación, activación de escenarios, reinicio y pausa en `docs/LAB_operacion.m
 | TypeScript y build seguro | Aprobados; cliente y Functions sin código del laboratorio | `npm run typecheck`, `npm run build` |
 
 Total sin duplicar la corrida específica: 30 pruebas automatizadas y 96 comprobaciones de integración/publicación. Operación y comandos reproducibles en `docs/FASE5_operacion.md`. El laboratorio permanece pausado y no se reinició durante esta fase. C01–C08 revisados; C04 sigue esperando únicamente G1 de Claude. Las cinco fases de aplicativo quedan implementadas; la guía externa pendiente no se considera desarrollo del aplicativo.
+
+## Revisión integral final · 30/11/2026
+
+Se revisaron AGENTS, la especificación de las cinco fases y C01–C09. Correcciones funcionales y de aislamiento en `e9af409`:
+
+- Las nuevas contraseñas procesan la frase completa, incluidos caracteres multibyte, antes de bcrypt; se elimina su truncamiento a 72 bytes. Las claves iniciales existentes siguen funcionando y no se cambiaron en destino. Se comprobó que ninguna cuenta real del curso había cambiado su clave en el formato heredado. Los cambios simultáneos verifican la clave actual bajo bloqueo de fila y no se sobrescriben.
+- Se habilitó el cambio voluntario de contraseña desde el encabezado y el cierre de sesión durante el primer cambio obligatorio. La interfaz vuelve a validar la sesión al recuperar foco, retira datos al recibir 401 y vuelve a cargar las pantallas si cambia la identidad o el rol en otra pestaña. No se mantiene la información del perfil anterior.
+- La demostración docente rechaza cuentas con bloqueo temporal además de las cesadas o desactivadas, dejando evidencia del rechazo.
+- Las fechas imposibles, los periodos invertidos y las páginas inválidas se rechazan con 400 antes de llegar a PostgreSQL. Consulta y exportación comparten la validación de fechas.
+- El usuario SQL `auditor_lectura` quedó sin LOGIN en la rama lab y se incorpora esta protección al procedimiento de anonimización. Se confirmó mediante un intento real de conexión rechazado con SQLSTATE 28000, mientras el acceso de auditoría a main sigue operativo.
+- El reinicio por API espera que Neon confirme `ready`, valida que el destino siga siendo lab y permanece cerrado ante error o vencimiento del plazo. Se probaron esas transiciones sin ejecutar un nuevo reinicio destructivo. El último reinicio real autorizado y su evidencia se conservan en el cierre de fase 4; la copia difiere de main intencionalmente por privacidad y permisos.
+- La verificación de producción conserva claves ya cambiadas y estados legítimos de cuentas. Ya no exige que todos los alumnos mantengan para siempre la clave inicial o estén activos después de una decisión del docente.
+
+### Resultado final
+
+| Área | Resultado | Evidencia local |
+|---|---|---|
+| Fases 1–3 y 5, más regresiones de revisión | 34/34 Vitest | `artifacts/revision-vitest.json` |
+| L01–L07 y aislamiento de lab | 23/23 Vitest, incluidos siete pares seguro/lab | `artifacts/revision-lab-vitest.json` |
+| Recorridos web completos y seis regresiones nuevas | 29/29 Playwright, sin omisiones ni reintentos | `artifacts/revision-playwright.json` |
+| Sitio de laboratorio publicado | 2/2 Playwright | `artifacts/revision-lab-playwright.json` |
+| Sitio seguro publicado | 36 comprobaciones | `artifacts/verificacion-netlify.json` |
+| Laboratorio publicado y protegido | 26 comprobaciones | `artifacts/verificacion-netlify-lab.json` |
+| Auditoría SQL en main | 60 comprobaciones; U060: 176 accesos posteriores a baja, 78 de atenciones de 2022–2024 | `artifacts/verificacion-auditoria-destino.json` |
+| Auditor SQL sin acceso a lab | Una conexión real denegada | `artifacts/revision-aislamiento-sql.json` |
+| Dependencias de producción | Cero vulnerabilidades reportadas | `artifacts/revision-dependencias.json` |
+| Compilación, secretos y separación de escenarios | TypeScript y builds seguro/lab aprobados; cliente y Functions seguros sin código LAB | `npm run typecheck`, `npm run build` |
+| Capturas | 14 regeneradas a 1600 × 900, escala 2; atención y presentación revisadas visualmente | `artifacts/capturas/20261130/` |
+
+Total: 88 pruebas y 123 comprobaciones de integración/publicación. La primera corrida web detectó que el caso previo de bloqueo conserva EST39 bloqueada; se corrigió la preparación de esa cuenta exclusivamente en validación y se repitieron los 29 casos completos con resultado aprobado. No se forzaron estados ni contraseñas del curso en main.
+
+La HCE segura queda disponible y el laboratorio vuelve a quedar pausado tras las pruebas, incluso con credenciales docentes correctas. La evidencia de ambos despliegues y del cierre queda en `artifacts/revision-despliegues.json`. No se alteraron los CSV históricos, el Excel, los PDF originales ni las credenciales privadas entregadas. G1 sigue pendiente de Claude; Power BI dispone de acceso PostgreSQL y plantilla M, con la limitación ya documentada de no haberse ejecutado Desktop. No se detectaron otros pendientes del aplicativo dentro del alcance revisado.

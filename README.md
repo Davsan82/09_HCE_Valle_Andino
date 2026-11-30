@@ -2,7 +2,7 @@
 
 Historia clínica electrónica de enseñanza para el curso PSMA01469 Auditoría en Salud y Auditoría Informática de la Salud I. Usa los datos de prueba del caso Centro Médico Valle Andino (2022–2025): no contiene personas ni historias clínicas reales.
 
-**Estado:** fases 1–5 implementadas: HCE segura, laboratorio aislado y auditoría SQL/Power BI. Estado y pruebas en `docs/ESTADO.md`; operación de auditoría en `docs/FASE5_operacion.md`. El laboratorio permanece pausado fuera de clase.
+**Estado:** fases 1–5 implementadas y revisadas integralmente: HCE segura, laboratorio aislado y auditoría SQL/Power BI. Revisión final y pruebas en `docs/ESTADO.md`; operación de auditoría en `docs/FASE5_operacion.md`. El laboratorio permanece pausado fuera de clase.
 
 Aplicación: https://hce-valle-andino.netlify.app
 

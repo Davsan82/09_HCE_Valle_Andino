@@ -14,6 +14,7 @@ Estados: PENDIENTE · EN CURSO · HECHO (fase y commit) · RECHAZADO (motivo en 
 | C06 | 29/11/2026 | En la interfaz no mostrar los alias `PACIENTE_SIM_*` ni `PERSONAL_SIM_*`; mostrar `nombre_mostrado`. Los códigos `SIM_D0x` y `LAB_SIM_x` se muestran con su etiqueta de catálogo y el código en texto secundario. | Evitar términos que confundan en clase. | 2 | HECHO (fase 2; commit 3695dba) |
 | C07 | 29/11/2026 | Al iniciar la fase 2, actualizar `docs/10_Despliegue.md` con el destino real (Neon `neondb`, AWS us-east-2, PostgreSQL 18, Node 22 en Functions) y conectar el sitio ya creado `hce-valle-andino.netlify.app` al repositorio con `netlify.toml`. Hoy el sitio responde 404 porque aún no hay build. | El sitio ya está publicado y la documentación debe reflejar el entorno real. | 2 | HECHO (fase 2; commit 3695dba) |
 | C08 | 30/11/2026 | Crear cuenta del docente como SUPERADMINISTRADOR y nueve alumnos del Excel; usar CORREO 2 y la excepción autorizada de CORREO 1. Entregar Markdown privado de claves. | Pedido explícito en el chat. | 3 | HECHO (fase 3; 62cfe82; credenciales fuera de Git) |
+| C09 | 30/11/2026 | Revisar integralmente las cinco fases y corregir frases largas, cambios simultáneos de clave, sesión vencida/cambio de cuenta, perfil bloqueado, filtros e aislamiento SQL de lab. | Revisión final del aplicativo solicitada en el chat. | 1–5 | HECHO (revisión integral; e9af409) |
 
 ## Cómo agregar un pedido
 
@@ -36,3 +37,7 @@ C01–C08 revisados: no existen pedidos adicionales aplicables al laboratorio. S
 ## Revisión de fase 5
 
 C01–C08 revisados: no hay nuevos pedidos para esta fase. Se conservan los identificadores FHIR, las capturas, el modo presentación y las tres evidencias históricas de C05. El acceso SQL/Power BI no publica el padrón ni las credenciales de C08. C04 sigue pendiente únicamente del material G1 de Claude; se entrega documentación técnica de operación, sin redactar guías de estudiantes.
+
+## Revisión integral final
+
+C09 corregido y probado. C01–C03 y C05–C08 mantienen su comportamiento; se regeneraron las 14 capturas de C02. C04 conserva EST01 y ayuda operativos y únicamente espera G1 de Claude, ausente en los materiales revisados. La verificación de producción permite claves ya cambiadas y bloqueos legítimos de cuentas, sin restablecerlas para satisfacer una prueba de aprovisionamiento inicial.

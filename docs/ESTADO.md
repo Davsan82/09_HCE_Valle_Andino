@@ -1,6 +1,8 @@
 # Estado del proyecto
 
-**Estado vigente · revisión integral del 30/11/2026:** cinco fases revisadas; correcciones del aplicativo en `e9af409`. 88 pruebas automatizadas aprobadas, 123 comprobaciones de integración/publicación y 14 capturas regeneradas. Sin pendientes funcionales detectados dentro del alcance probado. G1 continúa como material externo a cargo de Claude. Los apartados por fase que siguen conservan el historial de implementación.
+**Última actualización · UX/UI del 30/11/2026:** identidad Valle Andino renovada, login e inicio ilustrados y módulos responsive. Implementación `bea88e4`; resultados y capturas en el apartado final de UX/UI. Las cinco fases funcionales se conservan.
+
+**Revisión funcional integral previa del 30/11/2026:** correcciones del aplicativo en `e9af409`. 88 pruebas automatizadas aprobadas, 123 comprobaciones de integración/publicación y 14 capturas regeneradas. G1 continúa como material externo a cargo de Claude. Los apartados por fase que siguen conservan el historial de implementación.
 
 | Fase | Estado | Fecha | Notas |
 |---|---|---|---|
@@ -232,3 +234,24 @@ Se revisaron AGENTS, la especificación de las cinco fases y C01–C09. Correcci
 Total: 88 pruebas y 123 comprobaciones de integración/publicación. La primera corrida web detectó que el caso previo de bloqueo conserva EST39 bloqueada; se corrigió la preparación de esa cuenta exclusivamente en validación y se repitieron los 29 casos completos con resultado aprobado. No se forzaron estados ni contraseñas del curso en main.
 
 La HCE segura queda disponible y el laboratorio vuelve a quedar pausado tras las pruebas, incluso con credenciales docentes correctas. La evidencia de ambos despliegues y del cierre queda en `artifacts/revision-despliegues.json`. No se alteraron los CSV históricos, el Excel, los PDF originales ni las credenciales privadas entregadas. G1 sigue pendiente de Claude; Power BI dispone de acceso PostgreSQL y plantilla M, con la limitación ya documentada de no haberse ejecutado Desktop. No se detectaron otros pendientes del aplicativo dentro del alcance revisado.
+
+## Renovación de UX/UI · 30/11/2026
+
+Pedido C10 implementado en `bea88e4`:
+
+- Identidad propia con verde agua, azul profundo y acentos cálidos. Nuevo símbolo de montaña y salud, favicon e ilustración original del centro médico en un paisaje andino, servidos localmente como SVG sin dependencias ni imágenes externas.
+- Login renovado e ilustrado, bienvenida visual en Inicio, tarjetas de accesos con acentos diferenciados, navegación lateral y controles consistentes. Se mejoraron tablas, pestañas, formularios, estados, camas, avisos y paneles FHIR/docente.
+- Navegación móvil desplegable hasta 960 px, cierre al elegir módulo, controles accesibles con estado expandido y cierre por Escape. Enlace para saltar al contenido, foco visible, objetivos táctiles, campos móviles de 16 px y respeto a movimiento reducido.
+- Formularios, fichas y paneles se reorganizan en pantallas pequeñas; las tablas se desplazan dentro de su contenedor y el JSON/hash largo se parte sin ensanchar la página. Se conserva la ficha completa de A0015667 a 1366 × 768 y el modo presentación con aumento de letra del 15 %.
+- Sin cambios en API, permisos, credenciales o datos de producción. Se mantienen las cinco fases y el laboratorio de seguridad pausado.
+
+### Verificación de esta entrega
+
+La prueba responsive recorre 14 rutas autenticadas en 320, 390, 768, 1024 y 1366 px: 70 recorridos de módulos, además del login y la navegación móvil. Capturas de ingreso e inicio en móvil/escritorio: `artifacts/ux-*.png`. Se revisaron visualmente ambos formatos.
+
+La regresión de navegador incluye los 29 flujos existentes y los cinco casos responsive. Informe final: `artifacts/aceptacion-fase3-playwright.json`. El primer ensayo detectó dos píxeles de exceso vertical en la atención: se ajustó la densidad sin rebajar la prueba que exige verla completa a 1366 × 768.
+
+TypeScript y builds seguro/laboratorio aprobados; el build seguro sigue sin secretos ni código LAB. La publicación pasó 36 comprobaciones (`artifacts/verificacion-netlify.json`). Además se verificó el login real de Netlify en las cinco anchuras: imágenes cargadas, color de marca y ausencia de desbordamiento (`artifacts/ux-netlify-visual.json`). El laboratorio permanece pausado y no se modificaron las claves reales del curso.
+
+Paleta, recursos y comportamiento responsive documentados en `docs/12_Guia_visual.md`. G1 sigue pendiente exclusivamente de Claude.
+`nResultado final de esta entrega: **34/34 pruebas Playwright aprobadas**, sin fallos, omisiones ni reintentos (29 funcionales y 5 responsive). Informe de cierre en artifacts/ux-despliegues.json.

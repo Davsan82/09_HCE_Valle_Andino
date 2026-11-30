@@ -15,6 +15,7 @@ Estados: PENDIENTE · EN CURSO · HECHO (fase y commit) · RECHAZADO (motivo en 
 | C07 | 29/11/2026 | Al iniciar la fase 2, actualizar `docs/10_Despliegue.md` con el destino real (Neon `neondb`, AWS us-east-2, PostgreSQL 18, Node 22 en Functions) y conectar el sitio ya creado `hce-valle-andino.netlify.app` al repositorio con `netlify.toml`. Hoy el sitio responde 404 porque aún no hay build. | El sitio ya está publicado y la documentación debe reflejar el entorno real. | 2 | HECHO (fase 2; commit 3695dba) |
 | C08 | 30/11/2026 | Crear cuenta del docente como SUPERADMINISTRADOR y nueve alumnos del Excel; usar CORREO 2 y la excepción autorizada de CORREO 1. Entregar Markdown privado de claves. | Pedido explícito en el chat. | 3 | HECHO (fase 3; 62cfe82; credenciales fuera de Git) |
 | C09 | 30/11/2026 | Revisar integralmente las cinco fases y corregir frases largas, cambios simultáneos de clave, sesión vencida/cambio de cuenta, perfil bloqueado, filtros e aislamiento SQL de lab. | Revisión final del aplicativo solicitada en el chat. | 1–5 | HECHO (revisión integral; e9af409) |
+| C10 | 30/11/2026 | Renovar UX/UI con identidad propia, más color e imágenes, incluido el login, y adaptación responsive de todos los módulos. | Pedido del docente en el chat. | UX/UI | HECHO (bea88e4; paleta, ilustración original, navegación móvil y pruebas en cinco anchuras) |
 
 ## Cómo agregar un pedido
 

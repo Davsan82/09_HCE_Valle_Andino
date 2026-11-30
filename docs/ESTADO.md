@@ -5,7 +5,7 @@
 | 0 | Completada | 29/11/2026 | Especificación y pedidos C01–C06 disponibles. |
 | 1 | Completada y verificada en Neon | 29/11/2026 | Cinco migraciones, histórico, roles, semilla y 14 pruebas de aceptación aprobadas en validación y destino. |
 | 2 | Implementada, desplegada y verificada | 30/11/2026 | HCE segura mínima, 17 pruebas Vitest y 12 Playwright aprobadas; C04 espera únicamente la guía G1 de Claude. |
-| 3 | Implementada y validada; publicación en verificación | 30/11/2026 | Farmacia, hospitalización, documentos privados, panel docente, exportación, presentación y cuentas del curso. |
+| 3 | Implementada, desplegada y verificada | 30/11/2026 | Farmacia, hospitalización, documentos privados, panel docente, exportación, presentación y cuentas del curso. |
 | 4 | Pendiente | | |
 | 5 | Pendiente | | |
 
@@ -138,3 +138,13 @@ Cierre 30/11/2026: la consulta del panel utiliza `hce_audit.v_eventos`, conserva
 | TypeScript y build | Aprobados; bundle sin secretos ni código de laboratorio |
 
 Reportes locales: `artifacts/aceptacion-fase3-vitest.json` y `artifacts/aceptacion-fase3-playwright.json`. Operación en `FASE3_operacion.md`. C04 sigue pendiente del archivo G1 de Claude; las fases 4 y 5 no se consideran terminadas.
+
+## Fase 3 · Publicación y entrega verificadas
+
+- Implementación: commit `62cfe828855da7802aaf9ad4d47f33096e94cf16`.
+- Netlify: despliegue `6b0d0a19a1bf83edc115ec5f`, estado ready, sitio https://hce-valle-andino.netlify.app.
+- 36 comprobaciones de producción aprobadas: módulos, permisos, perfiles, PDF privado y SHA-256, exportación y hash, contexto de auditoría, cuentas y claves iniciales conservadas. Se eliminó la cuenta temporal de verificación y todas sus sesiones.
+- Resultado total local: 20 pruebas Vitest y 23 Playwright aprobadas, sin fallos, omisiones ni reintentos. Se revisaron capturas de hospitalización, panel docente y presentación. Las 14 imágenes se guardan en artifacts, fuera de Git.
+- Las nueve cuentas de alumnos y la de superadministrador están activas. Ocho correos proceden de CORREO 2; la excepción de CORREO 1 está autorizada en el chat y documentada en el padrón privado. No se modificó el Excel fuente.
+- El archivo privado de entrega contiene diez filas de usuarios y claves iniciales. Las pruebas solo cambiaron claves de la rama de validación; las del sitio publicado siguen correspondiendo al archivo de entrega.
+- Informe local de publicación: `artifacts/verificacion-netlify.json`. El repositorio contiene herramientas de importación y pruebas, pero no el padrón, las claves ni los datos personales del Excel.

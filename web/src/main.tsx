@@ -74,10 +74,23 @@ function Login() {
   return (
     <div className="login-page">
       <section className="login-intro">
-        <div className="brand-mark">✚</div>
+        <img
+          className="brand-mark"
+          src="/favicon.svg"
+          alt=""
+          width="58"
+          height="58"
+        />
         <p className="eyebrow">CENTRO MÉDICO</p>
         <h1>Valle Andino</h1>
         <p>Historia clínica electrónica</p>
+        <img
+          className="welcome-art"
+          src="/valle-andino.svg"
+          alt="Ilustración de un centro de salud entre montañas andinas"
+          width="960"
+          height="560"
+        />
         <div className="login-line" />
         <p className="muted">
           Un espacio para aprender a revisar
@@ -210,6 +223,7 @@ function ChangePassword() {
   );
 }
 function Layout() {
+  const [menuOpen, setMenuOpen] = useState(false);
   const [modeParams, setModeParams] = useSearchParams();
   const navigate = useNavigate();
   const presentation = modeParams.get("presentacion") === "1";
@@ -227,9 +241,41 @@ function Layout() {
   const manager = ["DOCENTE", "SUPERADMINISTRADOR"].includes(user.rol_app);
   return (
     <div className={presentation ? "app presentation" : "app"}>
-      <aside>
+      <a className="skip-link" href="#contenido">
+        Saltar al contenido
+      </a>
+      <div className="mobile-toolbar">
+        <Link to="/inicio" className="mobile-brand">
+          <img src="/favicon.svg" alt="" width="32" height="32" /> Valle Andino
+        </Link>
+        <button
+          className="ghost"
+          aria-expanded={menuOpen}
+          aria-controls="main-menu"
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          {menuOpen ? "Cerrar menú" : "Menú ☰"}
+        </button>
+      </div>
+      <aside
+        id="main-menu"
+        className={menuOpen ? "menu-open" : ""}
+        aria-label="Navegación principal"
+        onKeyDown={(e) => {
+          if (e.key === "Escape") setMenuOpen(false);
+        }}
+        onClick={(e) => {
+          if ((e.target as HTMLElement).closest("a")) setMenuOpen(false);
+        }}
+      >
         <Link className="brand" to="/inicio">
-          <b className="brand-mark">✚</b>
+          <img
+            className="brand-mark"
+            src="/favicon.svg"
+            alt=""
+            width="42"
+            height="42"
+          />
           <span>
             Valle Andino<small>Historia clínica electrónica</small>
           </span>
@@ -377,7 +423,7 @@ function Layout() {
             </button>
           </div>
         </header>
-        <main className="content">
+        <main className="content" id="contenido" tabIndex={-1}>
           {user.docente_id && (
             <p className="notice demo-banner">
               Demostración de perfil · {user.rol_app} · Docente responsable:{" "}
@@ -438,6 +484,23 @@ function Home() {
         </div>
         <Tag tone="neutral">{user?.rol_app}</Tag>
       </div>
+      <section
+        className="welcome-banner"
+        aria-label="Bienvenida a Valle Andino"
+      >
+        <div>
+          <p className="eyebrow">CENTRO MÉDICO VALLE ANDINO</p>
+          <h2>Una mirada integral a la atención.</h2>
+          <p>
+            Explora la historia clínica, conecta la información y revisa su
+            evidencia.
+          </p>
+          <span className="welcome-chip">
+            Tu espacio de aprendizaje y auditoría
+          </span>
+        </div>
+        <img src="/valle-andino.svg" alt="" width="960" height="560" />
+      </section>
       <section className="notice">
         Datos de prueba del curso PSMA01469. Cada consulta y acción queda
         registrada.

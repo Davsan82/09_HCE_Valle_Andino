@@ -47,10 +47,13 @@ try {
     await page.getByLabel("Usuario", { exact: true }).fill(id);
     await page.getByLabel("Contraseña", { exact: true }).fill(keys[id]);
     await page.getByRole("button", { name: "Ingresar", exact: true }).click();
-    if (id !== "U060")
+    if (id !== "U060") {
       await page
         .getByRole("heading", { name: "Inicio", exact: true })
         .waitFor();
+      await page.getByRole('status').waitFor({state:'hidden'});
+      if(await page.getByRole('alert').count()) throw new Error('El panel no terminó de cargar correctamente');
+    }
   }
   await page.goto("/ingreso");
   await page.getByRole("heading", { name: "Ingreso a la HCE" }).waitFor();

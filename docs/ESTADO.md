@@ -4,7 +4,7 @@
 |---|---|---|---|
 | 0 | Completada | 29/11/2026 | Especificación y pedidos C01–C06 disponibles. |
 | 1 | Completada y verificada en Neon | 29/11/2026 | Cinco migraciones, histórico, roles, semilla y 14 pruebas de aceptación aprobadas en validación y destino. |
-| 2 | Implementada, desplegada y verificada | 29/11/2026 | HCE segura mínima, 17 pruebas Vitest y 12 Playwright aprobadas; C04 espera únicamente la guía G1 de Claude. |
+| 2 | Implementada, desplegada y verificada | 30/11/2026 | HCE segura mínima, 17 pruebas Vitest y 12 Playwright aprobadas; C04 espera únicamente la guía G1 de Claude. |
 | 3 | Pendiente | | |
 | 4 | Pendiente | | |
 | 5 | Pendiente | | |
@@ -79,7 +79,7 @@ Ver `FASE1_operacion.md`. Con `.env` configurado: `npm ci`, `npm run db:setup`, 
 | Bloqueo, cambio inicial, motivo/ticket, inyección y CSRF | Casos de aceptación HTTP reales aprobados |
 | Ficha A0015667 a 1366×768 | Sin desplazamiento horizontal; notas y ficha dentro del alto de pantalla |
 | Bundle | Compilación y búsqueda de cadenas de conexión, secretos y marcadores de laboratorio aprobadas |
-| Capturas C02 | Nueve PNG a 1600×900, escala 2, en `artifacts/capturas/20261129/`; revisión visual de atención, bitácora y FHIR |
+| Capturas C02 | Nueve PNG a 1600×900, escala 2, en `artifacts/capturas/20261130/`; revisión visual de atención, bitácora y FHIR |
 
 Reportes locales excluidos de Git: `artifacts/aceptacion-fase2-vitest.json`, `artifacts/aceptacion-fase2-playwright.json`. Comandos y contrato en `FASE2_operacion.md` y `API_fase2.md`.
 
@@ -92,9 +92,11 @@ Reportes locales excluidos de Git: `artifacts/aceptacion-fase2-vitest.json`, `ar
 
 ## Fase 2 · Publicación verificada
 
-- Implementación subida a GitHub: commit `3695dba537f21f34a57366dc0d67ac7796bcf0e8`.
-- Despliegue Netlify `6b0d023477c53a0c79c88747`, estado `ready`, sitio https://hce-valle-andino.netlify.app.
-- 18 comprobaciones de publicación aprobadas: página y bundle, API sin sesión denegada, ingreso HTTPS, atributos y opacidad de cookie, atención del caso, cuatro recursos FHIR, tres eventos históricos trazables, PDF G2/G3, auditoría con IP y sesión, cierre y revocación.
+- Implementación subida a GitHub: commit inicial `3695dba537f21f34a57366dc0d67ac7796bcf0e8`; corrección final del panel en `b5dd229a702dbf0ee467e5a8415fba15a564b912`.
+- Despliegue Netlify `6b0d03297319addf2c2a8b36`, estado `ready`, sitio https://hce-valle-andino.netlify.app.
+- 19 comprobaciones de publicación aprobadas: página y bundle, panel de pacientes recientes, API sin sesión denegada, ingreso HTTPS, atributos y opacidad de cookie, atención del caso, cuatro recursos FHIR, tres eventos históricos trazables, PDF G2/G3, auditoría con IP y sesión, cierre y revocación.
 - Se usó una cuenta temporal de verificación, eliminada junto con sus sesiones al terminar; se conserva su evidencia en la bitácora. No se cambiaron las contraseñas de las cuentas del curso.
 - Reporte local: `artifacts/verificacion-netlify.json`. Las 17 pruebas Vitest y 12 Playwright quedaron aprobadas, sin omisiones ni fallos; nueve capturas confirmadas de 3200×1800 píxeles.
 - Única dependencia externa de C04: entregar G1 elaborada por Claude para habilitar su enlace. La aplicación no redacta ni sustituye las guías del docente.
+
+Cierre 30/11/2026: la consulta del panel utiliza `hce_audit.v_eventos`, conservando la prohibición de SELECT directo sobre la tabla de eventos para el rol de aplicación. La aceptación de navegador y la verificación de producción comprueban expresamente esta ruta. Las capturas esperan a que termine la carga y fallan si el panel presenta un error.

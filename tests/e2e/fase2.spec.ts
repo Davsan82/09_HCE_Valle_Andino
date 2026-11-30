@@ -52,6 +52,9 @@ test("CU01 · busca P003433 y muestra atención, resultado crítico y aviso", as
   page,
 }) => {
   await login(page, "U027");
+  const dashboard = await page.request.get("/api/inicio");
+  expect(dashboard.status()).toBe(200);
+  expect(Array.isArray((await dashboard.json()).recientes)).toBe(true);
   await page.getByRole("link", { name: "Admisión y pacientes" }).click();
   await page.getByLabel("Buscar paciente").fill("P003433");
   await page.getByRole("button", { name: "Buscar", exact: true }).click();

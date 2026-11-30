@@ -82,7 +82,7 @@ export async function clinical(
   if (path === "/api/inicio" && req.method === "GET") {
     await authorize(c, req, a, "ADMINISTRATIVO", "RECIENTES");
     const { rows } = await c.query(
-      `SELECT p.paciente_id,p.nombre_mostrado,max(e.ocurrido_en) AS momento FROM hce_audit.evento e
+      `SELECT p.paciente_id,p.nombre_mostrado,max(e.ocurrido_en) AS momento FROM hce_audit.v_eventos e
   JOIN hce_app.paciente_perfil p USING(paciente_id) WHERE e.actor_id=$1 AND e.accion='LECTURA'
   AND e.recurso_tipo IN ('PACIENTE','ATENCION') GROUP BY p.paciente_id,p.nombre_mostrado ORDER BY momento DESC LIMIT 5`,
       [a.usuario_id],

@@ -1,0 +1,215 @@
+{
+  "fecha": "2026-11-30T22:04:19.451Z",
+  "host": "ep-shiny-salad-bege1wjf-pooler.c-9.us-east-2.aws.neon.tech",
+  "sslmode": "verify-full",
+  "clientes": 40,
+  "exitos": 40,
+  "ms_total": 2989,
+  "max_ms": 1439,
+  "min_ms": 1001,
+  "statement_timeout": "60s",
+  "solo_lectura": true,
+  "nota": "Prueba acotada de conexión y lectura concurrente. No mide el refresco completo de 40 Power BI ni garantiza latencia futura.",
+  "rows": [
+    {
+      "cliente": 27,
+      "ms": 1001,
+      "conforme": true
+    },
+    {
+      "cliente": 34,
+      "ms": 1003,
+      "conforme": true
+    },
+    {
+      "cliente": 14,
+      "ms": 1010,
+      "conforme": true
+    },
+    {
+      "cliente": 11,
+      "ms": 1012,
+      "conforme": true
+    },
+    {
+      "cliente": 1,
+      "ms": 1019,
+      "conforme": true
+    },
+    {
+      "cliente": 10,
+      "ms": 1022,
+      "conforme": true
+    },
+    {
+      "cliente": 9,
+      "ms": 1033,
+      "conforme": true
+    },
+    {
+      "cliente": 3,
+      "ms": 1034,
+      "conforme": true
+    },
+    {
+      "cliente": 5,
+      "ms": 1039,
+      "conforme": true
+    },
+    {
+      "cliente": 2,
+      "ms": 1040,
+      "conforme": true
+    },
+    {
+      "cliente": 17,
+      "ms": 1040,
+      "conforme": true
+    },
+    {
+      "cliente": 18,
+      "ms": 1044,
+      "conforme": true
+    },
+    {
+      "cliente": 21,
+      "ms": 1053,
+      "conforme": true
+    },
+    {
+      "cliente": 12,
+      "ms": 1055,
+      "conforme": true
+    },
+    {
+      "cliente": 15,
+      "ms": 1060,
+      "conforme": true
+    },
+    {
+      "cliente": 7,
+      "ms": 1062,
+      "conforme": true
+    },
+    {
+      "cliente": 30,
+      "ms": 1066,
+      "conforme": true
+    },
+    {
+      "cliente": 8,
+      "ms": 1069,
+      "conforme": true
+    },
+    {
+      "cliente": 36,
+      "ms": 1072,
+      "conforme": true
+    },
+    {
+      "cliente": 22,
+      "ms": 1076,
+      "conforme": true
+    },
+    {
+      "cliente": 23,
+      "ms": 1080,
+      "conforme": true
+    },
+    {
+      "cliente": 13,
+      "ms": 1082,
+      "conforme": true
+    },
+    {
+      "cliente": 16,
+      "ms": 1082,
+      "conforme": true
+    },
+    {
+      "cliente": 25,
+      "ms": 1084,
+      "conforme": true
+    },
+    {
+      "cliente": 28,
+      "ms": 1085,
+      "conforme": true
+    },
+    {
+      "cliente": 33,
+      "ms": 1087,
+      "conforme": true
+    },
+    {
+      "cliente": 31,
+      "ms": 1093,
+      "conforme": true
+    },
+    {
+      "cliente": 26,
+      "ms": 1098,
+      "conforme": true
+    },
+    {
+      "cliente": 35,
+      "ms": 1099,
+      "conforme": true
+    },
+    {
+      "cliente": 37,
+      "ms": 1101,
+      "conforme": true
+    },
+    {
+      "cliente": 38,
+      "ms": 1102,
+      "conforme": true
+    },
+    {
+      "cliente": 39,
+      "ms": 1103,
+      "conforme": true
+    },
+    {
+      "cliente": 40,
+      "ms": 1108,
+      "conforme": true
+    },
+    {
+      "cliente": 24,
+      "ms": 1109,
+      "conforme": true
+    },
+    {
+      "cliente": 32,
+      "ms": 1111,
+      "conforme": true
+    },
+    {
+      "cliente": 20,
+      "ms": 1118,
+      "conforme": true
+    },
+    {
+      "cliente": 6,
+      "ms": 1358,
+      "conforme": true
+    },
+    {
+      "cliente": 4,
+      "ms": 1369,
+      "conforme": true
+    },
+    {
+      "cliente": 19,
+      "ms": 1413,
+      "conforme": true
+    },
+    {
+      "cliente": 29,
+      "ms": 1439,
+      "conforme": true
+    }
+  ]
+}

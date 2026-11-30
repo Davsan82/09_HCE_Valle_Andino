@@ -1,0 +1,22 @@
+{
+  "fecha": "2026-11-30T22:01:16.633Z",
+  "origin": "https://hce-valle-andino.netlify.app",
+  "checks": [
+    {
+      "perfil": "DOCENTE",
+      "atencion": "/atenciones/A0015667",
+      "medicacion_en_atencion": false,
+      "ruta_real": "/pacientes/P003433",
+      "pestana": "Medicación",
+      "atencion_visible": "A0015667"
+    },
+    {
+      "perfil": "ESTUDIANTE",
+      "atencion": "/atenciones/A0015667",
+      "medicacion_en_atencion": false,
+      "ruta_real": "/pacientes/P003433",
+      "pestana": "Medicación",
+      "atencion_visible": "A0015667"
+    }
+  ]
+}

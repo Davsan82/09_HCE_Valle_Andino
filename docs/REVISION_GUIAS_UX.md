@@ -13,7 +13,7 @@
 | G4, p. 2, §4 paso 4 | «cambia tu contraseña desde el sistema oficial» | «En esta HCE de práctica, abra **Cambiar contraseña** (`/clave`), complete Contraseña actual y Nueva contraseña, y pulse **Guardar contraseña**». La recomendación general se conserva; no implica que exista un módulo de reporte de incidentes en la HCE. |
 | G6, p. 3, evidencia | «78 accesos exitosos entre el 01/07 y el 15/12/2024 (Excel del caso, hoja accesos)» | «78 accesos exitosos posteriores a la baja de U060 en **atenciones de 2022–2024** (Excel histórico). El histórico completo con 2025 contiene 176». La UI actual bloquea U060; esa prueba de hoy no borra la evidencia histórica. |
 | G6, p. 3, hallazgo | «condición (78 accesos posteriores a la baja)» | «condición (78 accesos posteriores a la baja en atenciones de 2022–2024)». Unidad I usa ese alcance. No cambiar su puntaje por el resultado del control seguro actual sin declarar un nuevo alcance. |
-| S1, Demo 1, paso 4 | «Abrir la pestaña de medicación… y la bitácora de la atención» | «En la atención, abrir **Medicación**; luego **Ver bitácora**. Filtrar Actor U027 y Origen HISTORICO_2022_2025 para mostrar los tres eventos originales». También existe el módulo separado **Farmacia** (`/farmacia`). |
+| S1, Demo 1, paso 4 | «Abrir la pestaña de medicación… y la bitácora de la atención» | «En la historia del paciente P003433 (`/pacientes/P003433`), abrir **Medicación** y localizar A0015667; volver a la atención y usar **Ver bitácora**. Filtrar Actor U027 y Origen HISTORICO_2022_2025 para mostrar los tres eventos originales». También existe el módulo separado **Farmacia** (`/farmacia`). |
 | S1, Demo 4, paso 1 | «abrir la vista “Ver como FHIR” del paciente P003433 y luego de la observación R0007171» | «Abrir **Vista FHIR** (`/fhir`); seleccionar Recurso **Patient**, Identificador **P003433**; después **Observation**, **R0007171**». El nombre del menú es Vista FHIR; no hay acción “Ver como FHIR” en la ficha. |
 | S1, planes B | «capturas de cada pantalla en la carpeta de la sesión» | «Capturas vigentes en `09_HCE_Valle_Andino/docs/capturas/c02/`, con nombres y procedencia en capturas.json; copiar las seleccionadas al material». Evita reutilizar las imágenes anteriores al rediseño. |
 | S2, requisito / antes de clase | «base de datos propia que se reinicia antes de cada sesión» / «comprobar que la bitácora está vacía para el día» | «El docente verifica y, si corresponde, autoriza el reinicio exclusivo de lab; abre su ventana protegida. Comprueba los eventos de la nueva sesión por actor y fecha. Main conserva su bitácora». Abrir una ventana no implica que el reinicio se haya ejecutado; tampoco debe vaciarse main. |
@@ -49,3 +49,7 @@
 | Presentación | Modo presentación | `?presentacion=1`; volver con Salir de presentación |
 
 En celular, abrir primero el botón de navegación. Las rutas y permisos se conservan; el lateral no permanece desplegado. Para materiales de proyección usar C11 a 1600 × 900, escala 2. Las cuatro capturas de `docs/capturas/ux/` ilustran la adaptación computadora/celular.
+
+## Corrección de ubicación comprobada · C20
+
+La pestaña Medicación pertenece a la historia del paciente `/pacientes/P003433`, no a `/atenciones/A0015667`. Verificado con DOCENTE y ESTUDIANTE en el entorno seguro. Corregir cualquier referencia anterior que la ubicara en la ficha de atención.

@@ -236,3 +236,14 @@ Commit del PDF `c529948`. Despliegue de producción `6b1b13c3bd4106010afd3867`. 
 PBIX local corregido y reabierto con Año = 2022 y Servicio sin selección en las cuatro páginas. Controles de 2022 conformes. Se ampliaron los subtítulos, se incorporaron las dos matrices del paso 18 con medidas en filas y sin columnas de totales, y la tarjeta «Accesos tras la baja» devuelve 0. La huella de la versión vigente está en [REVISION_DOCENTE_DESKTOP.md](powerbi/REVISION_DOCENTE_DESKTOP.md). Queda renovar las cuatro capturas de `05_PowerBI/capturas_2022/`.
 
 C21 continúa abierto. Neon rechazó el cambio de suspensión con HTTP 412 por una restricción de la cuenta.
+
+## Cierre editorial de Claude · C14/C15 y capturas C17 · 10/12/2026
+
+Distinto del cierre del aplicativo realizado por Codex.
+
+- Capturas Power BI renovadas desde `05_PowerBI/ValleAndino_Neon/ValleAndino_Final.pbix` (SHA-256 270d4998…82c0), Año = 2022 y Servicio sin selección: `05_PowerBI/capturas_2022/01_calidad_documental_2022.png`, `02_trazabilidad_y_accesos_2022.png`, `03_laboratorio_2022.png`, `04_seguimiento_2022.png`. Comprobado en pantalla: subtítulos legibles en las cuatro páginas, «Accesos tras la baja» = 0, Seguimiento con matriz de indicadores y matriz de recuentos (siete medidas), medidas en filas y sin totales. Controles 93,84 / 87,04 / 95,86 / 75,26 %. El PBIX no se modificó ni se guardó.
+- Sustituida la figura de Calidad documental en el manual Power BI v04 (DOCX, PDF y copia del kit) y en la diapositiva «El tablero de referencia con 2022» de la sesión 4.
+- C14/C15 cotejados: G2, G3, G4 y G6 ya contienen los reemplazos de REVISION_GUIAS_UX.md (Vista FHIR, Recurso, Identificador, Copiar JSON; Potasio en suero o plasma; Admisión y pacientes y Ver bitácora; origen HISTORICO_2022_2025 con E00046999–E00047001; Cambiar contraseña; U060 78 en 2022–2024 y 176 con 2025). Sus PDF locales son idénticos a los publicados en /ayuda (G1–G6); no requieren nueva publicación. Guiones U1 S1/S2: Medicación en la historia /pacientes/P003433, L07 como omisión de LECTURA de RESULTADO, mensaje genérico, pausa separada del reinicio. Manuales SQL y Power BI v04 conforme a REVISION_MANUALES_U2.md.
+- Correcciones aplicadas en esta revisión: referencias a versiones de presentaciones en 00_LEEME.md y en los md de U1 S1, U1 S2 y U2 S4.
+- Codex verificó los cuatro SHA-256 de las capturas vigentes y la huella del PBIX local. El registro y la observación menor del título están en [REVISION_DOCENTE_DESKTOP.md](powerbi/REVISION_DOCENTE_DESKTOP.md).
+- Los diez PDF en `dist/guias` coinciden por nombre y SHA-256 con `web/public/guias`. También se cotejaron G1–G6 y G11 con los originales de Claude.

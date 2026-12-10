@@ -24,3 +24,16 @@ La versión vigente de `08_Claude/05_PowerBI/ValleAndino_Neon/ValleAndino_Final.
 Las cuatro páginas tienen un subtítulo con espacio propio. «Seguimiento 2025» incluye las dos matrices del paso 18, con el año en columnas, las medidas en filas y las columnas de totales desactivadas. La matriz de recuentos contiene las siete medidas del manual. El año inicial es 2022 y puede seleccionarse otro desde la segmentación.
 
 Las cuatro capturas de `05_PowerBI/capturas_2022/` requieren renovación por el cambio en encabezados y filtros. Trazabilidad y accesos incorpora el cero y Seguimiento 2025 incorpora el nuevo diseño de matrices.
+
+## C17 · Capturas vigentes del cierre editorial · 10/12/2026
+
+Claude renovó las cuatro capturas en `08_Claude/05_PowerBI/capturas_2022/` desde `ValleAndino_Final.pbix` (SHA-256 `270d49985a1e12a9e35db0a95a509ff5dd403fb5024d7a3f79c455ba87e482c0`), con Año = 2022 y Servicio sin selección. Codex verificó el SHA-256 del PBIX y de cada PNG local.
+
+| Archivo | SHA-256 verificado |
+| --- | --- |
+| `01_calidad_documental_2022.png` | `4321b53f3e09053e2095d3b1e2d238ffa9ddd46bd9fda51de004a7f93eaf62e2` |
+| `02_trazabilidad_y_accesos_2022.png` | `70dddf45056d52ff9d6997203b8a44c6f0b964edf9d7841031ba6bac1c386af8` |
+| `03_laboratorio_2022.png` | `0d13f36f7b6e59e55fb4bba067829b770f9338a94dd5032c5ab4f23148effa72` |
+| `04_seguimiento_2022.png` | `100eea9c5ecea410638bfc7292aa9973381dbd66dee45a510da00d30aed64a14` |
+
+Observación visual sin efecto en las cifras. En «Trazabilidad y accesos» y «Seguimiento por año» se recortan levemente los trazos descendentes de la «y» y la «g» del título junto al subtítulo. Se conserva el PBIX local validado y su correspondencia con las capturas y las figuras ya entregadas.

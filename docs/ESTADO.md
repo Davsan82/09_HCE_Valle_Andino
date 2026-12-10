@@ -490,3 +490,15 @@ Commit del PDF `c529948`. Despliegue de producción `6b1b13c3bd4106010afd3867`. 
 PBIX local corregido y reabierto con Año = 2022 y Servicio sin selección en las cuatro páginas. Controles de 2022 conformes. Se ampliaron los subtítulos, se incorporaron las dos matrices del paso 18 con medidas en filas y sin columnas de totales, y la tarjeta «Accesos tras la baja» devuelve 0. La huella de la versión vigente está en [REVISION_DOCENTE_DESKTOP.md](powerbi/REVISION_DOCENTE_DESKTOP.md). Queda renovar las cuatro capturas de `05_PowerBI/capturas_2022/`.
 
 C21 continúa abierto. Neon rechazó el cambio de suspensión con HTTP 412 por una restricción de la cuenta.
+
+## Cierre editorial de C14/C15 y capturas C17 · 10/12/2026
+
+Claude completó el cotejo de manuales, guías y guiones y renovó las cuatro capturas de Power BI. Este cierre editorial se registra aparte del cierre del aplicativo. Los SHA-256 de las capturas vigentes están en [la revisión de Power BI](powerbi/REVISION_DOCENTE_DESKTOP.md).
+
+## Ayuda · Copias del despliegue comprobadas · 10/12/2026
+
+Los diez PDF de `dist/guias` coinciden por nombre y SHA-256 con `web/public/guias`. Se verificó también la coincidencia con los originales de Claude para G1–G6 y G11. La entrega vigente no requiere publicar guías.
+
+## C21 · Siguiente paso para la suspensión de Neon · 10/12/2026
+
+C21 sigue abierto por HTTP 412 al cambiar la suspensión de `main`. El propietario del proyecto u organización de Neon debe revisar en la consola el plan y la restricción que aplica a ese cómputo y, si el motivo no figura allí, consultar a soporte de Neon con el código 412. Si resolverlo exige cambiar de plan o asumir un costo, el titular de la facturación debe autorizarlo antes. Tras habilitar el ajuste, queda verificar su aplicación y restauración dentro de la ventana autorizada.

@@ -1,5 +1,7 @@
 # Comprobación del PBIX en Power BI Desktop
 
+> **Actualización 10/12/2026 · C17 CERRADO.** PostgreSQL validado en Desktop y PBIX final guardado: `08_Claude/05_PowerBI/ValleAndino_Neon/ValleAndino_Final.pbix` (SHA-256 `997cf52c…29d0`). Ver [REVISION_DOCENTE_DESKTOP.md](powerbi/REVISION_DOCENTE_DESKTOP.md). Lo que sigue describe el estado anterior.
+
 Fecha: 30/11/2026. Estado: **PENDIENTE DE EJECUCIÓN**.
 
 Tras la búsqueda, el docente indicó esperar para definir si el tablero lo construirá Codex o Claude y preparar lo necesario. No se creará un tablero como sustituto de la comprobación mientras esa decisión siga pendiente. Paquete preparado en [powerbi/README.md](powerbi/README.md), con consultas, 21 controles SQL de referencia aprobados y plantilla Desktop sin ejecutar.

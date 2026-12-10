@@ -1,5 +1,7 @@
 # C17 · Resultados observados en Power BI Desktop · 10/12/2026
 
+> **Actualización 10/12/2026 · C17 CERRADO.** PostgreSQL validado en Desktop y PBIX final guardado: `08_Claude/05_PowerBI/ValleAndino_Neon/ValleAndino_Final.pbix` (SHA-256 `997cf52c…29d0`). Ver [REVISION_DOCENTE_DESKTOP.md](REVISION_DOCENTE_DESKTOP.md). Lo que sigue describe el estado anterior.
+
 **Resultado parcial: ruta Excel aprobada en el motor; C17 continúa EN CURSO.** PostgreSQL no está validado en Desktop. Tampoco se ha cerrado la revisión visual de las cuatro páginas ni guardado un PBIX final.
 
 Power BI Desktop 2.160.1233.0, instalado desde el paquete oficial de Microsoft. Responsable: Codex, con intervención del docente para los avisos de Windows y privacidad. Copia local: `09_HCE_Valle_Andino/artifacts/powerbi-c17/Excel_base/ValleAndino.pbip`. El modelo se abrió en Desktop y se consultó su instancia local real de Analysis Services con TOM/ADOMD; no se sustituyó la ejecución del motor por resultados SQL.

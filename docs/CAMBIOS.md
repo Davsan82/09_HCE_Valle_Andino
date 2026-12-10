@@ -76,3 +76,13 @@ C26 revalidado el 10/12/2026 a pedido del docente: aceptación repetida conforme
 - G11 PDF para /ayuda: 08_Claude/08_Sesiones_sincronicas/U2_S4_Trazabilidad_y_riesgos/Guias_alumno/PSMA01469_U2_S4_G11_Verificar_lo_que_propone_la_IA.pdf · SHA-256 54027604ec5f45bbf5a609fef0982c6ea4902bcae89744cb45c70d3a525bcfc5 (sustituye 2afeff50…).
 - Sesión 4 (PPTX/PDF) y guía del trabajo aplicativo v04 (más copia del kit) actualizadas. Previos en _antecedentes/Previos_2026-12-10_C26.
 - Publicación de la nueva G11 verificada en Netlify (HTTP 200 y SHA-256 idéntico al original). PDF en c529948. Huella vigente y evidencia en ENTREGA_CLAUDE.md.
+
+### C17 · Cotejo editorial de Claude con el PBIX final (10/12/2026)
+- PBIX final revisado sin modificarlo (SHA-256 997cf52c… sin cambios). Páginas: Calidad documental, Trazabilidad y accesos, Laboratorio, Seguimiento 2025; segmentaciones Calendario[Anio] y servicios[nombre] en las cuatro; tabla de calidad filtrada con atenciones[completa] = Falso (paso 15). Con 2022 y sin servicio: 93,84 / 87,04 / 95,86 / 75,26 %, conformes.
+- Manual Power BI v04 y su copia del kit actualizados: ficha sin «pendiente», tarjetas y columnas de tablas alineadas con el PBIX, gráficos extra como opcionales, figura de Calidad documental 2022. Sesión 4: diapositiva «El tablero de referencia con 2022». Capturas para alumnos en 05_PowerBI/capturas_2022/.
+- Observaciones para Codex (no corregidas por Claude):
+  1. El PBIX guardado abre con la segmentación Servicio en «Medicina general» en las cuatro páginas. Guardarlo sin selección de servicio (y, si se desea, con 2022).
+  2. El subtítulo bajo el título de cada página sigue recortado (se ve una línea cortada) en el PBIX final.
+  3. Seguimiento 2025: la matriz no tiene «Cambiar valores a filas» y muestra columnas de total; el manual (paso 18) pide valores en filas y una segunda matriz de recuentos.
+  4. Tarjeta «Accesos tras la baja» muestra «(En blanco)» en 2022 (sin casos ese año). Valorar formato que muestre 0 para recuentos.
+  5. Formato numérico en inglés (5,000 / 93.84%) por la configuración regional de Desktop; el manual usa 93,84 %.

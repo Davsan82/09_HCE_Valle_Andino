@@ -1,5 +1,7 @@
 # Preparación de la comprobación del PBIX
 
+> **Actualización 10/12/2026 · C17 CERRADO.** PostgreSQL validado en Desktop y PBIX final guardado: `08_Claude/05_PowerBI/ValleAndino_Neon/ValleAndino_Final.pbix` (SHA-256 `997cf52c…29d0`). Ver [REVISION_DOCENTE_DESKTOP.md](REVISION_DOCENTE_DESKTOP.md). Lo que sigue describe el estado anterior.
+
 Estado al 10/12/2026: **proyecto PBIP/TMDL de referencia entregado por C24; preparación C17 completada; ejecución Desktop pendiente del docente**. Abrir `08_Claude/05_PowerBI/Modelos/ValleAndino.pbip` y seguir [C17_MANUAL_V04.md](C17_MANUAL_V04.md). La búsqueda sin archivo descrita en los informes del 30/11 es histórica.
 
 ## Archivos preparados

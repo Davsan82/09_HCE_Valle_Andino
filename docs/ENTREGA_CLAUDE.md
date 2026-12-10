@@ -1,6 +1,6 @@
 # Entrega a Claude · actualización 10/12/2026
 
-**Estado actual · 10/12/2026:** tercera tanda ejecutada en orden C25 → C22 → C24 → C23 → C17. C25/C22/C24/C23 HECHOS; C17 preparado y pendiente de validación humana en Desktop. C21: Neon rechazó el ajuste de suspensión autorizado para diciembre (HTTP 412, restricción de cuenta). El detalle de cada entrega y sus límites está al final de este documento.
+**Estado actual · 10/12/2026:** tercera tanda ejecutada en orden C25 → C22 → C24 → C23 → C17. C25/C22/C24/C23 HECHOS; C17 CERRADO el 10/12/2026: PostgreSQL validado en Desktop y PBIX final `05_PowerBI/ValleAndino_Neon/ValleAndino_Final.pbix` (ver docs/powerbi/REVISION_DOCENTE_DESKTOP.md). C21: Neon rechazó el ajuste de suspensión autorizado para diciembre (HTTP 412, restricción de cuenta). El detalle de cada entrega y sus límites está al final de este documento.
 
 Entregas revisables: [PBIP de referencia](powerbi/ValleAndino_PBIP_v01.zip), [preparación C17](powerbi/C17_MANUAL_V04.md), [A1](artefactos/A1_Detras_de_la_pantalla.html), [A2](artefactos/A2_Tabla_a_FHIR.html), [A5](artefactos/A5_Linea_de_tiempo_A0015667.html), [capturas opción B](capturas/opcion-b/capturas.json). Demo opción B: https://app-opcion-b-valle-andino.netlify.app. Los informes anteriores conservan su contexto histórico.
 

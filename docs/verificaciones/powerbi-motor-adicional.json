@@ -1,0 +1,73 @@
+{
+  "relaciones": [
+    {
+      "tipo": "SingleColumnRelationship",
+      "desde": "Many",
+      "hacia": "One",
+      "filtro": "OneDirection",
+      "activa": true
+    },
+    {
+      "tipo": "SingleColumnRelationship",
+      "desde": "Many",
+      "hacia": "One",
+      "filtro": "OneDirection",
+      "activa": true
+    },
+    {
+      "tipo": "SingleColumnRelationship",
+      "desde": "Many",
+      "hacia": "One",
+      "filtro": "OneDirection",
+      "activa": true
+    },
+    {
+      "tipo": "SingleColumnRelationship",
+      "desde": "Many",
+      "hacia": "One",
+      "filtro": "OneDirection",
+      "activa": true
+    },
+    {
+      "tipo": "SingleColumnRelationship",
+      "desde": "Many",
+      "hacia": "One",
+      "filtro": "OneDirection",
+      "activa": true
+    },
+    {
+      "tipo": "SingleColumnRelationship",
+      "desde": "Many",
+      "hacia": "One",
+      "filtro": "OneDirection",
+      "activa": true
+    },
+    {
+      "tipo": "SingleColumnRelationship",
+      "desde": "Many",
+      "hacia": "One",
+      "filtro": "OneDirection",
+      "activa": true
+    }
+  ],
+  "limites": [
+    {
+      "[cierres_observados]": 2,
+      "[criticos_observados]": 1
+    }
+  ],
+  "servicios": [
+    {
+      "[completas_delta]": 0,
+      "[cierres_delta]": 0,
+      "[trazables_delta]": 0,
+      "[criticos_delta]": 0
+    }
+  ],
+  "integridad": [
+    {
+      "[huerfanos]": 0,
+      "[duplicados]": 0
+    }
+  ]
+}

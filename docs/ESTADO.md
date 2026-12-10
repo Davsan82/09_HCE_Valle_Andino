@@ -470,3 +470,11 @@ C26 queda HECHO; C17 y C21 conservan únicamente los pendientes detallados en es
 
 Revalidación de C26 solicitada el 10/12/2026: aceptación repetida conforme (22 casos, una falla inicial por regla, 22/22 corregidos, controles 2022 y U060 78/176); R2/R4 con efecto en 2022–2023 y R5/R6 en alertas históricas. ZIP de 17 archivos idéntico al código vigente, sin clave docente ni Excel; clave privada UTF-8 comprobada. G11 original y copia pública siguen siendo idénticas, SHA-256 2afeff50fc285058ad42c62eef5a6afb68ede6ea5a5a936d8ba4c816df25be5a. No se cambian nuevamente las reglas ni las cinco capturas, ya renovadas en C26. Encargo listo para Claude: [PROMPT_CLAUDE_C26.md](PROMPT_CLAUDE_C26.md), con sustitución editorial de imágenes, revisión de instrucciones y separación de los pendientes C17/C21. C26 permanece HECHO.
 Demo de opción B comprobada nuevamente: carga del histórico, 16/22 iniciales, reglas publicadas idénticas al ZIP, cero envíos tras cargar y carpeta docente/Excel inaccesibles (404). G11 de Netlify HTTP 200 y huella exacta; evidencia en docs/verificaciones/c26-entrega-final.json.
+
+Revisión docente de Power BI del 10/12/2026: [diseño, comprobación de Excel y estado de acceso a Neon](powerbi/REVISION_DOCENTE_DESKTOP.md). La revisión visual y la ruta Excel quedaron verificadas en esa revisión.
+
+## C17 · PBIX final validado · 10/12/2026
+
+Power BI Desktop actualizó el origen PostgreSQL de Neon main. El PBIX quedó guardado y se reabrió en una instancia nueva. El modelo reabierto conserva Fuente=PostgreSQL y los datos importados. Conciliación conforme: 26.000 atenciones y 78.000 accesos, controles de 2022 93,84 / 87,04 / 95,86 / 75,26 %, y U060 78 en el histórico / 176 con el incremento. Se usó la conexión PostgreSQL existente.
+
+Archivo local: `08_Claude/05_PowerBI/ValleAndino_Neon/ValleAndino_Final.pbix`. SHA-256: `997cf52c1ec20616f3e1f9388c874846e0e4fd2ab622757ea3fc661fc31429d0`. El archivo contiene el modelo importado y se conserva localmente.

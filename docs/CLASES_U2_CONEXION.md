@@ -1,5 +1,7 @@
 # C21 · Conexión para las sesiones de Unidad II
 
+**Actualización 10/12/2026:** el docente autorizó mantener main activo todo diciembre de 2026. Se intentó el cambio y Neon lo rechazó con HTTP 412: `modifying the suspend interval is not permitted on this account`. El endpoint conserva suspend_timeout_seconds=0; no se aplicó el cambio ni se alteró el plan. La restauración programada para enero está pausada, porque no existe ajuste que restaurar. La restricción es de la cuenta Neon; ya no falta autorización. Lo que sigue conserva la verificación y el historial del 30/11.
+
 30/11/2026. Conexión y consultas concurrentes comprobadas. **Pendiente confirmar la política de suspensión durante la clase**, porque el cambio de configuración fue rechazado por la revisión automática de aprobación.
 
 ## Acceso recomendado al alumno

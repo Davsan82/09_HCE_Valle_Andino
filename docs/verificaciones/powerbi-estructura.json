@@ -1,0 +1,12 @@
+{
+  "fecha": "2026-12-10",
+  "formato": "PBIP/PBIR/TMDL",
+  "lector_TMDL": "Microsoft.AnalysisServices.retail.amd64 19.84.1",
+  "tablas": 10,
+  "relaciones": 7,
+  "medidas": 15,
+  "JSON_con_esquema_oficial": 37,
+  "Desktop": "NO EJECUTADO",
+  "PowerQuery_DAX": "NO EJECUTADOS",
+  "zip_sha256": "7d78015ed9974492aaf8e6c56e8eb02824224e84ac176a5bf35eefc5e780ca32"
+}

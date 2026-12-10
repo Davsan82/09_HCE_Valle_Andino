@@ -1526,6 +1526,29 @@ function Help() {
           ))}
         </ul>
       </section>
+      <section className="card">
+        <h2>Unidad II</h2>
+        <ul className="guide-list">
+          {[
+            ["G8_Plan_y_matriz_de_pruebas", "G8 · Plan y matriz de pruebas"],
+            [
+              "G9_Consulta_comentada_y_papel_de_trabajo",
+              "G9 · Consulta comentada y papel de trabajo",
+            ],
+            ["G10_Ficha_de_trazabilidad", "G10 · Ficha de trazabilidad"],
+            [
+              "G11_Verificar_lo_que_propone_la_IA",
+              "G11 · Verificar lo que propone la IA",
+            ],
+          ].map(([file, title]) => (
+            <li key={file}>
+              <a href={`/guias/${file}.pdf`} target="_blank" rel="noreferrer">
+                {title} (PDF)
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
       <HistoricalAccountEvidence />
     </>
   );

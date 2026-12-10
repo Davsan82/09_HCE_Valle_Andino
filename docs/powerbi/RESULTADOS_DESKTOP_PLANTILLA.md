@@ -1,6 +1,6 @@
 # Plantilla · Resultados observados en Power BI Desktop
 
-**PLANTILLA SIN EJECUTAR.** No acredita aprobación del PBIX. Completar cuando se disponga del tablero y de Desktop.
+**PLANTILLA SIN EJECUTAR.** No acredita aprobación del PBIX. Proyecto de referencia disponible: `08_Claude/05_PowerBI/Modelos/ValleAndino.pbip` (C24, 10/12/2026). Completar en Desktop una copia por origen: Excel y PostgreSQL.
 
 ## Identificación de la prueba
 

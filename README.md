@@ -63,3 +63,9 @@ docs/                Especificación (empezar por AGENTS.md)
 | `docs/ENTREGA_CLAUDE.md` | Capturas actuales y continuidad de materiales |
 | `docs/REVISION_MANUALES_U2.md` | Conciliación real de SQL y recuentos de Power BI |
 | `docs/REVISION_GUIAS_UX.md` | Frases que actualizar en guías y guiones docentes |
+
+## Entregas de Unidad II · 10/12/2026
+
+Ayuda incorpora Unidad II con G8–G11 (copias exactas). La app independiente de la opción B está en https://app-opcion-b-valle-andino.netlify.app y su repositorio en https://github.com/Davsan82/PSMA01469_App_Auditoria_OpcionB. ZIP del aula y clave docente separados en la carpeta local 11_Aplicacion_opcion_B; la clave no se publica.
+
+Proyecto de referencia [PBIP/TMDL](docs/powerbi/ValleAndino_PBIP_v01.zip), [instrucciones C17](docs/powerbi/C17_MANUAL_V04.md) y artefactos [A1](docs/artefactos/A1_Detras_de_la_pantalla.html), [A2](docs/artefactos/A2_Tabla_a_FHIR.html) y [A5](docs/artefactos/A5_Linea_de_tiempo_A0015667.html). Formatos y pruebas offline verificados; ejecución de Power BI Desktop pendiente del docente. Ver ESTADO y ENTREGA_CLAUDE para las evidencias y la limitación de suspensión de Neon.

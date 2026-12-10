@@ -1,6 +1,6 @@
 # Preparación de la comprobación del PBIX
 
-Estado al 30/11/2026: **preparado el contraste; ejecución Desktop pendiente por falta del PBIX del caso y del motor disponible**. La segunda tanda pidió comprobar ambas rutas del manual v04; ver [C17_MANUAL_V04.md](C17_MANUAL_V04.md). No se creó un PBIX ni se instaló Desktop.
+Estado al 10/12/2026: **proyecto PBIP/TMDL de referencia entregado por C24; preparación C17 completada; ejecución Desktop pendiente del docente**. Abrir `08_Claude/05_PowerBI/Modelos/ValleAndino.pbip` y seguir [C17_MANUAL_V04.md](C17_MANUAL_V04.md). La búsqueda sin archivo descrita en los informes del 30/11 es histórica.
 
 ## Archivos preparados
 
@@ -16,7 +16,7 @@ El manual vigente encontrado es `08_Claude/02_Unidad_2/Manuales/PSMA01469_U2_T2_
 
 | Campo | Configuración del curso |
 |---|---|
-| Servidor | `ep-shiny-salad-bege1wjf.c-9.us-east-2.aws.neon.tech` |
+| Servidor | `ep-shiny-salad-bege1wjf-pooler.c-9.us-east-2.aws.neon.tech` |
 | Base / puerto | `neondb` / `5432` |
 | Cuenta | `auditor_lectura` |
 | Transporte | TLS, validando certificado |

@@ -53,7 +53,10 @@ try {
           () => document.documentElement.scrollWidth <= innerWidth,
         ),
       ).toBe(true);
-      if (route === "/ayuda")
+      if (route === "/ayuda") {
+        await expect(
+          page.getByRole("heading", { name: "Unidad II", exact: true }),
+        ).toBeVisible();
         for (const g of [
           "G1_Acceso_y_uso_de_la_HCE",
           "G2_Leer_un_recurso_FHIR",
@@ -61,6 +64,10 @@ try {
           "G4_Ingenieria_social",
           "G5_Ficha_laboratorio",
           "G6_Instrumento_seguridad",
+          "G8_Plan_y_matriz_de_pruebas",
+          "G9_Consulta_comentada_y_papel_de_trabajo",
+          "G10_Ficha_de_trazabilidad",
+          "G11_Verificar_lo_que_propone_la_IA",
         ]) {
           const href = "/guias/" + g + ".pdf";
           await expect(
@@ -76,6 +83,7 @@ try {
               .digest("hex"),
           );
         }
+      }
       checks.push({ width, route, estado: "APROBADO" });
     }
     await ctx.close();

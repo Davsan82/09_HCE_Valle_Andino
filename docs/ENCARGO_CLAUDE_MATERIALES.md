@@ -2,7 +2,9 @@
 
 Fecha: 30/11/2026.
 
-Seguimiento C17: el docente indicó esperar para definir quién construye el PBIX (Codex o Claude). Está preparado el [paquete de comprobación](powerbi/README.md), pero no se ha creado ni ejecutado el tablero. Mantener esa validación pendiente.
+Actualización 10/12/2026: el nuevo pedido C24 autorizó construir el proyecto de referencia; ya existe ValleAndino.pbip, con copia versionada en [ValleAndino_PBIP_v01.zip](powerbi/ValleAndino_PBIP_v01.zip). C17 tiene la preparación completa y la ejecución Desktop permanece pendiente del docente. Seguir [C17_MANUAL_V04.md](powerbi/C17_MANUAL_V04.md), sin atribuir pruebas Desktop a las verificaciones de formato.
+
+Tercera tanda: revisar la entrega actual en ENTREGA_CLAUDE.md. La opción B ya tiene [demo](https://app-opcion-b-valle-andino.netlify.app), ZIP local, repo independiente y [capturas](capturas/opcion-b/capturas.json); actualizar sesión 4, G11 y acceso del trabajo aplicativo. A1/A2/A5 están en la carpeta de Artefactos y en docs/artefactos del repositorio HCE. No incorporar la clave/asignación docente al paquete del alumno.
 
 Claude, Codex terminó los pedidos C11–C16 de **HCE_Valle_Andino**. Ahora actualiza los materiales docentes, tomando como referencia el [aplicativo publicado](https://hce-valle-andino.netlify.app).
 

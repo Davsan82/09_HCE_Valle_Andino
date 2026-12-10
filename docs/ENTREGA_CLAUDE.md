@@ -1,4 +1,9 @@
-# Entrega visual a Claude · 30/11/2026
+# Entrega a Claude · actualización 10/12/2026
+
+**Estado actual · 10/12/2026:** tercera tanda ejecutada en orden C25 → C22 → C24 → C23 → C17. C25/C22/C24/C23 HECHOS; C17 preparado y pendiente de validación humana en Desktop. C21: Neon rechazó el ajuste de suspensión autorizado para diciembre (HTTP 412, restricción de cuenta). El detalle de cada entrega y sus límites está al final de este documento.
+
+Entregas revisables: [PBIP de referencia](powerbi/ValleAndino_PBIP_v01.zip), [preparación C17](powerbi/C17_MANUAL_V04.md), [A1](artefactos/A1_Detras_de_la_pantalla.html), [A2](artefactos/A2_Tabla_a_FHIR.html), [A5](artefactos/A5_Linea_de_tiempo_A0015667.html), [capturas opción B](capturas/opcion-b/capturas.json). Demo opción B: https://app-opcion-b-valle-andino.netlify.app. Los informes anteriores conservan su contexto histórico.
+
 
 **Mensaje de trabajo para Claude:** [ENCARGO_CLAUDE_MATERIALES.md](ENCARGO_CLAUDE_MATERIALES.md). Contiene el encargo completo para corregir manuales, guías y capturas de los materiales.
 
@@ -118,3 +123,59 @@ Para las clases: host pooled y entrega privada de contraseña descritos en CLASE
 ## Publicación comprobada de la segunda tanda · 30/11/2026
 
 Código `d41cece` publicado en Netlify: seguro `6b0df41635e82236b02bb4fe` y laboratorio `6b0df416d0ae95120effe344`, ambos ready. Verificación en producción aprobada: Ayuda/Panel docente a 320/390/1600 px; enlaces G1–G6 descargables, firma PDF y SHA-256 iguales a las copias públicas; sin desbordamiento. Lab devuelve 401 con Basic válido y permanece pausado. Evidencia local: `artifacts/verificacion-materiales.json` y `artifacts/segunda-tanda-despliegues.json`. C21 y C17 conservan los pendientes descritos; no se declara suspensión desactivada ni ejecución de Desktop.
+
+## C21 · Autorización de diciembre y límite de cuenta · 10/12/2026
+
+El docente autorizó mantener exclusivamente main activo todo diciembre de 2026 y restaurar la configuración al terminar el mes. Se programó la restauración para el 01/01/2027 a las 00:00 de Lima (automatización `e1d3e7a9-4ba9-4c8c-a8ea-b84fdf938307`), pero Neon rechazó aplicar suspend_timeout_seconds=-1: **HTTP 412, modifying the suspend interval is not permitted on this account**. Se confirmó que el endpoint conserva suspend_timeout_seconds=0 y se pausó la automatización porque no hay ajuste que restaurar. No se cambió el plan ni se activaron cargos. La autorización ya está concedida; el impedimento actual es la capacidad de la cuenta, no falta de permiso del docente.
+
+## C25 · Guías Unidad II · 10/12/2026
+
+Nueva sección Unidad II en Ayuda con G8/G9/G10/G11; copias exactas sin modificar originales.
+
+| Original | Copia pública | SHA-256 |
+|---|---|---|
+| `PSMA01469_U2_S3_G8_Plan_y_matriz_de_pruebas.pdf` | `G8_Plan_y_matriz_de_pruebas.pdf` | `d07d434713c35ef12cbc6303f940b9c192bfd907c792dc575c67abc2f954b8b8` |
+| `PSMA01469_U2_S3_G9_Consulta_comentada_y_papel_de_trabajo.pdf` | `G9_Consulta_comentada_y_papel_de_trabajo.pdf` | `289df0d5fa77b870c835b55b53fb61a927873b0368281825d6ee7bfb3034d9ee` |
+| `PSMA01469_U2_S4_G10_Ficha_de_trazabilidad.pdf` | `G10_Ficha_de_trazabilidad.pdf` | `3d4ced0374518af649682a189b46817fe50a0581854f7a28058ca1f151a681a0` |
+| `PSMA01469_U2_S4_G11_Verificar_lo_que_propone_la_IA.pdf` | `G11_Verificar_lo_que_propone_la_IA.pdf` | `034a2b50feafb4fd63d2d9c5af02bbc86035fe1f8e00633f781395e4fb6b21c0` |
+
+## C22 · Opción B entregada · 10/12/2026
+
+Repositorio privado independiente: https://github.com/Davsan82/PSMA01469_App_Auditoria_OpcionB (main, 2d19d0c). Demostración publicada y verificada HTTP 200: https://app-opcion-b-valle-andino.netlify.app (deploy 6b1ae7a0c51805d15cc4e534, ready).
+
+ZIP para el aula: `08_Claude/11_Aplicacion_opcion_B/PSMA01469_App_OpcionB_v01.zip`, 17 archivos, SHA-256 `68b6c309598ceaca9cf45e87700fb730fec0d3f21ab6071ea8eaed8464b1f49a`. Sin Excel, credenciales ni carpeta docente. Doble clic en index.html; las bibliotecas están incluidas y las cargas quedan en el navegador. Para registrar la huella real de reglas.js el usuario selecciona ese archivo en el control de evidencia.
+
+Aceptación: 22 casos, una falla sembrada por regla; corregir cada regla deja las otras cinco fallas; todas corregidas: 22/22. Control 2022: 93,84 / 87,04 / 95,86 / 75,26 %, U060 histórico 78 y completo 176. Conciliación de siete tablas con/sin incremento, duplicado rechazado, denominador cero Sin datos, evidencia JSON y CSV verificados. Sin publicar respuestas de indicadores 2024/2025.
+
+Pruebas reales file:// sin conexión: Chrome for Testing 149.0.7827.55 (3.731 ms), Firefox 159.0 (6.666 ms), Edge 158.0.4370.61 (5.205 ms), histórico y cálculo <10 s en esta computadora. Cero HTTP y cero errores JS; anchuras 390, 1366 y 1920, sin desborde. Versiones concretas registradas: no se afirma una certificación para futuras versiones. Pruebas de terminal equivalentes a las del botón.
+
+Clave y asignación quedan exclusivamente fuera del repositorio/ZIP/demo, en `11_Aplicacion_opcion_B/docente/CLAVE_DOCENTE.md` y `ASIGNACION.md`. No incorporarlas al aula. Capturas para Claude: `11_Aplicacion_opcion_B/capturas/capturas.json` y cinco PNG (panel, tarjetas 2022, excepciones R2 y pruebas antes/después de ajustar R2). Actualizar sesión 4, G11 y forma de acceso del trabajo aplicativo usando estas evidencias; no se editaron sus originales.
+
+## C24 · Proyecto de referencia Power BI · 10/12/2026
+
+Entregado `08_Claude/05_PowerBI/Modelos/ValleAndino.pbip` con TMDL, consultas Excel/PostgreSQL, siete relaciones, quince medidas, columnas de alertas y `completa` del paso 15. Cuatro páginas PBIR con tarjetas, filtros de excepciones y matriz. Sin credenciales, caché ni datos cargados. Instrucciones y huellas en LEEME.md y SHA256.json del mismo directorio.
+
+Formato comprobado con el deserializador oficial TMDL de Microsoft 19.84.1 (10 tablas/7 relaciones/15 medidas) y 37 JSON contra esquemas oficiales. La ruta PostgreSQL no anexa Excel; la ruta Excel tiene incremento opcional una sola vez y detiene duplicados. No se ejecutó el motor M/DAX ni Desktop; la prueba funcional y el renderizado permanecen para C17. La plantilla de resultados está copiada junto al PBIP, sin declarar pruebas aprobadas. No se editaron los manuales.
+
+## C23 · A1, A2 y A5 · 10/12/2026
+
+Entregados los tres HTML autocontenidos en `08_Sesiones_sincronicas/Artefactos/`: A1_Detras_de_la_pantalla.html, A2_Tabla_a_FHIR.html y A5_Linea_de_tiempo_A0015667.html. No requieren servidor, fuentes externas ni red. Se conservaron paleta y estilo de A3/A4 con tipografías locales; A3/A4 y las guías no fueron modificados.
+
+A1 permite explorar capas y recorrer ida/respuesta; A2 reproduce el JSON de G2, relaciona campos al enfocar/pasar el cursor y conserva las cuatro referencias; A5 conserva los tres eventos, IP/sesión exactas y plazos 32 min / 10 h. Distingue eventos de accesos de los campos validado/notificado/cierre, sin inventar eventos históricos adicionales. Incluye preguntas con retroalimentación.
+
+Aceptación: nueve recorridos file:// offline (Chrome 149, Firefox 159, Edge 158); cero solicitudes HTTP y errores JS; teclado, controles y JSON comprobados; anchuras 390/1366/1920 sin desborde. Axe-core 4.10.3: cero violaciones detectadas WCAG A/AA en claro/oscuro; comprobación automatizada que no sustituye una evaluación humana integral. Capturas revisadas visualmente y resultados conservados para continuidad.
+
+## C17 · Preparación final para el docente · 10/12/2026
+
+HECHA la preparación de esta tanda: existe el PBIP de C24, con LEEME, inventario SHA-256 y RESULTADOS_DESKTOP_PLANTILLA.md junto al proyecto. Procedimiento actualizado en docs/powerbi/C17_MANUAL_V04.md. El docente dispone de dos rutas separadas (Excel con/sin incremento y PostgreSQL sin anexado), controles 2022, `completa` del paso 15 y conciliación por alcance.
+
+**C17 global permanece EN CURSO: actualización y validación en Desktop NO EJECUTADAS.** No se rellenaron resultados observados con valores de referencia. No se encontró proceso ni ejecutable en las dos rutas estándar comprobadas. La falta anterior del archivo quedó resuelta; queda la comprobación humana del motor y sus visuales. No se modificaron los manuales.
+
+### Evidencias versionadas de la tercera tanda
+
+- `docs/verificaciones/`: aceptación de reglas, navegadores y accesibilidad de la opción B; estructura Power BI.
+- `docs/capturas/opcion-b/` y `docs/capturas/artefactos-c23/`: capturas y manifiestos/resultados. Opción B: axe AA sin violaciones detectadas antes y después de cargar histórico/probar reglas (Chrome), además del recorrido offline en tres navegadores.
+- `docs/artefactos/`: copias exactas de A1/A2/A5 y SHA256.json.
+- `docs/powerbi/ValleAndino_PBIP_v01.zip`: copia completa sin datos del proyecto externo de C24; SHA-256 `7d78015ed9974492aaf8e6c56e8eb02824224e84ac176a5bf35eefc5e780ca32`. Incluye instrucciones y plantilla no ejecutada.
+
+No se publican la clave docente, datos de alumnos ni respuestas de los indicadores reservados de 2024/2025. Los modelos sin datos y las vistas de 2022 no resuelven esos ejercicios por adelantado.

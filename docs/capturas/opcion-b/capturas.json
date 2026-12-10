@@ -1,0 +1,45 @@
+{
+  "fecha": "2026-12-10T17:53:35.998Z",
+  "viewport": {
+    "width": 1600,
+    "height": 900
+  },
+  "deviceScaleFactor": 2,
+  "nota": "Sin respuestas de 2024/2025 ni datos de alumnos; capturas de regiones para lectura en materiales.",
+  "capturas": [
+    {
+      "archivo": "01_panel_control.png",
+      "origen": "file:///E:/Docencia/Continental/Auditoria%20en%20Salud/08_Claude/11_Aplicacion_opcion_B/app/index.html",
+      "fecha": "2026-12-10T17:52:46.960Z",
+      "perfil": "Datos de prueba del kit, filtro 2022",
+      "sha256": "b9d961f880daeefd69608c7a24245068776d1c3383c8f030babfacb0ca3b8caa"
+    },
+    {
+      "archivo": "02_indicadores_2022.png",
+      "origen": "file:///E:/Docencia/Continental/Auditoria%20en%20Salud/08_Claude/11_Aplicacion_opcion_B/app/index.html",
+      "fecha": "2026-12-10T17:52:47.131Z",
+      "perfil": "Datos de prueba del kit, filtro 2022",
+      "sha256": "d4382b6a01f0f0e40008b665659509953f69dbf8eb5a92fa0b3530c366dd344e"
+    },
+    {
+      "archivo": "03_excepciones_R2.png",
+      "origen": "file:///E:/Docencia/Continental/Auditoria%20en%20Salud/08_Claude/11_Aplicacion_opcion_B/app/index.html",
+      "fecha": "2026-12-10T17:52:47.595Z",
+      "perfil": "Datos de prueba del kit, filtro 2022",
+      "sha256": "c11a0c2a50483d1bdb78a6d3cae59e45ac2d3cc3580bde29c3a97447fbe4ab89"
+    },
+    {
+      "archivo": "04_probar_reglas_antes.png",
+      "origen": "file:///E:/Docencia/Continental/Auditoria%20en%20Salud/08_Claude/11_Aplicacion_opcion_B/app/index.html",
+      "fecha": "2026-12-10T17:52:47.905Z",
+      "perfil": "Datos de prueba del kit, filtro 2022",
+      "sha256": "bf7221032c83e641c49bfff40bd179464c973da641640335eb36b39f61c25789"
+    },
+    {
+      "archivo": "05_probar_reglas_R2_ajustada.png",
+      "origen": "Copia local de comprobación con ajuste R2; no incluida en paquete del alumno",
+      "fecha": "2026-12-10T17:53:35.776Z",
+      "sha256": "a106fe0c4342dc1ef0f7700e99ff2bce50ac4c634898fee4975c311e5caffce7"
+    }
+  ]
+}

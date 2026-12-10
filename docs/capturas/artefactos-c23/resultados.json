@@ -1,0 +1,122 @@
+{
+  "fecha": "2026-12-10T18:05:56.382Z",
+  "results": [
+    {
+      "browser": "Chrome",
+      "version": "149.0.7827.55",
+      "file": "A1_Detras_de_la_pantalla.html",
+      "offline": true,
+      "widths": [
+        390,
+        1366,
+        1920
+      ],
+      "axeAA": "0 violaciones detectadas (claro/oscuro)",
+      "keyboard": true
+    },
+    {
+      "browser": "Chrome",
+      "version": "149.0.7827.55",
+      "file": "A2_Tabla_a_FHIR.html",
+      "offline": true,
+      "widths": [
+        390,
+        1366,
+        1920
+      ],
+      "axeAA": "0 violaciones detectadas (claro/oscuro)",
+      "keyboard": true
+    },
+    {
+      "browser": "Chrome",
+      "version": "149.0.7827.55",
+      "file": "A5_Linea_de_tiempo_A0015667.html",
+      "offline": true,
+      "widths": [
+        390,
+        1366,
+        1920
+      ],
+      "axeAA": "0 violaciones detectadas (claro/oscuro)",
+      "keyboard": true
+    },
+    {
+      "browser": "Firefox",
+      "version": "159.0",
+      "file": "A1_Detras_de_la_pantalla.html",
+      "offline": true,
+      "widths": [
+        390,
+        1366,
+        1920
+      ],
+      "axeAA": "0 violaciones detectadas (claro/oscuro)",
+      "keyboard": true
+    },
+    {
+      "browser": "Firefox",
+      "version": "159.0",
+      "file": "A2_Tabla_a_FHIR.html",
+      "offline": true,
+      "widths": [
+        390,
+        1366,
+        1920
+      ],
+      "axeAA": "0 violaciones detectadas (claro/oscuro)",
+      "keyboard": true
+    },
+    {
+      "browser": "Firefox",
+      "version": "159.0",
+      "file": "A5_Linea_de_tiempo_A0015667.html",
+      "offline": true,
+      "widths": [
+        390,
+        1366,
+        1920
+      ],
+      "axeAA": "0 violaciones detectadas (claro/oscuro)",
+      "keyboard": true
+    },
+    {
+      "browser": "Edge",
+      "version": "158.0.4370.61",
+      "file": "A1_Detras_de_la_pantalla.html",
+      "offline": true,
+      "widths": [
+        390,
+        1366,
+        1920
+      ],
+      "axeAA": "0 violaciones detectadas (claro/oscuro)",
+      "keyboard": true
+    },
+    {
+      "browser": "Edge",
+      "version": "158.0.4370.61",
+      "file": "A2_Tabla_a_FHIR.html",
+      "offline": true,
+      "widths": [
+        390,
+        1366,
+        1920
+      ],
+      "axeAA": "0 violaciones detectadas (claro/oscuro)",
+      "keyboard": true
+    },
+    {
+      "browser": "Edge",
+      "version": "158.0.4370.61",
+      "file": "A5_Linea_de_tiempo_A0015667.html",
+      "offline": true,
+      "widths": [
+        390,
+        1366,
+        1920
+      ],
+      "axeAA": "0 violaciones detectadas (claro/oscuro)",
+      "keyboard": true
+    }
+  ]
+}

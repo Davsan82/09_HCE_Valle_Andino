@@ -1,24 +1,14 @@
-# C17 · Preparación y límites de la comprobación v04
+# C17 · Validación Desktop preparada · 10/12/2026
 
-30/11/2026. **Comprobación del PBIX en Desktop: NO EJECUTADA.** Se renovó la búsqueda en `08_Claude/` de PBIX/PBIP/PBIT sin encontrar un tablero del caso. El inventario de aplicaciones de Windows no devolvió Power BI Desktop; tampoco se encontró un proceso o ejecutable en las rutas estándar. No se creó un tablero distinto para presentarlo como si fuera el solicitado.
+**Preparación solicitada: HECHA. Ejecución de Power BI Desktop: NO EJECUTADA.** C24 creó un proyecto nuevo de referencia a pedido del docente. Ya no falta el archivo: `08_Claude/05_PowerBI/Modelos/ValleAndino.pbip`. No se ha abierto ni actualizado en Desktop. En este equipo no hay proceso PBIDesktop y no apareció ejecutable en las rutas estándar comprobadas; no se afirma haber probado el motor.
 
-Se leyó `PSMA01469_U2_T2_Manual_PowerBI_v04_alumno.docx` sin modificarlo. Las comprobaciones siguientes distinguen revisión del material, fuentes disponibles y ejecución real del motor.
+1. Copiar toda la carpeta Modelos y conservar PBIP, Report y SemanticModel juntos. Leer LEEME.md. Mantener SHA256.json como inventario previo.
+2. Abrir ValleAndino.pbip en Desktop y registrar versión, responsable, fecha y copia de trabajo. Si se habilitan opciones PBIP/TMDL/PBIR, reiniciar antes de abrir.
+3. Crear dos copias: Excel y PostgreSQL. Completar una copia independiente de RESULTADOS_DESKTOP_PLANTILLA.md por origen.
+4. Excel: configurar RutaBase, Incluir2025=false, actualizar y conciliar. Luego configurar RutaInc, Incluir2025=true y actualizar una vez. Registrar claves distintas, huérfanos y ausencia de duplicados. PostgreSQL: Fuente=PostgreSQL, credencial auditor_lectura en el diálogo del origen y TLS; no anexar incremento. Segmentar 2022–2024 para comparar el histórico.
+5. En ambos orígenes: 2022 sin servicio debe dar 93,84 / 87,04 / 95,86 / 75,26 %, con sus numeradores/denominadores. Comprobar que Calendario filtre accesos y resultados por inicio de atención y que las siete relaciones sean N:1 de filtro único.
+6. Verificar Power Query atenciones[completa] lógica, fórmula del paso 15 y tabla visual completa=FALSE. Contrastar filas con Total Atenciones − Atenciones Completas. Verificar notificación/receptor y límites inclusivos con redondeo al segundo, nulos y denominador cero.
+7. Conciliar con/sin 2025 siguiendo la plantilla; U060: 78/176. Validar autorizaciones previas, tablas de excepciones, filtros y matriz. Sincronizar segmentaciones en las cuatro páginas. Registrar renderizado y campos observados, no sustituirlos por los esperados.
+8. Guardar PBIX de trabajo localmente, huella y evidencias; documentar discrepancias y segunda prueba. No publicar resultados de indicadores 2024/2025 ni credenciales o caché con datos.
 
-| Aspecto solicitado | Qué se pudo revisar | Qué falta en Desktop |
-|---|---|---|
-| Ruta Excel | Existen los archivos `PSMA01469_Base_2022_2024.xlsx` y `PSMA01469_Incremento_2025.xlsx` en `05_PowerBI/Caso_IPRESS/`. El manual diferencia histórico, incremento y anexado de los pasos 19–20 | Abrir el PBIX de esa ruta, resolver sus orígenes, actualizar, comprobar tipos, anexado único y modelo |
-| Variante PostgreSQL | El manual indica importar las siete tablas de ipress_sim y omitir los pasos 19–20 porque Neon ya incluye 2025. Conexión del lector verificada en C19/C21, incluido TLS verify-full | Abrir el PBIX PostgreSQL, comprobar consultas Power Query y actualización sin anexar el Excel |
-| Columna `completa`, paso 15 | La expresión escrita es `[diagnostico_codigo] <> null and [plan_registrado] = true and [firma_usuario_id] <> null`, de tipo lógico. Su condición corresponde a la regla SQL del caso. Se ejecutó el contraste lógico con el lector en solo lectura, sin publicar valores del ejercicio | Ejecutar esa expresión en Power Query, verificar tipo, filtro FALSE y filas de la tabla visual; no se certifica aquí comportamiento del motor M |
-| Conciliación histórica y completa | Los valores de control y los filtros del manual distinguen 2022–2024 de todo el histórico. C19 verificó los SELECT históricos; C21 confirmó la lectura concurrente. La referencia preparada de 21 controles sigue disponible | Comparar los valores DAX observados en ambas rutas, con filtros equivalentes, contra la referencia SQL |
-
-No se importaron los Excel ni se ejecutó Power Query, DAX o visualizaciones. La existencia de fuentes, la revisión lógica y la consulta PostgreSQL no demuestran que un PBIX actualice correctamente.
-
-## Prueba pendiente cuando esté disponible el tablero
-
-1. Identificar el PBIX real y su versión. Si se construye uno nuevo, registrar quién lo construyó y esa condición antes de validarlo.
-2. Disponer de Power BI Desktop y registrar su versión.
-3. Comprobar ambas rutas por separado: Excel histórico + incremento y PostgreSQL ya completo, sin anexado adicional.
-4. Completar la [plantilla de resultados](RESULTADOS_DESKTOP_PLANTILLA.md), incluidas las cuatro tasas de 2022, recuentos con/sin 2025 y el filtro de fila `completa=FALSE`.
-5. Conservar las incógnitas de 2024 como ejercicio; no publicar sus respuestas en el informe de continuidad.
-
-Hasta entonces, C17 permanece EN CURSO por falta del archivo y del motor de ejecución. El [paquete de preparación](README.md) no es un PBIX ni un certificado de aprobación de Desktop.
+La definición TMDL se deserializó con el lector oficial de Microsoft y los JSON se validaron contra sus esquemas. Estas son comprobaciones de formato y referencias, **no pruebas de M/DAX, actualización ni renderizado**. La ejecución humana mantiene C17 EN CURSO; no debe cerrarse por el solo hecho de entregar este proyecto. La preparación del último pedido sí queda completada.

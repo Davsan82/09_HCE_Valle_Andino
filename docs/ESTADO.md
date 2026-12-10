@@ -459,3 +459,11 @@ Modelo de referencia actualizado sin datos ni credenciales, con fuentes separada
 ## C21 · Resultado del nuevo intento · 10/12/2026
 
 La autorización cubre diciembre. Además del HTTP 412 histórico de Neon, la revisión automática rechazó este intento de `suspend_timeout_seconds=-1` porque es persistente y no tiene caducidad nativa; también rechazó el intento con restauración programada. No se aplicó el ajuste. Automatización de enero nuevamente pausada; no hay cambio que restaurar. No se cambiaron datos, permisos de escritura ni plan. C21 permanece EN CURSO.
+
+## Verificación de publicación y acceso · 10/12/2026
+
+Entrega 94f2a8e publicada: Netlify seguro 6b1b00f7abd74f78114b8635 y laboratorio 6b1b00f7a1f7c873044f45d4, ambos ready. Prueba real de /ayuda y /docente a 320/390/1600 px aprobada; diez PDF descargables y hashes conformes, incluida la G11 vigente. La cuenta y las sesiones docentes temporales se eliminaron. Lab sigue pausado, respuesta 401. Evidencia renovada: docs/verificaciones/materiales-netlify.json.
+
+La cuenta auditor_lectura del archivo privado conecta correctamente a main mediante el host pooled, con BEGIN READ ONLY y TLS verify-full/certificado validado. Evidencia sin secretos: docs/verificaciones/acceso-lector-main.json. Esta prueba independiente confirma la vigencia de la cuenta; no acredita la autenticación en el formulario de Power BI Desktop, que sigue pendiente. El control remoto no consiguió registrar su campo protegido. No se usaron credenciales del propietario ni se alteraron datos de main.
+
+C26 queda HECHO; C17 y C21 conservan únicamente los pendientes detallados en esta revisión. Claude debe renovar las imágenes de opción B que usa en G11 y sesión 4 con las cinco capturas nuevas; no debe incluir la clave docente en el paquete del alumno.

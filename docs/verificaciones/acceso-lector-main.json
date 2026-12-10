@@ -1,0 +1,10 @@
+{
+  "fecha": "2026-12-10T19:45:38.812Z",
+  "host": "ep-shiny-salad-bege1wjf-pooler.c-9.us-east-2.aws.neon.tech",
+  "usuario": "auditor_lectura",
+  "transaccion": "BEGIN READ ONLY",
+  "TLS": "verify-full",
+  "certificado_validado": true,
+  "conexion_SQL": "CONFORME",
+  "PowerBI_Desktop": "PENDIENTE; prueba de conexión independiente del formulario"
+}

@@ -1,5 +1,5 @@
 {
-  "fecha": "2026-12-10T19:04:09.413Z",
+  "fecha": "2026-12-10T19:48:24.384Z",
   "casos": 22,
   "fallos_sembrados": 6,
   "corregidas": 22,
@@ -16,5 +16,5 @@
     "historico": 78,
     "completo": 176
   },
-  "ms_suite_lecturas_y_calculos_repetidos": 24938
+  "ms_suite_lecturas_y_calculos_repetidos": 8139
 }

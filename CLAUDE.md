@@ -22,3 +22,5 @@ C23 entrega A1/A2/A5 autocontenidos en 08_Sesiones_sincronicas/Artefactos; copia
 C21: autorización recibida para todo diciembre de 2026. Neon rechazó desactivar la suspensión con HTTP 412 por restricción de cuenta; no es falta de autorización. No se aplicó el cambio ni se activaron cargos. Restauración de enero pausada porque no hay cambio que restaurar. C21 sigue EN CURSO por esa limitación de Neon. Pooling/40 conexiones y timeout de 60 s ya comprobados.
 
 C26 HECHO (app 51139b0, reglas 1.0.1): renovar las cinco capturas de opción B en G11 y sesión 4; carpeta docs/capturas/opcion-b/. PDF G11 actual copiado exactamente en /ayuda; hash vigente y resultados en ENTREGA_CLAUDE. La clave docente permanece privada. C21 sigue sin cambio: este intento fue rechazado por revisión automática por la persistencia del ajuste sin caducidad nativa; restauración de enero pausada.
+
+Encargo vigente tras la revalidación de C26: [docs/PROMPT_CLAUDE_C26.md](docs/PROMPT_CLAUDE_C26.md). Renovar materiales con las cinco capturas ya entregadas y devolver una lista de pendientes verificables.

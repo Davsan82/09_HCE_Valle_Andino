@@ -1,0 +1,15 @@
+{
+  "fecha": "2026-12-10T19:50:08.948Z",
+  "C26": "HECHO",
+  "G11_http": 200,
+  "G11_exacta": true,
+  "G11_sha256": "2afeff50fc285058ad42c62eef5a6afb68ede6ea5a5a936d8ba4c816df25be5a",
+  "ZIP_17_archivos_exactos": true,
+  "clave_UTF8": true,
+  "aceptacion_corregida": "22/22",
+  "U060": [
+    78,
+    176
+  ],
+  "prompt": "docs/PROMPT_CLAUDE_C26.md"
+}

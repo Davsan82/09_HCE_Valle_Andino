@@ -67,3 +67,5 @@ Pedido del 30/11/2026: mostrar login e inicio en computadora y celular y actuali
 
 
 Orden sugerido 30/11/2026: C11 → C13 → C14 → C15 → C16 → C12 (cuando G1 exista). Segunda tanda: C18 → C20 → C19 → C21 → C17. Tercera tanda: C25 → C22 → C24 → C23 → C17. Al terminar cada pedido, actualizar su estado aquí, `docs/ESTADO.md` y `docs/ENTREGA_CLAUDE.md`. Las revisiones C14 y C15 solo escriben informes en `docs/`; no modifican archivos de `08_Claude` fuera de `09_HCE_Valle_Andino`.
+
+C26 revalidado el 10/12/2026 a pedido del docente: aceptación repetida conforme y estado HECHO ratificado. Prompt para Claude en [PROMPT_CLAUDE_C26.md](PROMPT_CLAUDE_C26.md); detalles en ESTADO y ENTREGA_CLAUDE.

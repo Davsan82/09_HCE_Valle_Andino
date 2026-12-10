@@ -16,3 +16,11 @@ La ruta Excel actualizó datos en Desktop, mostró los cuatro controles de 2022 
 Power BI Desktop actualizó el origen PostgreSQL de Neon main. El PBIX quedó guardado y se reabrió en una instancia nueva. El modelo reabierto conserva Fuente=PostgreSQL y los datos importados. Conciliación conforme: 26.000 atenciones y 78.000 accesos, controles de 2022 93,84 / 87,04 / 95,86 / 75,26 %, y U060 78 en el histórico / 176 con el incremento. Se usó la conexión PostgreSQL existente.
 
 Archivo local: `08_Claude/05_PowerBI/ValleAndino_Neon/ValleAndino_Final.pbix`. SHA-256: `997cf52c1ec20616f3e1f9388c874846e0e4fd2ab622757ea3fc661fc31429d0`. El archivo contiene el modelo importado y se conserva localmente.
+
+## C17 · Ajustes del cotejo editorial · 10/12/2026
+
+La versión vigente de `08_Claude/05_PowerBI/ValleAndino_Neon/ValleAndino_Final.pbix` tiene SHA-256 `270d49985a1e12a9e35db0a95a509ff5dd403fb5024d7a3f79c455ba87e482c0`. Se actualizó en Desktop desde PostgreSQL de Neon y se reabrió la exportación en una instancia nueva. El motor DAX y los filtros guardados confirmaron Año = 2022, sin selección de Servicio, con completitud 93,84 %, cierre oportuno 87,04 %, trazabilidad 95,86 % y notificación oportuna 75,26 %. La tarjeta «Accesos tras la baja» devuelve 0 en ese contexto.
+
+Las cuatro páginas tienen un subtítulo con espacio propio. «Seguimiento 2025» incluye las dos matrices del paso 18, con el año en columnas, las medidas en filas y las columnas de totales desactivadas. La matriz de recuentos contiene las siete medidas del manual. El año inicial es 2022 y puede seleccionarse otro desde la segmentación.
+
+Las cuatro capturas de `05_PowerBI/capturas_2022/` requieren renovación por el cambio en encabezados y filtros. Trazabilidad y accesos incorpora el cero y Seguimiento 2025 incorpora el nuevo diseño de matrices.

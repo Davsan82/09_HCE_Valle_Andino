@@ -77,6 +77,8 @@ C26 revalidado el 10/12/2026 a pedido del docente: aceptación repetida conforme
 - Sesión 4 (PPTX/PDF) y guía del trabajo aplicativo v04 (más copia del kit) actualizadas. Previos en _antecedentes/Previos_2026-12-10_C26.
 - Publicación de la nueva G11 verificada en Netlify (HTTP 200 y SHA-256 idéntico al original). PDF en c529948. Huella vigente y evidencia en ENTREGA_CLAUDE.md.
 
+- La descarga de la G11 en producción se comprobó nuevamente después de subir el cotejo editorial. Netlify devolvió HTTP 200 y el mismo SHA-256 que el original.
+
 ### C17 · Cotejo editorial de Claude con el PBIX final (10/12/2026)
 - PBIX final revisado sin modificarlo (SHA-256 997cf52c… sin cambios). Páginas: Calidad documental, Trazabilidad y accesos, Laboratorio, Seguimiento 2025; segmentaciones Calendario[Anio] y servicios[nombre] en las cuatro; tabla de calidad filtrada con atenciones[completa] = Falso (paso 15). Con 2022 y sin servicio: 93,84 / 87,04 / 95,86 / 75,26 %, conformes.
 - Manual Power BI v04 y su copia del kit actualizados: ficha sin «pendiente», tarjetas y columnas de tablas alineadas con el PBIX, gráficos extra como opcionales, figura de Calidad documental 2022. Sesión 4: diapositiva «El tablero de referencia con 2022». Capturas para alumnos en 05_PowerBI/capturas_2022/.
@@ -86,3 +88,4 @@ C26 revalidado el 10/12/2026 a pedido del docente: aceptación repetida conforme
   3. Seguimiento 2025: la matriz no tiene «Cambiar valores a filas» y muestra columnas de total; el manual (paso 18) pide valores en filas y una segunda matriz de recuentos.
   4. Tarjeta «Accesos tras la baja» muestra «(En blanco)» en 2022 (sin casos ese año). Valorar formato que muestre 0 para recuentos.
   5. Formato numérico en inglés (5,000 / 93.84%) por la configuración regional de Desktop; el manual usa 93,84 %.
+- Codex aplicó las observaciones 1–4 al PBIX local. Se verificaron la reapertura, la selección inicial y los cuatro controles de 2022. La huella vigente y las capturas por renovar figuran en [REVISION_DOCENTE_DESKTOP.md](powerbi/REVISION_DOCENTE_DESKTOP.md).

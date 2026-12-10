@@ -484,3 +484,9 @@ Archivo local: `08_Claude/05_PowerBI/ValleAndino_Neon/ValleAndino_Final.pbix`. S
 La revisión final de Claude de la guía G11 «Verificar lo que propone la IA» está disponible en [Ayuda](https://hce-valle-andino.netlify.app/ayuda), bajo Unidad II. Se copió el original `PSMA01469_U2_S4_G11_Verificar_lo_que_propone_la_IA.pdf` sin editarlo. La copia del repositorio, la del build y la [descarga de Netlify](https://hce-valle-andino.netlify.app/guias/G11_Verificar_lo_que_propone_la_IA.pdf) coinciden con el original. HTTP 200, PDF de 521.604 bytes y SHA-256 `54027604ec5f45bbf5a609fef0982c6ea4902bcae89744cb45c70d3a525bcfc5`.
 
 Commit del PDF `c529948`. Despliegue de producción `6b1b13c3bd4106010afd3867`. Esta huella reemplaza a la de la copia anterior para la entrega vigente de C26.
+
+## C17 · Ajustes del cotejo editorial aplicados · 10/12/2026
+
+PBIX local corregido y reabierto con Año = 2022 y Servicio sin selección en las cuatro páginas. Controles de 2022 conformes. Se ampliaron los subtítulos, se incorporaron las dos matrices del paso 18 con medidas en filas y sin columnas de totales, y la tarjeta «Accesos tras la baja» devuelve 0. La huella de la versión vigente está en [REVISION_DOCENTE_DESKTOP.md](powerbi/REVISION_DOCENTE_DESKTOP.md). Queda renovar las cuatro capturas de `05_PowerBI/capturas_2022/`.
+
+C21 continúa abierto. Neon rechazó el cambio de suspensión con HTTP 412 por una restricción de la cuenta.

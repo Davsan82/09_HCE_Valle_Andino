@@ -224,3 +224,9 @@ Demo de opción B comprobada nuevamente: carga del histórico, 16/22 iniciales, 
 Power BI Desktop actualizó el origen PostgreSQL de Neon main. El PBIX quedó guardado y se reabrió en una instancia nueva. El modelo reabierto conserva Fuente=PostgreSQL y los datos importados. Conciliación conforme: 26.000 atenciones y 78.000 accesos, controles de 2022 93,84 / 87,04 / 95,86 / 75,26 %, y U060 78 en el histórico / 176 con el incremento. Se usó la conexión PostgreSQL existente.
 
 Archivo local: `08_Claude/05_PowerBI/ValleAndino_Neon/ValleAndino_Final.pbix`. SHA-256: `997cf52c1ec20616f3e1f9388c874846e0e4fd2ab622757ea3fc661fc31429d0`. El archivo contiene el modelo importado y se conserva localmente.
+
+## G11 editorial publicada en Ayuda · 10/12/2026
+
+La revisión final de Claude de la guía G11 «Verificar lo que propone la IA» está disponible en [Ayuda](https://hce-valle-andino.netlify.app/ayuda), bajo Unidad II. Se copió el original `PSMA01469_U2_S4_G11_Verificar_lo_que_propone_la_IA.pdf` sin editarlo. La copia del repositorio, la del build y la [descarga de Netlify](https://hce-valle-andino.netlify.app/guias/G11_Verificar_lo_que_propone_la_IA.pdf) coinciden con el original. HTTP 200, PDF de 521.604 bytes y SHA-256 `54027604ec5f45bbf5a609fef0982c6ea4902bcae89744cb45c70d3a525bcfc5`.
+
+Commit del PDF `c529948`. Despliegue de producción `6b1b13c3bd4106010afd3867`. Esta huella reemplaza a la de la copia anterior para la entrega vigente de C26.

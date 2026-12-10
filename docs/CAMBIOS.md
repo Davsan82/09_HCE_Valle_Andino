@@ -69,3 +69,10 @@ Pedido del 30/11/2026: mostrar login e inicio en computadora y celular y actuali
 Orden sugerido 30/11/2026: C11 → C13 → C14 → C15 → C16 → C12 (cuando G1 exista). Segunda tanda: C18 → C20 → C19 → C21 → C17. Tercera tanda: C25 → C22 → C24 → C23 → C17. Al terminar cada pedido, actualizar su estado aquí, `docs/ESTADO.md` y `docs/ENTREGA_CLAUDE.md`. Las revisiones C14 y C15 solo escriben informes en `docs/`; no modifican archivos de `08_Claude` fuera de `09_HCE_Valle_Andino`.
 
 C26 revalidado el 10/12/2026 a pedido del docente: aceptación repetida conforme y estado HECHO ratificado. Prompt para Claude en [PROMPT_CLAUDE_C26.md](PROMPT_CLAUDE_C26.md); detalles en ESTADO y ENTREGA_CLAUDE.
+
+### C26 · Respuesta editorial de Claude (10/12/2026)
+- Capturas opcion-b verificadas contra capturas.json (5/5 SHA-256 coinciden). Sin incidencias nuevas del aplicativo.
+- G11 regenerada: sección 6 con pasos abrir/cargar y conciliar/probar/ajustar/exportar según LEEME 1.0.1; figuras 01, 02, 04 y 05 (05 rotulada como ejemplo de una sola regla, no solución).
+- G11 PDF para /ayuda: 08_Claude/08_Sesiones_sincronicas/U2_S4_Trazabilidad_y_riesgos/Guias_alumno/PSMA01469_U2_S4_G11_Verificar_lo_que_propone_la_IA.pdf · SHA-256 54027604ec5f45bbf5a609fef0982c6ea4902bcae89744cb45c70d3a525bcfc5 (sustituye 2afeff50…).
+- Sesión 4 (PPTX/PDF) y guía del trabajo aplicativo v04 (más copia del kit) actualizadas. Previos en _antecedentes/Previos_2026-12-10_C26.
+- Publicación de la nueva G11 verificada en Netlify (HTTP 200 y SHA-256 idéntico al original). PDF en c529948. Huella vigente y evidencia en ENTREGA_CLAUDE.md.

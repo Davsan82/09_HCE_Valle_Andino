@@ -437,3 +437,25 @@ No se publican la clave docente, datos de alumnos ni respuestas de los indicador
 Entrega HCE subida a GitHub en `152f270`. Netlify seguro `6b1aeb760842ca8f64f61476`: ready. Verificación real con docente temporal aprobada: /ayuda y /docente a 320/390/1600 px, sin desborde; sección Unidad II visible; diez PDF G1–G6/G8–G11 descargables, firma PDF y SHA-256 iguales a las copias públicas. G8–G11 también coinciden byte por byte con los originales y el build. La cuenta y sus sesiones temporales se eliminaron al terminar. Lab continúa pausado y responde 401 con Basic válido. Evidencia: docs/verificaciones/materiales-netlify.json.
 
 La opción B tiene repositorio independiente sincronizado en `2d19d0c`, demo ready y comprobación de carga real sin envíos; docs/verificaciones/opcion-b-publicacion.json. Ninguna prueba cambió el histórico ni permisos de escritura. Pendientes efectivos: C17 (ejecución Desktop por el docente) y C21 (capacidad de la cuenta Neon para desactivar suspensión; autorización de diciembre ya concedida).
+
+## C26 · Segunda revisión de opción B · 10/12/2026
+
+**HECHO.** Repositorio independiente main `51139b0`, reglas versión 1.0.1. ZIP del aula `11_Aplicacion_opcion_B/PSMA01469_App_OpcionB_v01.zip`, 17 archivos, SHA-256 `98ce6f6162d27b9feb8a33abe58c5f441c1375eb85e2bf196b806d5e3a1b3ef6`. Demo https://app-opcion-b-valle-andino.netlify.app, deploy `6b1afe3805ac7c21e47ae653` ready; carga y reglas comprobadas en producción, sin envíos de archivos ni acceso público a la carpeta docente.
+
+R2/R4 tienen efectos observables en los ejercicios 2022–2023 y R5/R6 en las alertas históricas. La explicación de cada desviación, correcciones y valores antes/después está exclusivamente en la clave docente local, fuera de Git, ZIP y demo. Clave recodificada a UTF-8. Se conservan una falla por regla y 22 casos; 16/22 iniciales, 22/22 corregidos, cuatro controles 2022 y U060 78/176 conformes. Lectura/cálculo local: Chrome 4,10 s, Firefox 5,82 s, Edge 5,64 s; cero HTTP, errores JS y desbordes en 390/1366/1920. Axe AA sin violaciones detectadas.
+
+**Claude: cambiaron las cinco capturas de opción B.** Sustituir las usadas en G11 y sesión 4 por `docs/capturas/opcion-b/`, con su manifiesto. Usar la versión 1.0.1 del ejercicio; no conservar las antiguas cifras sembradas de las tarjetas. Las guías originales G11 y sesión 4 no se editaron para este cambio. La captura 05 usa una ventana más alta para mostrar la tabla completa; dimensiones y procedencia constan en capturas.json.
+
+G11 actual de Claude, con la sección de acceso del 10/12, copiada exactamente en `/ayuda`: original `PSMA01469_U2_S4_G11_Verificar_lo_que_propone_la_IA.pdf` → `G11_Verificar_lo_que_propone_la_IA.pdf`, SHA-256 **`2afeff50fc285058ad42c62eef5a6afb68ede6ea5a5a936d8ba4c816df25be5a`**. Este hash sustituye para la entrega vigente al de la tercera tanda; los registros anteriores se conservan como histórico.
+
+Guía del trabajo aplicativo v03: acceso al ZIP/doble clic y demo, carga única del incremento, evidencia y huella real de reglas, y prompt de revisión limitado a reglas.js actualizados en los originales DOCX/PDF locales. PDF de 16 páginas exportado con Word y revisado visualmente. Se corrigió también la referencia rápida a Medicación: `/pacientes/P003433`. Los manuales SQL/Power BI v04 se mantienen sin modificar.
+
+## C17 · Ejecución parcial y correcciones del modelo · 10/12/2026
+
+Excel histórico e incremento ejecutados en Desktop 2.160.1233.0; controles 2022, U060 78/176, alertas horarias, integridad, siete relaciones y límites DAX conformes. Detalle observado en `docs/powerbi/RESULTADOS_DESKTOP_EXCEL.md`. PostgreSQL no validado: el formulario remoto no registró la contraseña y la actualización falló por falta de clave. Faltan la revisión visual de cuatro páginas y el PBIX final. **C17 sigue EN CURSO.**
+
+Modelo de referencia actualizado sin datos ni credenciales, con fuentes separadas para privacidad, normalización horaria, fechas de alta/baja y segmentaciones sincronizadas definidas. ZIP PBIP vigente SHA-256 `5abaf3ea60ca5d6ad8636891dc1881d8e85f302670d0c5ba005275c93c25f25e`. La plantilla no se ha rellenado con valores esperados. No presentar la validación parcial como cierre global.
+
+## C21 · Resultado del nuevo intento · 10/12/2026
+
+La autorización cubre diciembre. Además del HTTP 412 histórico de Neon, la revisión automática rechazó este intento de `suspend_timeout_seconds=-1` porque es persistente y no tiene caducidad nativa; también rechazó el intento con restauración programada. No se aplicó el ajuste. Automatización de enero nuevamente pausada; no hay cambio que restaurar. No se cambiaron datos, permisos de escritura ni plan. C21 permanece EN CURSO.

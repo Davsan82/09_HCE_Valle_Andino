@@ -85,3 +85,11 @@ Mantén esta tarea centrada en los materiales docentes. Al terminar:
 3. Confirma que las capturas antiguas fueron sustituidas y que las referencias a U060 declaran su periodo.
 4. Identifica cualquier comprobación que siga pendiente, especialmente si requiere Power BI Desktop.
 5. Registra la finalización editorial en la documentación de continuidad correspondiente, distinguiéndola del cierre del aplicativo ya realizado por Codex.
+
+## Actualización vigente · C26 · 10/12/2026
+
+La opción B ya incorpora la revisión C26 (repositorio independiente 51139b0, reglas 1.0.1). Sustituir las cinco capturas de opción B en G11 y sesión 4 por las de docs/capturas/opcion-b/ y consultar su capturas.json. Cambian las cifras sembradas de las tarjetas y las filas no conformes; no reutilizar imágenes de 1.0.0. La explicación docente se mantiene exclusivamente en la clave privada, nunca en las guías del alumno. La G11 actual del 10/12 se publicó como copia exacta; la sustitución editorial de esas imágenes debe realizarla Claude y luego solicitar su nueva publicación.
+
+La guía del trabajo aplicativo v03 local ya tiene el acceso real al ZIP/demo, la carga única del incremento y la evidencia/huella de reglas. Conservar su revisión y coordinar cualquier cambio posterior sobre esos originales; no restaurar el texto de acceso pendiente.
+
+C17 ya se ejecutó parcialmente en Desktop 2.160.1233.0: Excel con/sin incremento y controles del motor aprobados tras corregir fechas, horas y combinación de fuentes privadas. Leer docs/powerbi/RESULTADOS_DESKTOP_EXCEL.md. PostgreSQL en Desktop, revisión visual final y PBIX siguen pendientes: no presentar C17 como cerrado ni rellenar la plantilla con los esperados. No cambiar los manuales v04 para eliminar la protección de privacidad.

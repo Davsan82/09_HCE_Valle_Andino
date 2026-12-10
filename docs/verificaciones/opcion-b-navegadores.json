@@ -1,5 +1,5 @@
 {
-  "fecha": "2026-12-10T17:53:35.999Z",
+  "fecha": "2026-12-10T19:25:14.648Z",
   "results": [
     {
       "navegador": "Chrome for Testing",
@@ -7,7 +7,8 @@
       "offline": true,
       "peticiones_http": 0,
       "errores": [],
-      "ms_historico": 3731,
+      "ms_historico": 4100,
+      "ms_automatizacion_incluyendo_copia_archivo": 4182,
       "exportacion_sha256": true,
       "duplicado_incremento_rechazado": true,
       "denominador_cero": "Sin datos",
@@ -23,7 +24,8 @@
       "offline": true,
       "peticiones_http": 0,
       "errores": [],
-      "ms_historico": 6666,
+      "ms_historico": 5820,
+      "ms_automatizacion_incluyendo_copia_archivo": 5997,
       "exportacion_sha256": true,
       "duplicado_incremento_rechazado": true,
       "denominador_cero": "Sin datos",
@@ -39,7 +41,8 @@
       "offline": true,
       "peticiones_http": 0,
       "errores": [],
-      "ms_historico": 5205,
+      "ms_historico": 5640,
+      "ms_automatizacion_incluyendo_copia_archivo": 5763,
       "exportacion_sha256": true,
       "duplicado_incremento_rechazado": true,
       "denominador_cero": "Sin datos",

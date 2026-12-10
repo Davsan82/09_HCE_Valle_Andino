@@ -39,7 +39,7 @@
 | Destino | Etiqueta actual | Ruta / uso |
 |---|---|---|
 | Pacientes | Admisión y pacientes | `/admision` |
-| Atención | Atención A0015667 | `/atenciones/A0015667`, pestaña Medicación y enlace Ver bitácora |
+| Atención | Atención A0015667 | `/atenciones/A0015667`, enlace Ver bitácora. Medicación está en la historia `/pacientes/P003433` |
 | Laboratorio | Laboratorio | `/laboratorio`, casilla **Solo críticos** |
 | Auditoría | Bitácora de auditoría | `/bitacora`, Atención, Actor, Rol, Acción, Resultado, Origen, Desde, Hasta |
 | Exportación | Exportar CSV y SHA-256 | Descarga ZIP con CSV y archivo .sha256; registra EXPORTACION |

@@ -1,5 +1,5 @@
 {
-  "fecha": "2026-12-10T17:53:35.998Z",
+  "fecha": "2026-12-10T19:25:14.647Z",
   "viewport": {
     "width": 1600,
     "height": 900
@@ -10,36 +10,40 @@
     {
       "archivo": "01_panel_control.png",
       "origen": "file:///E:/Docencia/Continental/Auditoria%20en%20Salud/08_Claude/11_Aplicacion_opcion_B/app/index.html",
-      "fecha": "2026-12-10T17:52:46.960Z",
+      "fecha": "2026-12-10T19:24:21.028Z",
       "perfil": "Datos de prueba del kit, filtro 2022",
-      "sha256": "b9d961f880daeefd69608c7a24245068776d1c3383c8f030babfacb0ca3b8caa"
+      "sha256": "8e491274407e224e048c5ddffdbda9671620707791d01869a09d10c2934364f5"
     },
     {
       "archivo": "02_indicadores_2022.png",
       "origen": "file:///E:/Docencia/Continental/Auditoria%20en%20Salud/08_Claude/11_Aplicacion_opcion_B/app/index.html",
-      "fecha": "2026-12-10T17:52:47.131Z",
+      "fecha": "2026-12-10T19:24:21.194Z",
       "perfil": "Datos de prueba del kit, filtro 2022",
-      "sha256": "d4382b6a01f0f0e40008b665659509953f69dbf8eb5a92fa0b3530c366dd344e"
+      "sha256": "ad3bf677c306052ce0b4ddfe43e8d0f2a675e89255a4578bc64d60c87a6e5535"
     },
     {
       "archivo": "03_excepciones_R2.png",
       "origen": "file:///E:/Docencia/Continental/Auditoria%20en%20Salud/08_Claude/11_Aplicacion_opcion_B/app/index.html",
-      "fecha": "2026-12-10T17:52:47.595Z",
+      "fecha": "2026-12-10T19:24:21.770Z",
       "perfil": "Datos de prueba del kit, filtro 2022",
-      "sha256": "c11a0c2a50483d1bdb78a6d3cae59e45ac2d3cc3580bde29c3a97447fbe4ab89"
+      "sha256": "f90739c87e6b440a61e96bfae5704f3e77de0f2561b9763e013bf1ef5aa953ef"
     },
     {
       "archivo": "04_probar_reglas_antes.png",
       "origen": "file:///E:/Docencia/Continental/Auditoria%20en%20Salud/08_Claude/11_Aplicacion_opcion_B/app/index.html",
-      "fecha": "2026-12-10T17:52:47.905Z",
+      "fecha": "2026-12-10T19:24:22.074Z",
       "perfil": "Datos de prueba del kit, filtro 2022",
-      "sha256": "bf7221032c83e641c49bfff40bd179464c973da641640335eb36b39f61c25789"
+      "sha256": "af45251963fabed54892fa21f03fadcfac9be4ebd323bfcb0522fd90d27a551c"
     },
     {
       "archivo": "05_probar_reglas_R2_ajustada.png",
       "origen": "Copia local de comprobación con ajuste R2; no incluida en paquete del alumno",
-      "fecha": "2026-12-10T17:53:35.776Z",
-      "sha256": "a106fe0c4342dc1ef0f7700e99ff2bce50ac4c634898fee4975c311e5caffce7"
+      "fecha": "2026-12-10T19:35:48.628Z",
+      "sha256": "4134157510916e661f4f29baa837264498a2c7b32f868b9c56def5abc5f8c611",
+      "viewport": {
+        "width": 1600,
+        "height": 1800
+      }
     }
   ]
 }

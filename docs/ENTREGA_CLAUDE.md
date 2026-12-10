@@ -179,3 +179,9 @@ HECHA la preparación de esta tanda: existe el PBIP de C24, con LEEME, inventari
 - `docs/powerbi/ValleAndino_PBIP_v01.zip`: copia completa sin datos del proyecto externo de C24; SHA-256 `7d78015ed9974492aaf8e6c56e8eb02824224e84ac176a5bf35eefc5e780ca32`. Incluye instrucciones y plantilla no ejecutada.
 
 No se publican la clave docente, datos de alumnos ni respuestas de los indicadores reservados de 2024/2025. Los modelos sin datos y las vistas de 2022 no resuelven esos ejercicios por adelantado.
+
+## Publicación y comprobación final · 10/12/2026
+
+Entrega HCE subida a GitHub en `152f270`. Netlify seguro `6b1aeb760842ca8f64f61476`: ready. Verificación real con docente temporal aprobada: /ayuda y /docente a 320/390/1600 px, sin desborde; sección Unidad II visible; diez PDF G1–G6/G8–G11 descargables, firma PDF y SHA-256 iguales a las copias públicas. G8–G11 también coinciden byte por byte con los originales y el build. La cuenta y sus sesiones temporales se eliminaron al terminar. Lab continúa pausado y responde 401 con Basic válido. Evidencia: docs/verificaciones/materiales-netlify.json.
+
+La opción B tiene repositorio independiente sincronizado en `2d19d0c`, demo ready y comprobación de carga real sin envíos; docs/verificaciones/opcion-b-publicacion.json. Ninguna prueba cambió el histórico ni permisos de escritura. Pendientes efectivos: C17 (ejecución Desktop por el docente) y C21 (capacidad de la cuenta Neon para desactivar suspensión; autorización de diciembre ya concedida).

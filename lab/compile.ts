@@ -137,12 +137,11 @@ export async function handler(req: Request) {
     if (path === "/api/bitacora/exportaciones"`,
   );
   await mkdir(path.join(target, "edge"), { recursive: true });
-  await writeFile(path.join(target, "edge", "door.ts"), doorSource);
   await writeFile(
     path.join(target, "edge", "lab-access.ts"),
     (await readFile(new URL("./edge.ts", import.meta.url), "utf8")).replace(
       "./door.js",
-      "./door.ts",
+      "../server/door.ts",
     ),
   );
   await writeFile(

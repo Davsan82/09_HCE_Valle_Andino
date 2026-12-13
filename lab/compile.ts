@@ -7,6 +7,8 @@ export async function patchLaboratory(target: string) {
     .filter(Boolean);
   if (scenarios.some((x) => !/^L0[1-7]$/.test(x)))
     throw new Error("Escenario no válido");
+  if (process.env.NETLIFY === "true" && scenarios.length)
+    throw new Error("El despliegue alojado requiere cero escenarios");
   const enabled = (id: string) => scenarios.includes(id);
   async function edit(name: string, from: string, to: string) {
     const file = path.join(target, "server", name + ".ts");
@@ -22,10 +24,16 @@ export async function patchLaboratory(target: string) {
   await edit(
     "handler",
     "export async function handler(req: Request) {",
-    `export async function handler(req: Request) {
- const basicUser=process.env.LAB_BASIC_USER,basicPassword=process.env.LAB_BASIC_PASSWORD;
- if(process.env.LAB_ENABLED!=='true' || !basicUser || !basicPassword || req.headers.get('authorization')!=='Basic '+Buffer.from(basicUser+':'+basicPassword).toString('base64')) return Response.json({error:'Acceso exclusivo del docente'},{status:401,headers:{'WWW-Authenticate':'Basic realm="Laboratorio docente"','X-Robots-Tag':'noindex, nofollow','Cache-Control':'no-store'}});`,
+    `import { doorKeys, validDoor } from "./door.js";
+export async function handler(req: Request) {
+ const keys = doorKeys((key) => process.env[key]);
+ if (!keys || !(await validDoor(req, keys))) return Response.json({error:'Acceso exclusivo del docente'},{status:401,headers:{'X-Robots-Tag':'noindex, nofollow','Cache-Control':'no-store'}});`,
   );
+  const doorSource = await readFile(
+    new URL("./door.ts", import.meta.url),
+    "utf8",
+  );
+  await writeFile(path.join(target, "server", "door.ts"), doorSource);
   await edit(
     "database",
     "const url = process.env.DATABASE_URL;",
@@ -129,9 +137,13 @@ export async function patchLaboratory(target: string) {
     if (path === "/api/bitacora/exportaciones"`,
   );
   await mkdir(path.join(target, "edge"), { recursive: true });
+  await writeFile(path.join(target, "edge", "door.ts"), doorSource);
   await writeFile(
     path.join(target, "edge", "lab-access.ts"),
-    await readFile(new URL("./edge.ts", import.meta.url), "utf8"),
+    (await readFile(new URL("./edge.ts", import.meta.url), "utf8")).replace(
+      "./door.js",
+      "./door.ts",
+    ),
   );
   await writeFile(
     path.join(target, "manifest.json"),

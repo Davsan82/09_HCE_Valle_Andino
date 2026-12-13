@@ -4,7 +4,7 @@ La fase 4 usa el sitio Netlify `hce-valleandino-lab`, configuración `lab/netlif
 
 ## Acceso y privacidad
 
-La Edge Function exige autenticación básica en todas las rutas, agrega `noindex, nofollow, noarchive` y desactiva caché. La API vuelve a exigir la autenticación docente para proteger también la ruta directa de Functions. Sin configuración o con `LAB_ENABLED=false`, el acceso se cierra.
+La Edge Function muestra un formulario web para las credenciales de la puerta docente. Luego de validarlas, emite una cookie firmada de cuatro horas, Secure, HttpOnly y SameSite=Strict. La API verifica la misma puerta, incluso por la ruta directa de Functions. La respuesta evita el diálogo nativo del navegador, la indexación y el caché. Con `LAB_ENABLED=false`, el acceso se cierra.
 
 Las credenciales de puerta y las siete cuentas de prueba se entregan exclusivamente en `../.hce-private/Laboratorio_acceso_docente.md`, fuera del repositorio. `lab-infra.json`, `lab-cuentas.json` y el caso de prueba local de búsqueda permanecen allí. Nunca copiar esos archivos al directorio publicado. El rol `auditor_lectura` queda sin LOGIN en lab: la conexión SQL entregada para el curso solo debe funcionar en main.
 
@@ -14,7 +14,7 @@ Después de copiar main, se revocan todas las sesiones, se vacía la bitácora o
 
 `npm run build` usa `APP_BUILD=seguro` por defecto. Copia exclusivamente el servidor seguro a `.generated/server` y los wrappers a `.generated/functions`; construye `dist` y revisa cliente y funciones. No importa módulos del laboratorio en tiempo de ejecución.
 
-El sitio docente compila con `APP_BUILD=laboratorio`, `LAB_SITE_ID` y `LAB_DATABASE_HOST` exclusivos. El compilador aplica solo los escenarios enumerados en `LAB_ESCENARIOS`, copia la interfaz y añade la banda roja. Publica `dist-lab`. La API lleva fijados en compilación el sitio y el host autorizados: rechaza una conexión al entorno seguro aun con el rol correcto.
+El sitio docente compila con `APP_BUILD=laboratorio`, `LAB_SITE_ID` y `LAB_DATABASE_HOST` exclusivos. El despliegue alojado exige que `LAB_ESCENARIOS` esté vacío. El compilador conserva la interfaz con su banda de laboratorio y el aislamiento de la base. Publica `dist-lab`. La API lleva fijados en compilación el sitio y el host autorizados: rechaza una conexión al entorno seguro aun con el rol correcto.
 
 Los escenarios disponibles son L01–L07; para desactivar uno, quitar su identificador de `LAB_ESCENARIOS` en Netlify y desplegar de nuevo. Una variable de ejecución no puede habilitar escenarios ausentes del artefacto. L05 usa únicamente una cuenta de ejemplo inexistente y una clave sin cuenta asociada. L04 permite observar el contexto legible de la cookie; el servidor continúa verificando el identificador opaco, sin confiar en el rol escrito en el cliente.
 

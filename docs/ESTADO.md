@@ -502,3 +502,7 @@ Los diez PDF de `dist/guias` coinciden por nombre y SHA-256 con `web/public/guia
 ## C21 · Siguiente paso para la suspensión de Neon · 10/12/2026
 
 C21 sigue abierto por HTTP 412 al cambiar la suspensión de `main`. El propietario del proyecto u organización de Neon debe revisar en la consola el plan y la restricción que aplica a ese cómputo y, si el motivo no figura allí, consultar a soporte de Neon con el código 412. Si resolverlo exige cambiar de plan o asumir un costo, el titular de la facturación debe autorizarlo antes. Tras habilitar el ajuste, queda verificar su aplicación y restauración dentro de la ventana autorizada.
+
+## Acceso docente del laboratorio · 13/12/2026
+
+La puerta Basic provocaba un diálogo nativo en Chrome. Se incorporó un formulario web con sesión firmada y validación de la puerta también en la API. El despliegue alojado exige cero escenarios y conserva la rama Neon del laboratorio.

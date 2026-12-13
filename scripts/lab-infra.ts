@@ -61,7 +61,7 @@ export async function configureLabSite(config: Record<string, string>) {
     LAB_ENABLED: "true",
     LAB_SITE_ID: config.siteId,
     LAB_DATABASE_HOST: new URL(config.ownerUrl).hostname,
-    LAB_ESCENARIOS: "L01,L02,L03,L04,L05,L06,L07",
+    LAB_ESCENARIOS: "",
   };
   const envPath = "accounts/6933be15c7d983a0a2ae89a5/env";
   const query = "?site_id=" + config.siteId;

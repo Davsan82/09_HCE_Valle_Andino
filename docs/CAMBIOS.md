@@ -100,3 +100,7 @@ Distinto del cierre del aplicativo realizado por Codex.
 - Correcciones aplicadas en esta revisión: referencias a versiones de presentaciones en 00_LEEME.md y en los md de U1 S1, U1 S2 y U2 S4.
 - Codex verificó los cuatro SHA-256 de las capturas vigentes y la huella del PBIX local. El registro y la observación menor del título están en [REVISION_DOCENTE_DESKTOP.md](powerbi/REVISION_DOCENTE_DESKTOP.md).
 - Los diez PDF en `dist/guias` coinciden por nombre y SHA-256 con `web/public/guias`. También se cotejaron G1–G6 y G11 con los originales de Claude.
+
+## Acceso docente del laboratorio · 13/12/2026
+
+Se sustituyó el diálogo nativo de Chrome por un formulario de la puerta docente. La cuenta de práctica se sigue ingresando en la HCE después de pasar la puerta.
